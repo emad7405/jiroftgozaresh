@@ -126,19 +126,38 @@ el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="
 }
 function tick(delta=0){if(!data.length)return;position=(position+delta+data.length)%data.length;let p=data[position];$('#headline').textContent=p.title;$('#headline').onclick=()=>read(p)}
 async function call(path,p){
-let r=await fetch((local?'':origin)+path,p?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}:{cache:'no-store'});
+let r=await fetch((local?'':origin)+path,p?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}:{cache:'no-store',signal:AbortSignal.timeout(6500)});
 if(!r.ok)throw Error(({401:'نام کاربری یا رمز اشتباه است یا نشست پایان یافته است.',429:'تعداد درخواست‌ها زیاد است. ده دقیقه دیگر تلاش کنید.',409:'این خبر تغییر کرده است. فهرست را دوباره باز کنید.'})[r.status]||'درخواست انجام نشد. دوباره تلاش کنید.');
 return r.json()
 }
+const archiveKey='jiroft-public-v1-'+route;
+let lastCheck=0,refreshing=false;
+function displayFeed(records,any,mode){
+ live=records;
+ live.forEach(p=>p.date=new Date(p.stamp).toLocaleDateString('fa-IR',{dateStyle:'long',timeZone:'Asia/Tehran'}));
+ data=(!any?sample:live).filter(belongs);
+ $('#ticker').hidden=!data.length;
+ $('#sectionTop small').textContent=(!any?'نمونه‌ها · ':'')+data.length.toLocaleString('fa-IR')+' خبر';
+ $('#status').textContent=mode==='online'?(any?'اخبار جیرفت و جنوب کرمان':'نسخه آزمایشی · متن و تصاویر نمونه'):(mode==='checking'?'در حال بررسی خبرها · ':'ارتباط با تحریریه برقرار نشد · ')+(any?'آخرین نسخه ذخیره‌شده':'نمایش مطالب نمونه');
+ tick();render();const item=data.find(p=>'#news-'+p.id===location.hash);if(item&&!story.open)read(item)
+}
+function savedFeed(mode){
+ let recent;
+ try{recent=JSON.parse(localStorage.getItem(archiveKey))}catch{}
+ if(recent&&Array.isArray(recent.records)&&Date.now()-recent.time<86400000)displayFeed(recent.records,recent.any,mode);
+ else displayFeed([],false,mode)
+}
 async function start(){
-let ok=true;
-try{live=await call(pathNews);live.forEach(p=>p.date=new Date(p.stamp).toLocaleDateString('fa-IR',{dateStyle:'long',timeZone:'Asia/Tehran'}))}catch{ok=false}
-const allNews=route==='home'||route==='south-kerman'?live:live.length?live:await call('/news').catch(()=>[]);
-data=(allNews.length?live:sample).filter(belongs);
-$('#ticker').hidden=!data.length;
-$('#sectionTop small').textContent=(!allNews.length?'نمونه‌ها · ':'')+data.length.toLocaleString('fa-IR')+' خبر';
-$('#status').textContent=!ok?'ارتباط با تحریریه قطع است · مطالب نمونه':allNews.length?'اخبار جیرفت و جنوب کرمان':'نسخه آزمایشی · متن و تصاویر نمونه';
-tick();render();const item=data.find(p=>'#news-'+p.id===location.hash);if(item&&!story.open)read(item)
+ if(refreshing)return;
+ refreshing=true;
+ try{
+ const [items,total]=await Promise.all([call(pathNews),route==='home'||route==='south-kerman'?Promise.resolve([]):call('/news').catch(()=>null)]);
+ if(!Array.isArray(items)||(!items.length&&total===null))throw Error();
+ const any=!!(items.length||total?.length);
+ try{localStorage.setItem(archiveKey,JSON.stringify({records:items,any,time:Date.now()}))}catch{}
+ if(!lastCheck||JSON.stringify(items.map(p=>[p.id,p.rank]))!==JSON.stringify(live.map(p=>[p.id,p.rank]))||!items.length)displayFeed(items,any,'online');
+ lastCheck=Date.now();
+ }catch{lastCheck=0;savedFeed('offline')}finally{refreshing=false}
 }
 function resetEditor(){edit=null;editor.reset()}
 function note(s){$('#notice').textContent=s}
@@ -204,11 +223,9 @@ function tilt(el){
  el.style.setProperty('--ry',((e.clientX-r.left)/r.width-0.5)*14+'deg')};
  el.onpointerleave=()=>{el.style.removeProperty('--rx');el.style.removeProperty('--ry')}
 }
-setInterval(async()=>{if(document.hidden||$('dialog[open]'))return;try{
- const fresh=await call(pathNews);
- if(JSON.stringify(fresh.map(p=>[p.id,p.rank]))!==JSON.stringify(live.map(p=>[p.id,p.rank])))await start()
-}catch{}},60000);
-
+setInterval(()=>{if(!document.hidden&&!$('dialog[open]'))start()},60000);
+window.addEventListener('online',()=>start());
+savedFeed('checking');
 start();
 if(local&&location.pathname.startsWith('/admin')){manager.showModal();refresh().catch(e=>{lock();if(!e.message.includes('نشست'))note(e.message)})}
 </script></html>
