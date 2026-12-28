@@ -1,7 +1,7 @@
 import {json,checkPassword,slow,readBody} from '../_lib.js';
 const S=(v,n)=>typeof v==='string'&&v.length<=n;
 function valid(p){return p&&S(p.id,80)&&S(p.title,300)&&p.title.trim()&&S(p.body,60000)&&p.body.trim()&&S(p.stamp,40)&&!isNaN(Date.parse(p.stamp))
-  &&['lead','author','region','section','urgent','video','updated'].every(k=>p[k]==null||S(p[k],k==='lead'?2000:500))&&(p.pic==null||S(p.pic,9e6))}
+  &&['lead','author','region','section','urgent','video','updated','source','srcurl','tags'].every(k=>p[k]==null||S(p[k],k==='lead'?2000:500))&&(p.pic==null||S(p.pic,9e6))}
 export async function onRequestPost({env,request}){
   let b;try{b=await readBody(request)}catch{return json({error:'درخواست نامعتبر است.'},400)}
   const ok=await checkPassword(env,b.password);
