@@ -325,7 +325,7 @@ aside i{margin-right:auto;font-style:normal;color:#e3e9f6}
 #transfer summary{cursor:pointer}
 #transfer .primary{margin:5px}
 #transfer #payload{font-size:11px;max-height:100px}
-#manager [hidden],#review [hidden],#gallery[hidden]{display:none!important}
+#manager [hidden],#review [hidden],#photoSec[hidden]{display:none!important}
 @media(max-width:1050px){.studio{grid-template-columns:195px minmax(0,1fr)}#mark .signature{width:108px}.studio aside{padding:22px 10px}#editor:not([hidden]){grid-template-columns:minmax(0,1fr) 34%;gap:12px}.paper{padding:15px}}
 @media(max-width:880px){.studio{display:block}.studio aside{flex-direction:row;align-items:center;justify-content:space-evenly;gap:4px;padding:10px 4px}.studio aside p,.studio aside small,#manager aside a{display:none}#manager aside button{font-size:13px;padding:8px;gap:5px}#manager .back{display:flex;font-size:13px}.toolbar h2{font-size:18px}}
 @media(max-width:660px){#editor:not([hidden]){display:flex;flex-direction:column;align-items:stretch}.desk{padding:14px 12px 30px}.toolbar{flex-wrap:wrap;margin-bottom:12px}#saveState{order:4;flex-basis:100%}#manager #body{min-height:210px}#manager #title{font-size:17px}.actions{bottom:4px;justify-content:space-between;padding:10px;gap:6px}#manager .actions button{font-size:12px;gap:3px}#manager .actions .primary{padding:9px;margin:0}#manager .actions svg,aside button svg{display:none}#manager aside button{font-size:12px}#rows article div{flex-basis:100%}}
@@ -404,6 +404,19 @@ html.a-contrast .chip,html.a-contrast .tag{background:#B00018}
 #story .abody>p{line-height:2.15;white-space:pre-line}
 @media(max-width:900px){#story .abody>p{line-height:2.05}}
 html.a-spacing #story .abody>p{text-align:right}
+
+#audPaper .audHelp{display:block;margin:6px 0 4px;line-height:1.9}
+#audPaper .audRow{display:flex;gap:8px;margin-top:12px}
+#audPaper .audRow button{flex:1;min-height:44px;border-radius:10px;border:0;font-weight:800;background:#081634;color:#fff}
+#audPaper #rmAudio{background:#e3e8f2;color:#0B1630}
+#audPaper progress{width:100%;margin-top:10px;accent-color:#E3162F}
+#audPaper audio{width:100%;margin-top:10px}
+#audMsg{display:block;margin-top:6px}
+#aaud{margin:0 0 18px;padding:12px 14px;border-radius:16px;background:#eef1f8;display:flex;flex-direction:column;gap:6px}
+html[data-theme=dark] #aaud{background:#16244a}
+#aaud b{font-size:14px;font-weight:800;color:var(--navy3)}html[data-theme=dark] #aaud b{color:#C9D4EE}
+#aaud small{font-size:12px;color:var(--mute)}
+#aaud audio{width:100%}
 </style></head><body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
 <header>
@@ -417,7 +430,7 @@ html.a-spacing #story .abody>p{text-align:right}
 </header>
 <main class="w" id="main" tabindex="-1">
 <div class="strip"><span id="status" role="status"></span><small class="stamp"></small></div>
-<article id="story" hidden aria-label="متن خبر"><div id="prog"><i></i></div><a class="close" href="./">→ بازگشت به خانه</a><div class="ahero"><span class="cover" id="acover"></span><div class="ahead"><span class="tag" id="atag"></span><h1 tabindex="-1"></h1><em></em></div></div><div class="abody"><div id="avid"></div><strong></strong><img hidden alt=""><p></p><div id="agal"></div><div id="asrc"></div><div id="atags"></div>
+<article id="story" hidden aria-label="متن خبر"><div id="prog"><i></i></div><a class="close" href="./">→ بازگشت به خانه</a><div class="ahero"><span class="cover" id="acover"></span><div class="ahead"><span class="tag" id="atag"></span><h1 tabindex="-1"></h1><em></em></div></div><div class="abody"><div id="aaud" hidden></div><div id="avid"></div><strong></strong><img hidden alt=""><p></p><div id="agal"></div><div id="asrc"></div><div id="atags"></div>
 <div class="share"><button type="button" class="listen" id="listen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" width="18" height="18"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>شنیدن خبر</span></button><a class="tg" id="tg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.5 1.5Z"/></svg>تلگرام</a><a class="wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.8-.2 1.4Z"/></svg>واتس‌اپ</a><button id="share" type="button">کپی پیوند خبر</button><button type="button" id="artPoster" style="background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>پوستر اینستاگرام</button></div>
 <section id="related" hidden><h4>خبرهای مرتبط</h4><div class="grid"></div></section></div></article>
 <button id="breaking" hidden type="button"><b>فوری</b><span></span></button>
@@ -429,7 +442,7 @@ html.a-spacing #story .abody>p{text-align:right}
 <div class="sh"><h2 id="listTitle">تازه‌ترین خبرها</h2><div class="line"></div></div>
 <section class="grid" id="items"></section>
 <section id="videoSec" hidden><div class="sh"><h2>ویدیو</h2><div class="line"></div></div><div class="grid" id="videos"></div></section>
-<section id="gallery" hidden><div class="sh"><h2>جنوب کرمان در قاب تصویر</h2><div class="line"></div><a class="morelink" href="./?page=photos">همه گزارش‌های تصویری ←</a></div><div id="photos"></div></section>
+<section id="photoSec" hidden><div class="sh"><h2>جنوب کرمان در قاب تصویر</h2><div class="line"></div><a class="morelink" href="./?page=photos">همه گزارش‌های تصویری ←</a></div><div id="photos"></div></section>
 <section class="cta"><div><h2>از محله‌تان چه خبر؟</h2><p>گزارش خود را آماده کنید؛ پس از راه‌اندازی، گزارش‌ها با تأیید تحریریه منتشر می‌شوند.</p></div><button class="btn" onclick="openReport()">نوشتن گزارش</button></section>
 </main>
 <footer><div class="w"><span>جیرفت گزارش · جیرفت، عنبرآباد و جنوب کرمان</span><span class="stamp"></span><button type="button" class="linkish" onclick="openA11y()" style="background:none;border:0;color:#C9D4EE;font-weight:700;padding:10px 4px">دسترسی‌پذیری</button><a href="./?admin=1" style="color:#C9D4EE;font-weight:700;padding:10px 4px">ورود تحریریه</a></div></footer>
@@ -622,6 +635,12 @@ html.a-spacing #story .abody>p{text-align:right}
  انتخاب عکس از دستگاه</span><input id="upload" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <input id="pic" type="url" pattern="https://.+" dir="ltr" aria-label="پیوند عکس" placeholder="https://…" ><button id="clearPic" type="button" hidden>حذف تصویر</button></article>
 <article class="paper" id="galPaper"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg> گالری تصاویر <small id="galCount"></small></b><div id="galThumbs"></div><label class="galAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg> افزودن عکس‌ها (تا ۱۲ عکس)<input id="galUpload" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><textarea id="gallery" hidden></textarea></article>
+<article class="paper" id="audPaper"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg> نسخهٔ شنیداری با هوش مصنوعی</b>
+<small class="audHelp">صدای فارسی از روی تیتر، لید و متن خبر ساخته می‌شود تا نابینایان و کم‌بینایان خبر را بشنوند. بار اول مدل صدا (حدود ۶۰ مگابایت) دانلود و روی همین مرورگر نگه داشته می‌شود.</small>
+<label>صدا<select id="voiceSel"><option value="fa_IR-gyro-medium">صدای ۱</option><option value="fa_IR-amir-medium">صدای ۲</option></select></label>
+<div class="audRow"><button type="button" id="mkAudio">ساخت صدا</button><button type="button" id="rmAudio" hidden>حذف صدا</button></div>
+<progress id="audProg" hidden max="100"></progress><small id="audMsg" role="status"></small>
+<audio id="audPrev" controls preload="none" hidden></audio><textarea id="audio" hidden></textarea></article>
 <article class="paper"><b><!-- @license lucide-static v1.96.0 - ISC -->
 <svg aria-hidden="true"
   class="lucide lucide-sliders-horizontal"
@@ -779,7 +798,7 @@ function read(p){const mins=Math.max(1,Math.round(words(p.body+' '+(p.lead||''))
  $('#atag').replaceWith(Object.assign(tagEl('tag',topic(p.section)),{id:'atag'}));
  $('#story .ahead h1').textContent=p.title;$('#story .abody>strong').textContent=p.lead||'';$('#story .abody>p').textContent=p.body;
  $('#acover').replaceWith(Object.assign(cover(p),{id:'acover'}));
- renderGallery(p);
+ renderGallery(p);renderAudio(p);
  const e=embed(p.video),av=$('#avid');av.replaceChildren();if(e){const w=document.createElement('div');w.className='vid';const f=document.createElement('iframe');f.src=e;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.loading='lazy';f.title=p.title;w.append(f);av.append(w)}
  const url=location.origin+location.pathname+'?news='+encodeURIComponent(p.id);current=p;document.title=p.title+' | جیرفت گزارش';if(typeof stopTTS==='function'&&speaking)stopTTS();requestAnimationFrame(()=>{const h=$('#story .ahead h1');if(h&&!story.hidden)h.focus({preventScroll:true})});document.querySelector('meta[name=description]')?.setAttribute('content',p.lead||p.body.slice(0,160));
  const src=$('#asrc');src.replaceChildren();if(p.source){src.append('منبع: ');if(/^https:\/\//.test(p.srcurl||'')){const a=document.createElement('a');a.href=p.srcurl;a.target='_blank';a.rel='noopener nofollow';a.textContent=p.source;src.append(a)}else src.append(p.source)}
@@ -914,7 +933,7 @@ function render(){const t=norm(q.value),filter=!!t||route!=='home';
  $('#items').replaceChildren(...shown.map(card));
  if(!shown.length){const e=document.createElement('div');e.className='empty';e.textContent=t?'مطلبی با این عبارت پیدا نشد.':filter?'هنوز خبری در بخش «'+sectionName+'» منتشر نشده است.':'هنوز خبر دیگری منتشر نشده است.';if(filter){const a=document.createElement('a');a.href='./';a.textContent='مشاهدهٔ همهٔ خبرها';e.append(a)}$('#items').append(e)}
  buildVideos(filter);
- const pics=[...data.filter(p=>gal(p).length),...data.filter(p=>!gal(p).length&&(p.pic||sample.includes(p)))].slice(0,4);$('#gallery').hidden=filter||pics.length<2;
+ const pics=[...data.filter(p=>gal(p).length),...data.filter(p=>!gal(p).length&&(p.pic||sample.includes(p)))].slice(0,4);$('#photoSec').hidden=filter||pics.length<2;
  $('#photos').replaceChildren(...pics.map(p=>{const b=btn('',()=>openNews(p)),s=document.createElement('strong');s.textContent=p.title;b.append(cover(p),s);return b}))}
 {const qq=QS.get('q');if(qq){q.value=qq;$('#q2').value=qq}}
 q.oninput=()=>{$('#q2').value=q.value;render()};$('#q2').oninput=()=>{q.value=$('#q2').value;render()};
@@ -931,7 +950,7 @@ function displayFeed(records,any,mode){live=records;live.forEach(p=>p.date=new D
  buildTicker();buildBreaking();
  if(newsId){const pool=!any?sample:live,p=pool.find(x=>x.id===newsId);data=pool;articleMode(p,mode);return}
  if(route==='home')buildHero(data);render()}
-function articleMode(p,mode){for(const sel of ['#hero','#sectionTop','.sh','#items','#videoSec','#gallery','.cta','.mobile-search'])document.querySelectorAll(sel).forEach(e=>e.hidden=true);
+function articleMode(p,mode){for(const sel of ['#hero','#sectionTop','.sh','#items','#videoSec','#photoSec','.cta','.mobile-search'])document.querySelectorAll(sel).forEach(e=>e.hidden=true);
  $('#breaking').hidden=true;if(p){if(current!==p||story.hidden)read(p)}else if(mode!=='checking'){story.hidden=false;$('#story .ahead h1').textContent='این خبر پیدا نشد';$('#story .abody>p').textContent='ممکن است حذف یا جابه‌جا شده باشد.';$('#related').hidden=true;$('#story .share').hidden=true;$('#atag').hidden=true}}
 function savedFeed(mode){let recent;try{recent=JSON.parse(localStorage.getItem(archiveKey))}catch{}if(recent&&Array.isArray(recent.records)&&Date.now()-recent.time<86400000)displayFeed(recent.records,recent.any,mode);else if(mode==='checking'){skeleton();$('#status').textContent='در حال دریافت خبرها…'}else displayFeed([],false,mode)}
 async function start(){if(refreshing)return;refreshing=true;try{const items=await readNews(),any=items.length>0;if(queryAdmin&&!source){source=items.map(p=>({...p}));listPublished();note('')}
@@ -940,7 +959,7 @@ async function start(){if(refreshing)return;refreshing=true;try{const items=awai
 let edit=null;
 const queryAdmin=new URLSearchParams(location.search).get('admin')==='1'
 let source=null,view='edit',imageData='',draftID='',draftTimer,uploadID=0,processing=false;
-const fields=['title','body','lead','author','pic','region','cat','urgent','video','source','srcurl','tags','gallery'],draftKey='jg-device-drafts-3',fa=n=>n.toLocaleString('fa-IR');
+const fields=['title','body','lead','author','pic','region','cat','urgent','video','source','srcurl','tags','gallery','audio'],draftKey='jg-device-drafts-3',fa=n=>n.toLocaleString('fa-IR');
 function note(msg){$('#notice').textContent=msg}
 function state(msg){$('#saveState').textContent=msg}
 function getDrafts(){try{return JSON.parse(localStorage.getItem(draftKey)||'[]')}catch{return []}}
@@ -958,7 +977,7 @@ function save(){
  if(!put([d,...getDrafts().filter(p=>p.localId!==draftID)]))return false;
  state('ذخیره شد · '+new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}));return true
 }
-function dirty(){clearTimeout(draftTimer);state('در حال ویرایش…');$('#count').textContent=fa($('#body').value.trim().split(/\s+/).filter(Boolean).length)+' واژه';draftTimer=setTimeout(save,850)}
+function dirty(){clearTimeout(draftTimer);if(typeof audStale==='function')audStale();state('در حال ویرایش…');$('#count').textContent=fa($('#body').value.trim().split(/\s+/).filter(Boolean).length)+' واژه';draftTimer=setTimeout(save,850)}
 function flush(){if(processing){state('تصویر در حال آماده‌سازی است');return false}if(draftTimer){draftTimer=null;return save()}return true}
 function switchTo(name){
  if(!flush())return;
@@ -977,7 +996,7 @@ function openEdit(p={},isDraft=false){
  edit=isDraft?(p.original?{id:p.original,rank:p.revision}:null):(p.id?p:null);draftID=p.localId||'';
  editor.reset();imageData=p.pic?.startsWith('data:image/webp;base64,')?p.pic:'';
  for(let k of fields){let val=k==='cat'?p.section:p[k];if(val&&!(k==='pic'&&imageData))$('#'+k).value=val}
- setPhoto();renderGal();state('');$('#count').textContent=fa((p.body||'').trim().split(/\s+/).filter(Boolean).length)+' واژه';switchTo('edit')
+ setPhoto();renderGal();$('#audio').value=p.audio||'';audSig=p.audio?sigOf(p):'';renderAud();state('');$('#count').textContent=fa((p.body||'').trim().split(/\s+/).filter(Boolean).length)+' واژه';switchTo('edit')
 }
 function listPublished(){
  $('#inside').hidden=false;let ds=getDrafts();$('#nd').textContent=fa(ds.length);$('#np').textContent=fa(source.length);
@@ -1062,6 +1081,45 @@ editor.onsubmit=e=>{
 };
 
 setInterval(()=>{if(!document.hidden&&!$('dialog[open]'))start()},60000);
+/* ===== AI voice (Piper, open-source Persian voices) ===== */
+var audSig='';
+function sigOf(v){return [v.title||'',v.lead||'',v.body||''].join('|')}
+function audURL(u){return u.startsWith('/api/')?'.'+u:u}
+function renderAud(){const a=$('#audio').value,pv=$('#audPrev');pv.hidden=!a;$('#rmAudio').hidden=!a;$('#mkAudio').textContent=a?'ساخت دوباره':'ساخت صدا';if(a){pv.src=audURL(a)}else pv.removeAttribute('src');audStale()}
+function audStale(){const a=$('#audio').value;if(!a)return;const cur=sigOf({title:$('#title').value.trim(),lead:$('#lead').value.trim(),body:$('#body').value.trim()});$('#audMsg').textContent=audSig&&cur!==audSig?'متن خبر بعد از ساخت صدا تغییر کرده؛ «ساخت دوباره» را بزنید.':''}
+function speakText(v){let t=[v.title,v.lead,v.body].filter(Boolean).join('.\n');
+ t=t.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\u200c/g,' ').replace(/https?:\/\/\S+/g,'').replace(/[«»"#*_]/g,'').replace(/[ \t]+/g,' ');
+ return t.trim()}
+function wavToInt16(buf){const dv=new DataView(buf);let o=12,rate=22050,data=null;while(o<dv.byteLength-8){const id=String.fromCharCode(dv.getUint8(o),dv.getUint8(o+1),dv.getUint8(o+2),dv.getUint8(o+3)),len=dv.getUint32(o+4,true);if(id==='fmt ')rate=dv.getUint32(o+12,true);if(id==='data'){data=new Int16Array(buf.slice(o+8,o+8+len-(len%2)));break}o+=8+len+(len%2)}return {rate,data}}
+let piperMod=null,lameMod=null,lastVoice='';
+$('#mkAudio').onclick=async function(){const v=values(),text=speakText(v),msg=$('#audMsg'),pg=$('#audProg');
+ if(text.length<10){msg.textContent='اول تیتر و متن خبر را بنویسید.';return}
+ if(text.length>12000){msg.textContent='متن برای صدا خیلی بلند است (حداکثر حدود ۱۲ هزار حرف).';return}
+ this.disabled=true;$('#rmAudio').disabled=true;pg.hidden=false;pg.removeAttribute('value');msg.textContent='در حال آماده‌سازی موتور صدا…';
+ try{
+  piperMod=piperMod||await import('https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/+esm');
+  lameMod=lameMod||await import('https://cdn.jsdelivr.net/npm/@breezystack/lamejs@1.2.7/+esm');
+  const voiceId=$('#voiceSel').value;if(lastVoice&&lastVoice!==voiceId)piperMod.TtsSession._instance=null;lastVoice=voiceId;
+  const session=await piperMod.TtsSession.create({voiceId,progress:e=>{if(e.url==='tts://inference-progress'){pg.max=e.total;pg.value=e.loaded;msg.textContent='در حال ساخت صدا… '+fa(e.loaded)+' از '+fa(e.total)}else if(e.total){pg.max=e.total;pg.value=e.loaded;msg.textContent='دانلود مدل صدا (فقط بار اول)… '+fa(Math.round(e.loaded/e.total*100))+'٪'}}});
+  session.voiceId=voiceId;
+  msg.textContent='در حال ساخت صدا…';
+  const wav=await session.predict(text);
+  const {rate,data}=wavToInt16(await wav.arrayBuffer());if(!data||!data.length)throw Error('empty');
+  msg.textContent='در حال فشرده‌سازی…';
+  const enc=new lameMod.Mp3Encoder(1,rate,40),parts=[];for(let i=0;i<data.length;i+=1152){const b=enc.encodeBuffer(data.subarray(i,i+1152));if(b.length)parts.push(new Uint8Array(b))}const end=enc.flush();if(end.length)parts.push(new Uint8Array(end));
+  const blob=new Blob(parts,{type:'audio/mpeg'});if(blob.size>9e6)throw Error('big');
+  const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob)});
+  $('#audio').value=url;audSig=sigOf(v);renderAud();dirty();
+  const secs=Math.round(data.length/rate);msg.textContent='صدا ساخته شد · '+fa(Math.floor(secs/60))+':'+String(secs%60).padStart(2,'0').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+' دقیقه · '+fa(Math.round(blob.size/1024))+' کیلوبایت. پیش از انتشار گوش کنید.'
+ }catch(e){console.error(e);msg.textContent=e.message==='big'?'فایل صدا خیلی بزرگ شد؛ متن را کوتاه‌تر کنید.':'ساخت صدا انجام نشد. اینترنت را بررسی کنید (دانلود مدل از huggingface.co و cdn.jsdelivr.net است) و دوباره بزنید.'}
+ finally{this.disabled=false;$('#rmAudio').disabled=false;pg.hidden=true}};
+$('#rmAudio').onclick=()=>{$('#audio').value='';audSig='';$('#audMsg').textContent='';renderAud();dirty()};
+function renderAudio(p){const box=$('#aaud');box.replaceChildren();box.hidden=!p.audio;if(!p.audio){ttsAvail(p);return}
+ const b=document.createElement('b');b.textContent='نسخهٔ شنیداری این خبر';const au=document.createElement('audio');au.controls=true;au.preload='none';au.src=audURL(p.audio);au.setAttribute('aria-label','پخش نسخهٔ شنیداری خبر');
+ const sm=document.createElement('small');sm.textContent='خوانده‌شده با صدای هوش مصنوعی';
+ au.onplay=()=>{const l=$('#listen');l.setAttribute('aria-pressed','true');l.querySelector('span').textContent='توقف'};au.onpause=au.onended=()=>{const l=$('#listen');l.setAttribute('aria-pressed','false');l.querySelector('span').textContent='شنیدن خبر'};
+ box.append(b,au,sm);ttsAvail(p)}
+
 /* ===== accessibility ===== */
 const A11Y_KEY='jg-a11y';let a11y={};try{a11y=JSON.parse(localStorage.getItem(A11Y_KEY)||'{}')}catch{}
 const playIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',pauseIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
@@ -1083,7 +1141,7 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();lbS
 /* listen to the story with the browser voice */
 var speaking=false;const tts=window.speechSynthesis;
 function stopTTS(){if(tts)tts.cancel();speaking=false;const b=$('#listen');b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='شنیدن خبر'}
-$('#listen').onclick=()=>{if(!tts){note2('مرورگر شما خواندن متن را پشتیبانی نمی‌کند.');return}
+$('#listen').onclick=()=>{const au=$('#aaud audio');if(au&&!$('#aaud').hidden){if(au.paused)au.play();else au.pause();return}if(!tts){note2('مرورگر شما خواندن متن را پشتیبانی نمی‌کند.');return}
  if(speaking){stopTTS();return}
  const p=current;if(!p)return;const text=[p.title,p.lead||'',p.body||''].filter(Boolean).join('. ');
  const voices=tts.getVoices(),v=voices.find(x=>/^fa/i.test(x.lang))||voices.find(x=>/persian|farsi/i.test(x.name));
@@ -1093,7 +1151,7 @@ $('#listen').onclick=()=>{if(!tts){note2('مرورگر شما خواندن مت�
  speaking=true;const b=$('#listen');b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='توقف خواندن'};
 function note2(t){let n=$('#ttsNote');if(!n){n=document.createElement('small');n.id='ttsNote';n.setAttribute('role','status');$('#story .share').after(n)}n.textContent=t}
 function faVoice(){if(!tts)return null;const v=tts.getVoices();return v.find(x=>/^fa/i.test(x.lang))||v.find(x=>/persian|farsi/i.test(x.name))||null}
-function ttsAvail(){$('#listen').hidden=!faVoice()}
+function ttsAvail(p=current){$('#listen').hidden=!(p&&p.audio)&&!faVoice()}
 $('#listen').hidden=true;if(tts){ttsAvail();tts.addEventListener?.('voiceschanged',ttsAvail);setTimeout(ttsAvail,1500)}
 addEventListener('pagehide',stopTTS);
 applyA11y();
