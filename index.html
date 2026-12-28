@@ -1097,10 +1097,10 @@ $('#mkAudio').onclick=async function(){const v=values(),text=speakText(v),msg=$(
  if(text.length>12000){msg.textContent='متن برای صدا خیلی بلند است (حداکثر حدود ۱۲ هزار حرف).';return}
  this.disabled=true;$('#rmAudio').disabled=true;pg.hidden=false;pg.removeAttribute('value');msg.textContent='در حال آماده‌سازی موتور صدا…';
  try{
-  piperMod=piperMod||await import('https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/+esm');
-  lameMod=lameMod||await import('https://cdn.jsdelivr.net/npm/@breezystack/lamejs@1.2.7/+esm');
+  piperMod=piperMod||await import(new URL('./tts/piper.js',location.href).href);
+  lameMod=lameMod||await import(new URL('./tts/lame.mjs',location.href).href);
   const voiceId=$('#voiceSel').value;if(lastVoice&&lastVoice!==voiceId)piperMod.TtsSession._instance=null;lastVoice=voiceId;
-  const session=await piperMod.TtsSession.create({voiceId,progress:e=>{if(e.url==='tts://inference-progress'){pg.max=e.total;pg.value=e.loaded;msg.textContent='در حال ساخت صدا… '+fa(e.loaded)+' از '+fa(e.total)}else if(e.total){pg.max=e.total;pg.value=e.loaded;msg.textContent='دانلود مدل صدا (فقط بار اول)… '+fa(Math.round(e.loaded/e.total*100))+'٪'}}});
+  const session=await piperMod.TtsSession.create({voiceId,wasmPaths:{onnxWasm:new URL('./tts/',location.href).href,piperData:new URL('./tts/piper_phonemize.data',location.href).href,piperWasm:new URL('./tts/piper_phonemize.wasm',location.href).href},progress:e=>{if(e.url==='tts://inference-progress'){pg.max=e.total;pg.value=e.loaded;msg.textContent='در حال ساخت صدا… '+fa(e.loaded)+' از '+fa(e.total)}else if(e.total){pg.max=e.total;pg.value=e.loaded;msg.textContent='دانلود مدل صدا (فقط بار اول)… '+fa(Math.round(e.loaded/e.total*100))+'٪'}}});
   session.voiceId=voiceId;
   msg.textContent='در حال ساخت صدا…';
   const wav=await session.predict(text);
@@ -1111,7 +1111,7 @@ $('#mkAudio').onclick=async function(){const v=values(),text=speakText(v),msg=$(
   const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob)});
   $('#audio').value=url;audSig=sigOf(v);renderAud();dirty();
   const secs=Math.round(data.length/rate);msg.textContent='صدا ساخته شد · '+fa(Math.floor(secs/60))+':'+String(secs%60).padStart(2,'0').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+' دقیقه · '+fa(Math.round(blob.size/1024))+' کیلوبایت. پیش از انتشار گوش کنید.'
- }catch(e){console.error(e);msg.textContent=e.message==='big'?'فایل صدا خیلی بزرگ شد؛ متن را کوتاه‌تر کنید.':'ساخت صدا انجام نشد. اینترنت را بررسی کنید (دانلود مدل از huggingface.co و cdn.jsdelivr.net است) و دوباره بزنید.'}
+ }catch(e){console.error(e);msg.textContent=e.message==='big'?'فایل صدا خیلی بزرگ شد؛ متن را کوتاه‌تر کنید.':'ساخت صدا انجام نشد. اینترنت را بررسی کنید و دوباره بزنید. ['+String(e&&e.message||e).slice(0,120)+']'}
  finally{this.disabled=false;$('#rmAudio').disabled=false;pg.hidden=true}};
 $('#rmAudio').onclick=()=>{$('#audio').value='';audSig='';$('#audMsg').textContent='';renderAud();dirty()};
 function renderAudio(p){const box=$('#aaud');box.replaceChildren();box.hidden=!p.audio;if(!p.audio){ttsAvail(p);return}
