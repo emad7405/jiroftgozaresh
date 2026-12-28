@@ -406,6 +406,9 @@ html.a-spacing #story .abody>p{text-align:right}
 .erasaneh{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:4px;min-height:44px}.erasaneh:empty{display:none}.erasaneh img{max-height:72px;width:auto;display:block}
 
 /* ===== pro features ===== */
+#gate{border:0;border-radius:22px;padding:0;width:min(420px,92%);background:#fff;color:#0B1630}#gate::backdrop{background:#081634}
+#gateF{padding:26px;display:grid;gap:12px}#gateF h2{font-size:22px;font-weight:900}#gateF input{width:100%;border:2px solid #d5dbe8;border-radius:12px;padding:10px 12px;font-size:16px;margin-top:6px}
+#gateF .row{display:flex;gap:14px;align-items:center}#gateF button{min-height:46px;padding:0 28px;border:0;border-radius:12px;background:#E3162F;color:#fff;font-weight:800}#gateF a{color:#33415f;font-weight:700}#gateMsg{color:#B00020;font-weight:700;min-height:1em}
 #story .ahead h1:focus,#main:focus{outline:none;box-shadow:none}
 .share .et{background:#EE7F22}.share .bl{background:#1FA97A}
 .share .ghost{background:#e3e8f2!important;color:#0B1630!important}
@@ -521,6 +524,7 @@ html[data-theme=dark] .alist li{border-color:#22325c}
 <button type="button" class="tgl" role="switch" aria-checked="false" data-k="spacing"><span>فاصله‌گذاری خوانا<small>فاصله بیشتر بین سطرها و کلمه‌ها؛ مناسب خوانش‌پریشی</small></span><i aria-hidden="true"></i></button>
 <details><summary>راهنمای صفحه‌کلید و صفحه‌خوان</summary><p>کلید Tab بین بخش‌ها جابه‌جا می‌شود و اولین Tab گزینهٔ «رفتن به محتوای اصلی» را نشان می‌دهد. در گالری عکس، کلیدهای جهت عکس بعدی و قبلی را نشان می‌دهند و Esc پنجره را می‌بندد. صفحه با NVDA، TalkBack و VoiceOver قابل استفاده است. اگر جایی برایتان قابل استفاده نبود، به تحریریه خبر دهید.</p></details>
 <div class="acts"><button type="button" id="a11yReset">بازنشانی</button><button type="button" id="a11yDone">تمام</button></div></dialog>
+<dialog id="gate" aria-labelledby="gateT"><form id="gateF"><h2 id="gateT">ورود به تحریریه</h2><label>رمز تحریریه<input id="gatePass" type="password" autocomplete="current-password" dir="ltr" required></label><small id="gateMsg" role="alert"></small><div class="row"><button type="submit">ورود</button><a href="./">بازگشت به سایت</a></div></form></dialog>
 <dialog id="tools" aria-label="مدیریت سایت"><header><b>مدیریت سایت</b><button type="button" data-t="stats">آمار</button><button type="button" data-t="comments">نظرها</button><button type="button" data-t="site">تنظیمات سایت</button><button type="button" onclick="this.closest('dialog').close()" aria-label="بستن">بستن ×</button></header>
 <div class="tb"><label>رمز تحریریه<input id="toolPass" type="password" autocomplete="current-password" dir="ltr"></label><small id="tmsg" role="status"></small>
 <section data-p="stats" hidden><div class="row"><button type="button" class="act" id="loadStats">نمایش آمار</button></div><div id="statsBox"></div></section>
@@ -1157,6 +1161,16 @@ editor.onsubmit=e=>{
 setInterval(()=>{if(!document.hidden&&!$('dialog[open]'))start()},60000);
 /* ===== pro features ===== */
 document.getElementById('ssr')?.remove();
+function adminGate(open){const g=$('#gate'),inp=$('#gatePass'),msg=$('#gateMsg');
+ const fill=pw=>{try{sessionStorage.setItem('jg-pass',pw)}catch{}if($('#adminPass'))$('#adminPass').value=pw;$('#toolPass').value=pw};
+ const check=async pw=>{const r=await jpost(API('admin'),{password:pw,action:'check'});return r.ok?true:r.setup?'setup':r.error||'ورود انجام نشد.'};
+ const done=pw=>{fill(pw);if(g.open)g.close();open()};
+ let saved='';try{saved=sessionStorage.getItem('jg-pass')||''}catch{}
+ const ask=()=>{g.showModal();inp.focus()};
+ $('#gateF').onsubmit=async e=>{e.preventDefault();msg.textContent='';const pw=inp.value;if(!pw)return;const r=await check(pw);if(r===true)done(pw);else if(r==='setup'){if(g.open)g.close();open()}else{msg.textContent=r;inp.select()}};
+ g.oncancel=e=>{e.preventDefault();location.replace('./')};
+ if(saved)check(saved).then(r=>r===true?done(saved):ask()).catch(ask);else ask()}
+
 function API(x){return new URL('./api/'+x,location.href).href}
 function faN(n){return Number(n||0).toLocaleString('fa-IR')}
 async function jget(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()}
@@ -1282,7 +1296,7 @@ applyA11y();
 window.addEventListener('online',()=>start());
 savedFeed('checking');start();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(queryAdmin){document.title='تحریریه | جیرفت گزارش';$('#mark').innerHTML=$('header .brand').innerHTML;manager.showModal();document.querySelector('[data-view="edit"]').classList.add('on');if(!source)note('در حال دریافت فهرست خبرها… در صورت قطع ارتباط صفحه را تازه کن.');manager.onclose=()=>location.replace('./')}
+if(queryAdmin){document.title='ورود تحریریه | جیرفت گزارش';$('#mark').innerHTML=$('header .brand').innerHTML;adminGate(()=>{document.title='تحریریه | جیرفت گزارش';manager.showModal();document.querySelector('[data-view="edit"]').classList.add('on');if(!source)note('در حال دریافت فهرست خبرها… در صورت قطع ارتباط صفحه را تازه کن.');manager.onclose=()=>location.replace('./')})}
 
 </script>
 </body></html>

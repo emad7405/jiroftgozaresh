@@ -68,6 +68,7 @@ export async function api(p,m,request,env){
   const ok=await checkPassword(env,b.password);if(ok==='setup')return json({error:'setup',setup:true},409);if(ok!==true){await slow();return json({error:'رمز تحریریه درست نیست.'},403)}
   if(p==='/api/site'){const s=b.site||{};if(Array.isArray(s.ads))for(const a of s.ads)if(String(a?.img||'').startsWith('data:image/'))a.img=await storeImg(env,a.img);
    const clean=cleanSite(s);await env.NEWS.put('site',JSON.stringify(clean));return json({ok:true,site:clean})}
+  if(b.action==='check')return json({ok:true});
   const d=db(env);
   if(b.action==='stats')return json(await d.stats());
   if(b.action==='pending')return json(await d.pending());
