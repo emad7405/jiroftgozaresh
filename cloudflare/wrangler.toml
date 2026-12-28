@@ -10,3 +10,11 @@ rules = [
 [[kv_namespaces]]
 binding = "NEWS"
 id = "b28a35783e7a43c29393bda68ce23674"
+
+[[durable_objects.bindings]]
+name = "SITEDB"
+class_name = "SiteDB"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SiteDB"]

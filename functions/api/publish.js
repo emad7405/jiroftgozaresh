@@ -4,7 +4,7 @@ async function storeImg(env,pid,data){const m=data.match(/^data:(image\/(?:webp|
   const id=(pid.replace(/[^\w-]/g,'').slice(0,40)||'img')+'-'+crypto.randomUUID().slice(0,8);await env.NEWS.put('img:'+id,bin,{metadata:{type:m[1]}});return {url:'/api/img/'+id}}
 const S=(v,n)=>typeof v==='string'&&v.length<=n;
 function valid(p){return p&&S(p.id,80)&&S(p.title,300)&&p.title.trim()&&S(p.body,60000)&&p.body.trim()&&S(p.stamp,40)&&!isNaN(Date.parse(p.stamp))
-  &&['lead','author','region','section','urgent','video','updated','source','srcurl','tags'].every(k=>p[k]==null||S(p[k],k==='lead'?2000:500))&&(p.pic==null||S(p.pic,9e6))&&(p.gallery==null||S(p.gallery,4e7))}
+  &&['lead','author','region','section','urgent','video','updated','source','srcurl','tags','poll'].every(k=>p[k]==null||S(p[k],k==='lead'?2000:k==='poll'?1200:500))&&(p.pic==null||S(p.pic,9e6))&&(p.gallery==null||S(p.gallery,4e7))}
 export async function onRequestPost({env,request}){
   let b;try{b=await readBody(request,4e7)}catch{return json({error:'درخواست نامعتبر است.'},400)}
   const ok=await checkPassword(env,b.password);

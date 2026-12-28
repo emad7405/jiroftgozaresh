@@ -404,6 +404,83 @@ html.a-spacing #story .abody>p{text-align:right}
 
 
 .erasaneh{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:4px;min-height:44px}.erasaneh:empty{display:none}.erasaneh img{max-height:72px;width:auto;display:block}
+
+/* ===== pro features ===== */
+.share .et{background:#EE7F22}.share .bl{background:#1FA97A}
+.share .ghost{background:#e3e8f2!important;color:#0B1630!important}
+html[data-theme=dark] .share .ghost{background:#1c2b55!important;color:#E7ECF8!important}
+#ameta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;color:var(--mute);margin:-6px 0 16px}
+#ameta a{color:var(--red);font-weight:700}
+.ad{display:block;margin:14px 0;position:relative;border-radius:14px;overflow:hidden;line-height:0}
+.ad img{width:100%;height:auto;display:block}
+.ad small{position:absolute;top:8px;left:8px;background:#081634c0;color:#fff;font-size:11px;line-height:1.6;padding:1px 8px;border-radius:6px}
+#widgets{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:34px 0 8px}
+.wbox{background:#fff;border-radius:20px;padding:18px 18px 14px;box-shadow:0 20px 40px -30px #0b1a4a80;min-width:0}
+html[data-theme=dark] .wbox{background:#0E1A3A}
+.wbox h3{font-size:17px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.wbox h3:before{content:'';width:4px;height:18px;border-radius:3px;background:var(--red)}
+.wtabs{display:flex;gap:6px;margin-bottom:8px}.wtabs button{border:0;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:800;background:#eef1f8;color:#33415f;min-height:34px}
+.wtabs button[aria-selected=true]{background:var(--navy);color:#fff}
+html[data-theme=dark] .wtabs button{background:#1c2b55;color:#C9D4EE}html[data-theme=dark] .wtabs button[aria-selected=true]{background:var(--red)}
+.mlist{list-style:none;padding:0;margin:0;counter-reset:m}.mlist li{counter-increment:m;display:flex;gap:10px;padding:8px 0;border-top:1px solid #e6eaf3;font-size:14px;font-weight:700;line-height:1.8}
+html[data-theme=dark] .mlist li{border-color:#22325c}
+.mlist li:before{content:counter(m,persian);flex:none;width:26px;height:26px;border-radius:8px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;margin-top:2px}
+.mlist a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mlist small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.wx{display:flex;align-items:center;gap:14px}.wx b{font-size:40px;font-weight:900;line-height:1.2;direction:ltr}.wx span{font-size:14px;color:var(--mute);line-height:1.9}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+.wbox .src{display:block;font-size:11px;color:var(--mute);margin-top:8px}
+#cmts{margin-top:30px}#cmts h4,#poll h4{font-weight:900;font-size:20px;margin-bottom:12px}
+.cmt{padding:12px 14px;border-radius:14px;background:#f3f5fa;margin-bottom:10px}html[data-theme=dark] .cmt{background:#16244a}
+.cmt b{font-size:14px}.cmt time{font-size:12px;color:var(--mute);margin-right:8px}.cmt p{margin-top:4px;font-size:15px;line-height:2;white-space:pre-line;overflow-wrap:anywhere}
+#cform{display:grid;gap:10px;margin-top:14px}
+#cform input,#cform textarea{width:100%;border:2px solid #d5dbe8;border-radius:12px;padding:10px 12px;background:#fff;color:#0B1630;font-size:15px}
+html[data-theme=dark] #cform input,html[data-theme=dark] #cform textarea{background:#0b1530;color:#E7ECF8;border-color:#33456f}
+#cform textarea{min-height:110px;resize:vertical}
+#cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#cform button{justify-self:start;min-height:46px;padding:0 26px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:800}
+#cmsg{font-size:14px;color:var(--mute)}
+#poll{margin-top:28px;padding:18px;border-radius:18px;background:#f3f5fa}html[data-theme=dark] #poll{background:#16244a}
+#poll .opts{display:grid;gap:8px}
+#poll button.opt{text-align:right;min-height:46px;border-radius:12px;border:2px solid #c7cfe0;background:#fff;color:#0B1630;font-weight:700;padding:8px 14px}
+html[data-theme=dark] #poll button.opt{background:#0E1A3A;color:#E7ECF8;border-color:#33456f}
+.bar{position:relative;border-radius:12px;background:#e3e8f2;overflow:hidden;min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:14px}
+html[data-theme=dark] .bar{background:#0E1A3A}
+.bar i{position:absolute;inset:0 0 0 auto;background:#E3162F33}.bar span{position:relative;flex:1}.bar em{position:relative;font-style:normal;font-weight:900}
+#pageBox{margin:22px auto 0;width:min(980px,100%);background:#fff;border-radius:26px;padding:clamp(20px,4vw,44px);box-shadow:0 30px 60px -40px #0b1a4a90;line-height:2.1}
+html[data-theme=dark] #pageBox{background:#0E1A3A}
+#pageBox h1{font-size:clamp(24px,3vw,34px);font-weight:900;margin-bottom:14px}
+#pageBox p{text-align:justify;margin-bottom:12px;white-space:pre-line}
+#pageBox .kv{font-size:15px;margin:18px 0}
+#pageBox select{border:2px solid #d5dbe8;border-radius:12px;padding:8px 12px;min-height:44px;background:#fff;color:#0B1630}
+.alist{list-style:none;padding:0;margin:16px 0 0}.alist li{padding:12px 0;border-top:1px solid #e6eaf3;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+html[data-theme=dark] .alist li{border-color:#22325c}
+.alist a{font-weight:800}.alist small{color:var(--mute)}
+.fl{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.fl a{color:#C9D4EE;font-weight:700;padding:8px 0}
+#tools{width:min(860px,96%);max-height:92vh;border:0;border-radius:22px;padding:0;background:#f6f8fc;color:#0B1630}
+#tools::backdrop{background:#081634c0}
+#tools header{position:sticky;top:0;background:#081634;color:#fff;padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2}
+#tools header b{font-size:18px;margin-left:auto}
+#tools header button{border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:800;background:#ffffff1a;color:#fff}
+#tools header button[aria-selected=true]{background:#E3162F}
+#tools .tb{padding:18px}
+#tools label{display:block;font-weight:700;font-size:14px;margin-top:12px}
+#tools input,#tools textarea,#tools select{width:100%;border:1px solid #cfd7e6;border-radius:10px;padding:9px 12px;background:#fff;font-size:15px;margin-top:4px}
+#tools textarea{min-height:90px}
+#tools .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#tools .row button,#tools .act{border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:800;background:#081634;color:#fff}
+#tools .act.red{background:#E3162F}#tools .act.gray{background:#e3e8f2;color:#0B1630}
+#tools .card2{background:#fff;border-radius:14px;padding:12px 14px;margin-top:10px;box-shadow:0 6px 18px -14px #0b1a4a}
+#tools .card2 p{white-space:pre-line;margin:6px 0;font-size:14px;line-height:1.9}
+#tools .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#tools .nums div{background:#fff;border-radius:14px;padding:12px;text-align:center}#tools .nums b{display:block;font-size:26px;font-weight:900}
+#tools .adrow{display:grid;grid-template-columns:110px 1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}
+#tools .adrow img{max-height:44px;max-width:100%;border-radius:6px}
+#tools #tmsg{display:block;margin-top:10px;font-weight:700}
+@media(max-width:1100px){#widgets{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){#widgets{grid-template-columns:1fr}#tools .adrow{grid-template-columns:1fr 1fr}#tools .nums b{font-size:20px}}
+@media print{header,nav,.ticker,footer,.share,#cmts,#related,.ad,#widgets,#breaking,#prog,.skip,.mobile-search,#story .close,#poll,#ttsNote,.cta,#hero,.sh,#items{display:none!important}
+ body{background:#fff!important;color:#000!important}main,#story{zoom:1!important;box-shadow:none!important;width:100%!important}#story .ahero{height:auto!important;color:#000!important;display:block}#story .ahero:after,#story .ahero .cover{display:none!important}#story .ahead h1{color:#000!important}#story .ahead em{color:#333!important}#story .abody{padding:10px 0!important;font-size:13pt}#story:after{content:'منبع: جیرفت گزارش';display:block;margin-top:20px;font-size:10pt;color:#555}}
 </style></head><body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
 <header>
@@ -415,11 +492,11 @@ html.a-spacing #story .abody>p{text-align:right}
 <nav class="w" id="nav" aria-label="بخش‌ها"></nav>
 <div class="ticker" id="ticker" role="region" aria-label="سرخط خبرها"><b>سرخط</b><button class="tickPause" id="tickPause" type="button" aria-pressed="false" aria-label="توقف حرکت سرخط"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><div class="track" id="track"></div></div>
 </header>
-<main class="w" id="main" tabindex="-1">
+<main class="w" id="main" tabindex="-1"><div id="adTop"></div><section id="pageBox" hidden></section>
 <div class="strip"><span id="status" role="status"></span><small class="stamp"></small></div>
-<article id="story" hidden aria-label="متن خبر"><div id="prog"><i></i></div><a class="close" href="./">→ بازگشت به خانه</a><div class="ahero"><span class="cover" id="acover"></span><div class="ahead"><span class="tag" id="atag"></span><h1 tabindex="-1"></h1><em></em></div></div><div class="abody"><div id="avid"></div><strong></strong><img hidden alt=""><p></p><div id="agal"></div><div id="asrc"></div><div id="atags"></div>
-<div class="share"><a class="tg" id="tg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.5 1.5Z"/></svg>تلگرام</a><a class="wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.8-.2 1.4Z"/></svg>واتس‌اپ</a><button id="share" type="button">کپی پیوند خبر</button><button type="button" id="artPoster" style="background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>پوستر اینستاگرام</button></div>
-<section id="related" hidden><h4>خبرهای مرتبط</h4><div class="grid"></div></section></div></article>
+<article id="story" hidden aria-label="متن خبر"><div id="prog"><i></i></div><a class="close" href="./">→ بازگشت به خانه</a><div class="ahero"><span class="cover" id="acover"></span><div class="ahead"><span class="tag" id="atag"></span><h1 tabindex="-1"></h1><em></em></div></div><div class="abody"><div id="ameta"></div><div id="avid"></div><strong></strong><img hidden alt=""><p></p><div id="agal"></div><div id="asrc"></div><div id="atags"></div>
+<div class="share"><a class="tg" id="tg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.5 1.5Z"/></svg>تلگرام</a><a class="wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.8-.2 1.4Z"/></svg>واتس‌اپ</a><a class="et" id="et" target="_blank" rel="noopener">ایتا</a><a class="bl" id="bl" target="_blank" rel="noopener">بله</a><button id="share" type="button">کپی پیوند خبر</button><button id="shortLink" type="button" class="ghost">پیوند کوتاه</button><button id="printBtn" type="button" class="ghost">نسخهٔ چاپی</button><button type="button" id="artPoster" style="background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>پوستر اینستاگرام</button></div>
+<div id="adArticle"></div><section id="poll" hidden aria-labelledby="pollT"><h4 id="pollT"></h4><div class="opts"></div><small id="pmsg" role="status"></small></section><section id="cmts" aria-labelledby="cmtsT"><h4 id="cmtsT">نظرهای خوانندگان</h4><div id="clist"></div><form id="cform" novalidate><label class="hp" aria-hidden="true">وب‌سایت<input name="website" tabindex="-1" autocomplete="off"></label><label>نام (اختیاری)<input name="name" maxlength="40" autocomplete="nickname"></label><label>نظر شما<textarea name="text" maxlength="1500" required></textarea></label><button type="submit">ارسال نظر</button><small id="cmsg" role="status">نظرها پس از تأیید تحریریه نمایش داده می‌شوند.</small></form></section><section id="related" hidden><h4>خبرهای مرتبط</h4><div class="grid"></div></section></div></article>
 <button id="breaking" hidden type="button"><b>فوری</b><span></span></button>
 <input class="mobile-search" type="search" id="q2" placeholder="جست‌وجو در خبرها…" aria-label="جست‌وجو">
 <section hidden id="sectionTop"><a href="./">خانه</a> / <span id="crumb"></span><h1></h1><small></small></section>
@@ -428,11 +505,12 @@ html.a-spacing #story .abody>p{text-align:right}
 <div class="bars" id="bars"></div></section>
 <div class="sh"><h2 id="listTitle">تازه‌ترین خبرها</h2><div class="line"></div></div>
 <section class="grid" id="items"></section>
+<section id="widgets" aria-label="ابزارک‌ها" hidden><div class="wbox" id="wTop"><h3>پربازدیدها</h3><div class="wtabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-days="1">امروز</button><button type="button" role="tab" aria-selected="false" data-days="7">هفته</button></div><ol class="mlist"></ol></div><div class="wbox" id="wWx"><h3>هوای جیرفت</h3><div class="wx"><b>–</b><span>در حال دریافت…</span></div><dl class="kv"></dl><small class="src">منبع: Open-Meteo</small></div><div class="wbox" id="wPray"><h3>اوقات شرعی جیرفت</h3><dl class="kv"></dl><small class="src">محاسبه برای جیرفت، افق تهران</small></div><div class="wbox" id="wPrice" hidden><h3>قیمت روز محصولات</h3><dl class="kv"></dl><small class="src"></small></div><div id="adSide"></div></section>
 <section id="videoSec" hidden><div class="sh"><h2>ویدیو</h2><div class="line"></div></div><div class="grid" id="videos"></div></section>
 <section id="photoSec" hidden><div class="sh"><h2>جنوب کرمان در قاب تصویر</h2><div class="line"></div><a class="morelink" href="./?page=photos">همه گزارش‌های تصویری ←</a></div><div id="photos"></div></section>
 <section class="cta"><div><h2>از محله‌تان چه خبر؟</h2><p>گزارش خود را آماده کنید؛ پس از راه‌اندازی، گزارش‌ها با تأیید تحریریه منتشر می‌شوند.</p></div><button class="btn" onclick="openReport()">نوشتن گزارش</button></section>
 </main>
-<footer><div class="w"><span>جیرفت گزارش · جیرفت، عنبرآباد و جنوب کرمان</span><span class="stamp"></span><button type="button" class="linkish" onclick="openA11y()" style="background:none;border:0;color:#C9D4EE;font-weight:700;padding:10px 4px">دسترسی‌پذیری</button><a href="./?admin=1" style="color:#C9D4EE;font-weight:700;padding:10px 4px">ورود تحریریه</a><div class="erasaneh" aria-label="نماد سامانه جامع رسانه‌های کشور"><div id="div_eRasanehTrustseal_100831"></div></div><script src="https://trustseal.e-rasaneh.ir/trustseal.js"></script><script>try{eRasaneh_Trustseal(100831, true)}catch(e){}</script></div></footer>
+<footer><div class="w"><span>جیرفت گزارش · جیرفت، عنبرآباد و جنوب کرمان</span><span class="stamp"></span><span class="fl"><a href="./?page=about">درباره ما و تماس</a><a href="./?page=archive">آرشیو</a><a href="./rss.xml">خبرخوان RSS</a><span id="socials" class="fl"></span></span><button type="button" class="linkish" onclick="openA11y()" style="background:none;border:0;color:#C9D4EE;font-weight:700;padding:10px 4px">دسترسی‌پذیری</button><a href="./?admin=1" style="color:#C9D4EE;font-weight:700;padding:10px 4px">ورود تحریریه</a><div class="erasaneh" aria-label="نماد سامانه جامع رسانه‌های کشور"><div id="div_eRasanehTrustseal_100831"></div></div><script src="https://trustseal.e-rasaneh.ir/trustseal.js"></script><script>try{eRasaneh_Trustseal(100831, true)}catch(e){}</script></div></footer>
 
 <dialog id="a11y" aria-labelledby="a11yT"><h2 id="a11yT">دسترسی‌پذیری</h2><p>صفحه را برای خودتان راحت‌تر کنید. این تنظیمات روی همین دستگاه ذخیره می‌شود.</p>
 <fieldset><legend>اندازه متن</legend><div class="fzRow" role="group" aria-label="اندازه متن"><button type="button" data-fz="1" aria-pressed="false">عادی</button><button type="button" data-fz="1.15" aria-pressed="false">بزرگ</button><button type="button" data-fz="1.3" aria-pressed="false">بزرگ‌تر</button><button type="button" data-fz="1.5" aria-pressed="false">خیلی بزرگ</button></div></fieldset>
@@ -442,6 +520,19 @@ html.a-spacing #story .abody>p{text-align:right}
 <button type="button" class="tgl" role="switch" aria-checked="false" data-k="spacing"><span>فاصله‌گذاری خوانا<small>فاصله بیشتر بین سطرها و کلمه‌ها؛ مناسب خوانش‌پریشی</small></span><i aria-hidden="true"></i></button>
 <details><summary>راهنمای صفحه‌کلید و صفحه‌خوان</summary><p>کلید Tab بین بخش‌ها جابه‌جا می‌شود و اولین Tab گزینهٔ «رفتن به محتوای اصلی» را نشان می‌دهد. در گالری عکس، کلیدهای جهت عکس بعدی و قبلی را نشان می‌دهند و Esc پنجره را می‌بندد. صفحه با NVDA، TalkBack و VoiceOver قابل استفاده است. اگر جایی برایتان قابل استفاده نبود، به تحریریه خبر دهید.</p></details>
 <div class="acts"><button type="button" id="a11yReset">بازنشانی</button><button type="button" id="a11yDone">تمام</button></div></dialog>
+<dialog id="tools" aria-label="مدیریت سایت"><header><b>مدیریت سایت</b><button type="button" data-t="stats">آمار</button><button type="button" data-t="comments">نظرها</button><button type="button" data-t="site">تنظیمات سایت</button><button type="button" onclick="this.closest('dialog').close()" aria-label="بستن">بستن ×</button></header>
+<div class="tb"><label>رمز تحریریه<input id="toolPass" type="password" autocomplete="current-password" dir="ltr"></label><small id="tmsg" role="status"></small>
+<section data-p="stats" hidden><div class="row"><button type="button" class="act" id="loadStats">نمایش آمار</button></div><div id="statsBox"></div></section>
+<section data-p="comments" hidden><div class="row"><button type="button" class="act" id="loadPend">نمایش نظرهای در انتظار</button></div><div id="pendBox"></div></section>
+<section data-p="site" hidden><form id="siteForm">
+<label>متن «درباره ما»<textarea name="about" maxlength="4000"></textarea></label>
+<label>صاحب امتیاز<input name="owner" maxlength="120"></label><label>مدیرمسئول<input name="manager" maxlength="120"></label>
+<label>نشانی دفتر<input name="address" maxlength="300"></label><label>تلفن<input name="phone" maxlength="60" dir="ltr"></label><label>ایمیل<input name="email" maxlength="120" dir="ltr"></label>
+<label>کانال تلگرام <small>نشانی کامل</small><input name="telegram" dir="ltr" placeholder="https://t.me/…"></label><label>کانال ایتا<input name="eitaa" dir="ltr" placeholder="https://eitaa.com/…"></label><label>کانال بله<input name="bale" dir="ltr" placeholder="https://ble.ir/…"></label><label>اینستاگرام<input name="instagram" dir="ltr" placeholder="https://instagram.com/…"></label>
+<label>قیمت روز محصولات <small>هر خط: نام | قیمت | واحد — مثلاً: خرمای مضافتی | ۸۵٬۰۰۰ | تومان/کیلو</small><textarea name="prices" rows="5"></textarea></label>
+<label>تاریخ و منبع قیمت‌ها<input name="pricesDate" maxlength="120" placeholder="مثلاً: ۸ دی، میدان میوه و ترهٔ بار جیرفت"></label>
+<b style="display:block;margin-top:16px">تبلیغات بنری</b><small>جایگاه بالا (زیر منو)، کنار ابزارک‌ها، یا داخل خبر. تصویر حداکثر ۱٫۵ مگابایت.</small><div id="adRows"></div>
+<div class="row"><button type="button" class="act gray" id="addAd">افزودن بنر</button><button type="submit" class="act red">ذخیره تنظیمات</button></div></form></section></div></dialog>
 <dialog id="lightbox" aria-label="گالری تصاویر"><button class="close" type="button" onclick="this.parentNode.close()" aria-label="بستن">بستن ×</button><button class="lb prev" type="button" aria-label="عکس قبلی">›</button><img alt=""><button class="lb next" type="button" aria-label="عکس بعدی">‹</button><output aria-live="polite"></output></dialog>
 <dialog id="poster" aria-label="پوستر اینستاگرام"><button class="close" type="button" onclick="this.parentNode.close()" aria-label="بستن">بستن ×</button><h3>پوستر استوری و ریلز</h3><div class="pv"><span>در حال ساخت پوستر…</span></div><div class="row"><button class="ig" type="button" id="igShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>اشتراک در اینستاگرام</button><button class="dl" type="button" id="dlPoster">دانلود پوستر</button></div><small id="pnote">در منوی اشتراک گوشی، اینستاگرام و سپس «استوری» یا «ریلز» را انتخاب کنید.</small></dialog>
 <dialog id="report"><button class="close" type="button" onclick="this.parentNode.close()" aria-label="بستن">بستن ×</button><h2>گزارش مردمی</h2><p>فعلاً فقط می‌توانید متن را آماده و کپی کنید. هیچ اطلاعاتی ارسال نمی‌شود. گزارش‌ها پس از راه‌اندازی فقط با تأیید تحریریه منتشر می‌شوند.</p>
@@ -503,7 +594,7 @@ html.a-spacing #story .abody>p{text-align:right}
   <rect width="8" height="4" x="10" y="6" rx="1" />
 </svg>
 منتشرشده‌ها <i id="np">۰</i></button>
-<a href="./"><!-- @license lucide-static v1.96.0 - ISC -->
+<button type="button" data-tool="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> آمار بازدید</button><button type="button" data-tool="comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> نظرها <i id="npend"></i></button><button type="button" data-tool="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> تنظیمات سایت</button><a href="./"><!-- @license lucide-static v1.96.0 - ISC -->
 <svg aria-hidden="true"
   class="lucide lucide-arrow-up-left"
   xmlns="http://www.w3.org/2000/svg"
@@ -647,7 +738,7 @@ html.a-spacing #story .abody>p{text-align:right}
 </svg>
  تنظیمات انتشار</b>
 <label>منطقه<select id="region"><option>جنوب کرمان</option><option>جیرفت</option><option>عنبرآباد</option></select></label>
-<label>سرویس خبری<select id="cat"></select></label><label>اولویت<select id="urgent"><option value="0">عادی</option><option value="1">خبر فوری (نوار قرمز بالای سایت)</option></select></label><label>پیوند ویدیو <small>یوتیوب یا آپارات، اختیاری</small><input id="video" type="url" dir="ltr" placeholder="https://www.aparat.com/v/…"></label><label>منبع خبر <small>اختیاری</small><input id="source" maxlength="120" placeholder="مثلاً خبرنگار جیرفت گزارش یا ایرنا"></label><label>پیوند منبع <small>اختیاری</small><input id="srcurl" type="url" dir="ltr" placeholder="https://…"></label><label>برچسب‌ها <small>با ویرگول جدا کنید</small><input id="tags" maxlength="300" placeholder="هلیل‌رود، سیلاب، کشاورزی"></label><label>نام نویسنده<input id="author" maxlength="70" placeholder="تحریریه جیرفت گزارش"></label></article></div>
+<label>سرویس خبری<select id="cat"></select></label><label>اولویت<select id="urgent"><option value="0">عادی</option><option value="1">خبر فوری (نوار قرمز بالای سایت)</option></select></label><label>پیوند ویدیو <small>یوتیوب یا آپارات، اختیاری</small><input id="video" type="url" dir="ltr" placeholder="https://www.aparat.com/v/…"></label><label>منبع خبر <small>اختیاری</small><input id="source" maxlength="120" placeholder="مثلاً خبرنگار جیرفت گزارش یا ایرنا"></label><label>پیوند منبع <small>اختیاری</small><input id="srcurl" type="url" dir="ltr" placeholder="https://…"></label><label>برچسب‌ها <small>با ویرگول جدا کنید</small><input id="tags" maxlength="300" placeholder="هلیل‌رود، سیلاب، کشاورزی"></label><label>نام نویسنده<input id="author" maxlength="70" placeholder="تحریریه جیرفت گزارش"></label><label>نظرسنجی <small>اختیاری؛ پرسش</small><input id="pollQ" maxlength="200" placeholder="مثلاً: وضعیت جاده جیرفت–کهنوج را چطور می‌بینید؟"></label><label>گزینه‌های نظرسنجی <small>هر گزینه در یک خط، ۲ تا ۶ گزینه</small><textarea id="pollOpts" rows="3" maxlength="600"></textarea></label><textarea id="poll" hidden></textarea></article></div>
 <div class="actions"><button type="button" id="saveDraft"><!-- @license lucide-static v1.96.0 - ISC -->
 <svg aria-hidden="true"
   class="lucide lucide-save"
@@ -757,7 +848,7 @@ const sample=posts.map(([section,title,body],i)=>({section,title,body,id:'sample
 const scenes=['p','s0','s1','s2','s3'];// sample i -> sprite cell
 function btn(t,fn){let e=document.createElement('button');e.type='button';e.textContent=t;e.onclick=fn;return e}
 const routes={home:'خانه',special:'ویژه خبری',photos:'گزارش تصویری','south-kerman':'جنوب کرمان',jiroft:'جیرفت',anbarabad:'عنبرآباد',politics:'سیاسی',economy:'اقتصادی',social:'اجتماعی',accidents:'حوادث',health:'سلامت',education:'آموزش',sports:'ورزشی',agriculture:'کشاورزی',roads:'راه‌ها',culture:'فرهنگ',reports:'گزارش مردمی'};
-const QS=new URLSearchParams(location.search),newsId=QS.get('news');if(!newsId&&/^#news-/.test(location.hash))location.replace('./?news='+encodeURIComponent(location.hash.slice(6)));
+const QS=new URLSearchParams(location.search),newsId=QS.get('news');var extraPage=['about','archive'].includes(QS.get('page'))?QS.get('page'):null,siteCfg={};if(!newsId&&/^#news-/.test(location.hash))location.replace('./?news='+encodeURIComponent(location.hash.slice(6)));
 const link=p=>'./?news='+encodeURIComponent(p.id),openNews=p=>location.assign(link(p));
 const query=QS.get('page'),route=Object.hasOwn(routes,query)?query:'home',sectionName=routes[route];
 const tags=['سیاسی','اقتصادی','اجتماعی','ویژه خبری','حوادث','سلامت','آموزش','ورزشی','کشاورزی','راه‌ها','فرهنگ','گزارش مردمی'];
@@ -784,7 +875,7 @@ function read(p){const mins=Math.max(1,Math.round(words(p.body+' '+(p.lead||''))
  const url=location.origin+location.pathname+'?news='+encodeURIComponent(p.id);current=p;document.title=p.title+' | جیرفت گزارش';requestAnimationFrame(()=>{const h=$('#story .ahead h1');if(h&&!story.hidden)h.focus({preventScroll:true})});document.querySelector('meta[name=description]')?.setAttribute('content',p.lead||p.body.slice(0,160));
  const src=$('#asrc');src.replaceChildren();if(p.source){src.append('منبع: ');if(/^https:\/\//.test(p.srcurl||'')){const a=document.createElement('a');a.href=p.srcurl;a.target='_blank';a.rel='noopener nofollow';a.textContent=p.source;src.append(a)}else src.append(p.source)}
  const tg=$('#atags');tg.replaceChildren(...(p.tags||'').split(/[،,]/).map(x=>x.trim()).filter(Boolean).slice(0,12).map(x=>{const a=document.createElement('a');a.href='./?q='+encodeURIComponent(x);a.textContent=x;return a}));
- $('#tg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(p.title);
+ $('#tg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(p.title);$('#et').href='https://eitaa.com/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(p.title);$('#bl').href='https://ble.ir/share?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(p.title);storyExtras(p);
  $('#wa').href='https://wa.me/?text='+encodeURIComponent(p.title+'\n'+url);
  $('#share').textContent='کپی پیوند خبر';
  const rel=data.filter(x=>x!==p&&topic(x.section)===topic(p.section)).concat(data.filter(x=>x!==p&&topic(x.section)!==topic(p.section))).slice(0,3);
@@ -930,7 +1021,8 @@ function displayFeed(records,any,mode){live=records;live.forEach(p=>p.date=new D
  $('#status').textContent=mode==='online'?(any?'':'نسخهٔ آزمایشی · متن و تصاویر نمونه'):(mode==='checking'?'در حال دریافت خبرها…':'ارتباط برقرار نشد · '+(any?'آخرین نسخهٔ ذخیره‌شده':'مطالب نمونه'));
  buildTicker();buildBreaking();
  if(newsId){const pool=!any?sample:live,p=pool.find(x=>x.id===newsId);data=pool;articleMode(p,mode);return}
- if(route==='home')buildHero(data);render()}
+ if(extraPage){showExtra(mode);return}
+ if(route==='home')buildHero(data);render();afterRender()}
 function articleMode(p,mode){for(const sel of ['#hero','#sectionTop','.sh','#items','#videoSec','#photoSec','.cta','.mobile-search'])document.querySelectorAll(sel).forEach(e=>e.hidden=true);
  $('#breaking').hidden=true;if(p){if(current!==p||story.hidden)read(p)}else if(mode!=='checking'){story.hidden=false;$('#story .ahead h1').textContent='این خبر پیدا نشد';$('#story .abody>p').textContent='ممکن است حذف یا جابه‌جا شده باشد.';$('#related').hidden=true;$('#story .share').hidden=true;$('#atag').hidden=true}}
 function savedFeed(mode){let recent;try{recent=JSON.parse(localStorage.getItem(archiveKey))}catch{}if(recent&&Array.isArray(recent.records)&&Date.now()-recent.time<86400000)displayFeed(recent.records,recent.any,mode);else if(mode==='checking'){skeleton();$('#status').textContent='در حال دریافت خبرها…'}else displayFeed([],false,mode)}
@@ -940,7 +1032,7 @@ async function start(){if(refreshing)return;refreshing=true;try{const items=awai
 let edit=null;
 const queryAdmin=new URLSearchParams(location.search).get('admin')==='1'
 let source=null,view='edit',imageData='',draftID='',draftTimer,uploadID=0,processing=false;
-const fields=['title','body','lead','author','pic','region','cat','urgent','video','source','srcurl','tags','gallery'],draftKey='jg-device-drafts-3',fa=n=>n.toLocaleString('fa-IR');
+const fields=['title','body','lead','author','pic','region','cat','urgent','video','source','srcurl','tags','gallery','poll'],draftKey='jg-device-drafts-3',fa=n=>n.toLocaleString('fa-IR');
 function note(msg){$('#notice').textContent=msg}
 function state(msg){$('#saveState').textContent=msg}
 function getDrafts(){try{return JSON.parse(localStorage.getItem(draftKey)||'[]')}catch{return []}}
@@ -977,7 +1069,7 @@ function openEdit(p={},isDraft=false){
  edit=isDraft?(p.original?{id:p.original,rank:p.revision}:null):(p.id?p:null);draftID=p.localId||'';
  editor.reset();imageData=p.pic?.startsWith('data:image/webp;base64,')?p.pic:'';
  for(let k of fields){let val=k==='cat'?p.section:p[k];if(val&&!(k==='pic'&&imageData))$('#'+k).value=val}
- setPhoto();renderGal();state('');$('#count').textContent=fa((p.body||'').trim().split(/\s+/).filter(Boolean).length)+' واژه';switchTo('edit')
+ setPhoto();renderGal();pollLoad(p.poll);state('');$('#count').textContent=fa((p.body||'').trim().split(/\s+/).filter(Boolean).length)+' واژه';switchTo('edit')
 }
 function listPublished(){
  $('#inside').hidden=false;let ds=getDrafts();$('#nd').textContent=fa(ds.length);$('#np').textContent=fa(source.length);
@@ -1062,6 +1154,109 @@ editor.onsubmit=e=>{
 };
 
 setInterval(()=>{if(!document.hidden&&!$('dialog[open]'))start()},60000);
+/* ===== pro features ===== */
+document.getElementById('ssr')?.remove();
+function API(x){return new URL('./api/'+x,location.href).href}
+function faN(n){return Number(n||0).toLocaleString('fa-IR')}
+async function jget(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()}
+async function jpost(u,b){const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});let j={};try{j=await r.json()}catch{}return {status:r.status,...j}}
+function el(t,props={},...kids){const e=document.createElement(t);for(const[k,v]of Object.entries(props)){if(k==='text')e.textContent=v;else if(k==='cls')e.className=v;else e.setAttribute(k,v)}e.append(...kids);return e}
+var safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+function adEl(a){const img=el('img',{src:a.img.startsWith('/api/')?'.'+a.img:a.img,alt:a.alt||'آگهی',loading:'lazy'});const w=a.link?el('a',{href:a.link,target:'_blank',rel:'sponsored noopener',cls:'ad'},img,el('small',{text:'آگهی'})):el('div',{cls:'ad'},img,el('small',{text:'آگهی'}));return w}
+function renderAds(){const ads=siteCfg.ads||[];for(const[slot,id]of[['top','#adTop'],['side','#adSide'],['article','#adArticle']]){const box=$(id);if(!box)continue;box.replaceChildren(...ads.filter(a=>a.slot===slot).slice(0,3).map(adEl))}}
+function renderSocials(){const box=$('#socials');if(!box)return;const L=[['telegram','تلگرام'],['eitaa','ایتا'],['bale','بله'],['instagram','اینستاگرام']];box.replaceChildren(...L.filter(([k])=>safeUrl(siteCfg[k])).map(([k,n])=>el('a',{href:siteCfg[k],target:'_blank',rel:'noopener',text:n})))}
+function renderPrices(){const b=$('#wPrice');if(!b)return;const pr=siteCfg.prices||[];b.hidden=!pr.length;if(!pr.length)return;b.querySelector('.kv').replaceChildren(...pr.flatMap(x=>[el('dt',{text:x.name}),el('dd',{text:x.price+(x.unit?' '+x.unit:'')})]));b.querySelector('.src').textContent=siteCfg.pricesDate||''}
+jget(API('site')).then(c=>{siteCfg=c||{};renderAds();renderSocials();renderPrices();if(extraPage==='about'&&!$('#pageBox').hidden)showExtra()}).catch(()=>{});
+/* most read */
+async function loadTop(days){const ol=$('#wTop .mlist');try{const rows=await jget(API('top?days='+days)),pool=[...live,...sample];const items=rows.map(r=>({p:pool.find(x=>x.id===r.id),n:r.n})).filter(x=>x.p);
+ if(!items.length){ol.replaceChildren(el('li',{},el('span',{text:'هنوز آماری ثبت نشده است.'})));return}
+ ol.replaceChildren(...items.slice(0,6).map(({p,n})=>el('li',{},el('div',{},el('a',{href:link(p),text:p.title}),el('small',{text:faN(n)+' بازدید'})))))}catch{ol.replaceChildren(el('li',{},el('span',{text:'فهرست در دسترس نیست.'})))}}
+document.querySelectorAll('#wTop .wtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#wTop .wtabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));loadTop(+b.dataset.days)});
+/* weather */
+var WX={0:'صاف',1:'کمی ابری',2:'نیمه‌ابری',3:'ابری',45:'مه',48:'مه',51:'نم‌نم باران',53:'نم‌نم باران',55:'نم‌نم باران',61:'باران سبک',63:'باران',65:'باران شدید',71:'برف سبک',73:'برف',75:'برف شدید',80:'رگبار',81:'رگبار',82:'رگبار شدید',95:'رعدوبرق',96:'رعدوبرق و تگرگ',99:'رعدوبرق و تگرگ'};
+async function loadWx(){const b=$('#wWx');try{const d=await jget(API('weather')),c=d.current||{},dd=d.daily||{};b.querySelector('.wx b').textContent=Math.round(c.temperature_2m).toLocaleString('fa-IR')+'°';
+ b.querySelector('.wx span').textContent=(WX[c.weather_code]||'')+(dd.temperature_2m_max?` · بیشینه ${Math.round(dd.temperature_2m_max[0]).toLocaleString('fa-IR')}° کمینه ${Math.round(dd.temperature_2m_min[0]).toLocaleString('fa-IR')}°`:'');
+ b.querySelector('.kv').replaceChildren(el('dt',{text:'رطوبت'}),el('dd',{text:faN(c.relative_humidity_2m)+'٪'}),el('dt',{text:'باد'}),el('dd',{text:faN(Math.round(c.wind_speed_10m))+' کیلومتر بر ساعت'}))}catch{b.querySelector('.wx span').textContent='اطلاعات هوا در دسترس نیست.'}}
+/* prayer times (Tehran method) for Jiroft */
+function prayTimes(date,lat=28.678,lng=57.74,tz=3.5){const rad=Math.PI/180,deg=180/Math.PI;const y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate();
+ const A=Math.floor((14-m)/12),Y=y+4800-A,M=m+12*A-3;const jd=d+Math.floor((153*M+2)/5)+365*Y+Math.floor(Y/4)-Math.floor(Y/100)+Math.floor(Y/400)-32045-.5-lng/360;
+ const sun=t=>{const D=jd-2451545+t,g=(357.529+.98560028*D)%360,q=(280.459+.98564736*D)%360,L=(q+1.915*Math.sin(g*rad)+.020*Math.sin(2*g*rad))%360,e=23.439-.00000036*D;
+  const RA=Math.atan2(Math.cos(e*rad)*Math.sin(L*rad),Math.cos(L*rad))*deg/15,dec=Math.asin(Math.sin(e*rad)*Math.sin(L*rad))*deg;let eq=q/15-((RA%24)+24)%24;eq=((eq+12)%24+24)%24-12;return{dec,eq}};
+ const mid=t=>12-sun(t/24).eq,ang=(a,t,dir)=>{const{dec}=sun(t/24);const v=(-Math.sin(a*rad)-Math.sin(dec*rad)*Math.sin(lat*rad))/(Math.cos(dec*rad)*Math.cos(lat*rad));return mid(t)+dir*Math.acos(Math.max(-1,Math.min(1,v)))*deg/15};
+ const adj=h=>h+tz-lng/15;const t={fajr:adj(ang(17.7,5,-1)),sunrise:adj(ang(.833,6,-1)),dhuhr:adj(mid(12)),sunset:adj(ang(.833,18,1)),maghrib:adj(ang(4.5,18,1))};
+ const fmt=h=>{h=(h+24)%24;let H=Math.floor(h),Mi=Math.round((h-H)*60);if(Mi===60){H++;Mi=0}return (H.toString().padStart(2,'0')+':'+Mi.toString().padStart(2,'0')).replace(/\d/g,x=>'۰۱۲۳۴۵۶۷۸۹'[x])};
+ return Object.fromEntries(Object.entries(t).map(([k,v])=>[k,fmt(v)]))}
+function renderPray(){const b=$('#wPray');if(!b)return;const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tehran'}));const t=prayTimes(now);
+ b.querySelector('.kv').replaceChildren(...[['اذان صبح',t.fajr],['طلوع آفتاب',t.sunrise],['اذان ظهر',t.dhuhr],['غروب آفتاب',t.sunset],['اذان مغرب',t.maghrib]].flatMap(([a,v])=>[el('dt',{text:a}),el('dd',{text:v})]))}
+function afterRender(){const w=$('#widgets');if(!w)return;w.hidden=route!=='home'||!!q.value.trim();if(w.hidden)return;loadTop(1);loadWx();renderPray();renderPrices();renderAds()}
+/* extra pages: about, archive, reporter */
+function showExtra(){for(const sel of ['#hero','#sectionTop','.sh','#items','#videoSec','#photoSec','.cta','.mobile-search','#widgets','#breaking'])document.querySelectorAll(sel).forEach(e=>e.hidden=true);
+ const box=$('#pageBox');box.hidden=false;box.replaceChildren();
+ if(extraPage==='about'){document.title='درباره ما | جیرفت گزارش';box.append(el('h1',{text:'درباره جیرفت گزارش'}));
+  const about=siteCfg.about||'جیرفت گزارش، پایگاه خبری جیرفت، عنبرآباد و جنوب کرمان است. اطلاعات کامل این صفحه به‌زودی از سوی تحریریه تکمیل می‌شود.';about.split(/\n{2,}/).forEach(t=>box.append(el('p',{text:t})));
+  const rows=[['صاحب امتیاز',siteCfg.owner],['مدیرمسئول',siteCfg.manager],['نشانی',siteCfg.address],['تلفن',siteCfg.phone],['ایمیل',siteCfg.email]].filter(x=>x[1]);
+  if(rows.length)box.append(el('h2',{text:'اطلاعات تماس',style:'font-size:20px;font-weight:900;margin-top:20px'}),el('dl',{cls:'kv'},...rows.flatMap(([a,v])=>[el('dt',{text:a}),el('dd',{text:v})])));
+  const so=$('#socials')?.cloneNode(true);if(so&&so.children.length){so.removeAttribute('id');so.querySelectorAll('a').forEach(a=>a.style.color='var(--red)');box.append(so)}
+  box.append(el('p',{text:'نماد ثبت در سامانهٔ جامع رسانه‌های کشور (ای‌رسانه) در پایین همهٔ صفحه‌ها قرار دارد.'}));return}
+ const author=QS.get('author'),pool=(live.length?live:sample).filter(p=>!author||p.author===author);
+ document.title=(author?'خبرهای '+author:'آرشیو خبرها')+' | جیرفت گزارش';box.append(el('h1',{text:author?'خبرهای '+author:'آرشیو خبرها'}));
+ const mk=p=>p.stamp?new Date(p.stamp).toLocaleDateString('fa-IR-u-ca-persian',{year:'numeric',month:'long',timeZone:'Asia/Tehran'}):'نمونه‌ها';
+ const months=[...new Set(pool.map(mk))];const sel=el('select',{'aria-label':'انتخاب ماه'},el('option',{value:'',text:'همهٔ ماه‌ها'}),...months.map(m=>el('option',{value:m,text:m})));
+ const ul=el('ul',{cls:'alist'});const draw=()=>ul.replaceChildren(...pool.filter(p=>!sel.value||mk(p)===sel.value).slice(0,300).map(p=>el('li',{},el('a',{href:link(p),text:p.title}),el('small',{text:[p.section,p.date||'',p.author||''].filter(Boolean).join(' · ')}))));
+ sel.onchange=draw;draw();box.append(el('label',{},'ماه: ',sel),ul);if(!pool.length)ul.append(el('li',{text:'خبری پیدا نشد.'}))}
+/* story: views, short link, print, poll, comments */
+function storyExtras(p){const meta=$('#ameta');meta.replaceChildren();
+ if(p.author)meta.append(el('a',{href:'./?page=archive&author='+encodeURIComponent(p.author),text:'خبرهای '+p.author}));
+ const vw=el('span',{text:''});meta.append(vw);
+ try{const k='jg-v-'+p.id;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');jpost(API('view'),{id:p.id})}}catch{}
+ jget(API('counts?ids='+encodeURIComponent(p.id))).then(c=>{const v=c.views?.[p.id],n=c.comments?.[p.id];vw.textContent=[v?faN(v)+' بازدید':'',n?faN(n)+' نظر':''].filter(Boolean).join(' · ')}).catch(()=>{});
+ renderPoll(p);loadComments(p);renderAds()}
+$('#printBtn').onclick=()=>print();
+$('#shortLink').onclick=async function(){if(!current)return;const u=location.origin+'/n/'+encodeURIComponent(current.id);try{await navigator.clipboard.writeText(u);this.textContent='کپی شد ✓'}catch{prompt('پیوند کوتاه',u)}};
+function pollOf(p){try{const o=JSON.parse(p.poll||'null');return o&&o.q&&Array.isArray(o.opts)&&o.opts.length>1?o:null}catch{return null}}
+var deviceId=(()=>{try{let d=localStorage.getItem('jg-dev');if(!d){d=crypto.randomUUID();localStorage.setItem('jg-dev',d)}return d}catch{return ''}})();
+function drawResults(poll,res,mine){const tot=Object.values(res||{}).reduce((a,b)=>a+b,0)||0;$('#poll .opts').replaceChildren(...poll.opts.map((o,i)=>{const n=res?.[i]||0,pc=tot?Math.round(n*100/tot):0;const b=el('div',{cls:'bar'},el('i',{style:'width:'+pc+'%'}),el('span',{text:o+(mine===i?' (رأی شما)':'')}),el('em',{text:pc.toLocaleString('fa-IR')+'٪'}));return b}));$('#pmsg').textContent=faN(tot)+' رأی'}
+function renderPoll(p){const box=$('#poll'),poll=pollOf(p);box.hidden=!poll;if(!poll)return;$('#pollT').textContent='نظرسنجی: '+poll.q;$('#pmsg').textContent='';
+ let mine=null;try{const v=localStorage.getItem('jg-poll-'+p.id);if(v!==null)mine=+v}catch{}
+ if(mine!==null){jget(API('results?id='+encodeURIComponent(p.id))).then(r=>drawResults(poll,r,mine)).catch(()=>{});return}
+ $('#poll .opts').replaceChildren(...poll.opts.map((o,i)=>{const b=el('button',{type:'button',cls:'opt',text:o});b.onclick=async()=>{const r=await jpost(API('vote'),{id:p.id,opt:i,device:deviceId});if(r.results){try{localStorage.setItem('jg-poll-'+p.id,i)}catch{}drawResults(poll,r.results,i);if(r.error)$('#pmsg').textContent=r.error}else $('#pmsg').textContent='ثبت رأی انجام نشد.'};return b}))}
+async function loadComments(p){const list=$('#clist');list.replaceChildren();try{const cs=await jget(API('comments?id='+encodeURIComponent(p.id)));
+ if(!cs.length){list.append(el('p',{text:'هنوز نظری ثبت نشده است؛ اولین نفر باشید.',style:'color:var(--mute);font-size:14px'}));return}
+ list.append(...cs.map(c=>el('div',{cls:'cmt'},el('b',{text:c.name}),el('time',{datetime:c.at,text:new Date(c.at).toLocaleDateString('fa-IR',{dateStyle:'medium',timeZone:'Asia/Tehran'})}),el('p',{text:c.text}))))}catch{list.append(el('p',{text:'نظرها در دسترس نیست.',style:'color:var(--mute);font-size:14px'}))}}
+$('#cform').onsubmit=async e=>{e.preventDefault();const f=e.target,msg=$('#cmsg');if(!current)return;const text=f.text.value.trim();if(text.length<3){msg.textContent='متن نظر را بنویسید.';f.text.focus();return}
+ f.querySelector('button').disabled=true;const r=await jpost(API('comment'),{id:current.id,name:f.name.value.trim(),text,website:f.website.value});f.querySelector('button').disabled=false;
+ if(r.ok){f.reset();msg.textContent='ممنون! نظر شما پس از تأیید تحریریه نمایش داده می‌شود.'}else msg.textContent=r.error||'ارسال نظر انجام نشد.'};
+/* editor: poll fields */
+function pollLoad(v){let o=null;try{o=JSON.parse(v||'null')}catch{}$('#pollQ').value=o?.q||'';$('#pollOpts').value=(o?.opts||[]).join('\n');$('#poll').value=v||''}
+function pollSync(){const q2=$('#pollQ').value.trim(),opts=$('#pollOpts').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6).map(x=>x.slice(0,80));$('#poll').value=q2&&opts.length>1?JSON.stringify({q:q2,opts}):'';}
+$('#pollQ').addEventListener('input',()=>{pollSync();dirty()});$('#pollOpts').addEventListener('input',()=>{pollSync();dirty()});
+/* editor: site tools */
+var tdlg=$('#tools');
+function toolTab(t){tdlg.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));tdlg.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==t);$('#tmsg').textContent='';if(t==='site')fillSite()}
+tdlg.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>toolTab(b.dataset.t));
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{try{$('#toolPass').value=$('#toolPass').value||sessionStorage.getItem('jg-pass')||$('#adminPass')?.value||''}catch{}tdlg.showModal();toolTab(b.dataset.tool)});
+var tpass=()=>{const v=$('#toolPass').value;if(!v){$('#tmsg').textContent='رمز تحریریه را وارد کنید.';return null}try{sessionStorage.setItem('jg-pass',v)}catch{}return v};
+async function admin(action,extra={}){const pw=tpass();if(!pw)return null;const r=await jpost(API('admin'),{password:pw,action,...extra});if(r.error){$('#tmsg').textContent=r.error==='setup'?'اول رمز تحریریه را با کد راه‌اندازی تعیین کنید.':r.error;return null}return r}
+var titleOf=id=>([...(source||[]),...sample].find(x=>x.id===id)||{}).title||id;
+$('#loadStats').onclick=async()=>{const r=await admin('stats');if(!r)return;const box=$('#statsBox');
+ box.replaceChildren(el('div',{cls:'nums'},el('div',{},el('b',{text:faN(r.today)}),'بازدید امروز'),el('div',{},el('b',{text:faN(r.total)}),'کل بازدیدها'),el('div',{},el('b',{text:faN(r.pending)}),'نظر در انتظار')),
+  el('div',{cls:'card2'},el('b',{text:'هفت روز اخیر'}),...(r.week||[]).map(w=>el('p',{text:new Date(w.day).toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long'})+': '+faN(w.n)}))),
+  el('div',{cls:'card2'},el('b',{text:'پربازدیدترین خبرهای ۳۰ روز'}),...(r.top||[]).map((t,i)=>el('p',{text:faN(i+1)+'. '+titleOf(t.id)+' — '+faN(t.n)}))))};
+$('#loadPend').onclick=async function(){const r=await admin('pending');if(!r)return;const arr=Array.isArray(r)?r:Object.values(r).filter(x=>x&&x.cid);const box=$('#pendBox');$('#npend').textContent=arr.length?faN(arr.length):'';
+ if(!arr.length){box.replaceChildren(el('p',{text:'نظری در انتظار تأیید نیست.'}));return}
+ box.replaceChildren(...arr.map(c=>{const card=el('div',{cls:'card2'},el('b',{text:c.name+' · '+titleOf(c.id)}),el('p',{text:c.text}));const ok=el('button',{type:'button',cls:'act',text:'تأیید و نمایش'}),del=el('button',{type:'button',cls:'act red',text:'حذف'});
+  const go=async d=>{const x=await admin('moderate',{cid:c.cid,do:d});if(x)card.remove()};ok.onclick=()=>go('approve');del.onclick=()=>go('delete');card.append(el('div',{cls:'row'},ok,del));return card}))};
+function adRow(a={}){const r=el('div',{cls:'adrow'});const slot=el('select',{'aria-label':'جایگاه'},...[['top','بالا'],['side','کنار'],['article','داخل خبر']].map(([v,t])=>{const o=el('option',{value:v,text:t});if(a.slot===v)o.selected=true;return o}));
+ const pv=el('img',{alt:''});if(a.img)pv.src=a.img.startsWith('/api/')?'.'+a.img:a.img;const file=el('input',{type:'file',accept:'image/*','aria-label':'تصویر بنر'});const link2=el('input',{dir:'ltr',placeholder:'پیوند (اختیاری)',value:a.link||''});const del=el('button',{type:'button',cls:'act gray',text:'×','aria-label':'حذف بنر'});
+ r.dataset.img=a.img||'';file.onchange=()=>{const f=file.files[0];if(!f)return;if(f.size>1.5e6){$('#tmsg').textContent='حجم تصویر بیش از ۱٫۵ مگابایت است.';return}const fr=new FileReader();fr.onload=()=>{r.dataset.img=fr.result;pv.src=fr.result};fr.readAsDataURL(f)};
+ del.onclick=()=>r.remove();r.append(el('label',{},'جایگاه',slot),el('div',{},pv,file),el('label',{},'پیوند',link2),del);r._get=()=>({slot:slot.value,img:r.dataset.img,link:link2.value.trim()});return r}
+$('#addAd').onclick=()=>$('#adRows').append(adRow());
+async function fillSite(){try{siteCfg=await jget(API('site'))||{}}catch{}const f=$('#siteForm');for(const k of ['about','owner','manager','address','phone','email','telegram','eitaa','bale','instagram','pricesDate'])f[k].value=siteCfg[k]||'';
+ f.prices.value=(siteCfg.prices||[]).map(x=>[x.name,x.price,x.unit].filter(Boolean).join(' | ')).join('\n');$('#adRows').replaceChildren(...(siteCfg.ads||[]).map(adRow))}
+$('#siteForm').onsubmit=async e=>{e.preventDefault();const pw=tpass();if(!pw)return;const f=e.target,site={};for(const k of ['about','owner','manager','address','phone','email','telegram','eitaa','bale','instagram','pricesDate'])site[k]=f[k].value.trim();
+ site.prices=f.prices.value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]&&a[1]).map(([name,price,unit])=>({name,price,unit:unit||''}));site.ads=[...$('#adRows').children].map(r=>r._get()).filter(a=>a.img);
+ $('#tmsg').textContent='در حال ذخیره…';const r=await jpost(API('site'),{password:pw,site});if(r.ok){siteCfg=r.site;$('#tmsg').textContent='ذخیره شد ✓';fillSite()}else $('#tmsg').textContent=r.error==='setup'?'اول رمز تحریریه را با کد راه‌اندازی تعیین کنید.':(r.error||'ذخیره نشد.')};
+
 
 /* ===== accessibility ===== */
 const A11Y_KEY='jg-a11y';let a11y={};try{a11y=JSON.parse(localStorage.getItem(A11Y_KEY)||'{}')}catch{}
