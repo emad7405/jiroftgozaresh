@@ -218,6 +218,13 @@ html[data-theme=dark] #story .abody>strong{color:#9FB4E8}
 #poster .ig svg{width:19px;height:19px}
 #poster .dl{border:0;border-radius:12px;padding:10px 18px;font-weight:800;background:var(--navy);color:#fff}
 #poster small{display:block;margin-top:12px;color:var(--mute);line-height:1.9}
+
+#direct{background:#fff;border:1px solid #dfe5f1;border-radius:14px;padding:16px;margin:10px 0}
+#direct label{display:block;font-weight:700;margin-top:8px}
+#direct input{display:block;width:100%;margin-top:6px;border:1px solid #ccd7e4;border-radius:10px;padding:9px 13px}
+#direct .primary{margin-top:12px;border:0;background:var(--red);color:#fff;border-radius:10px;padding:10px 20px;font-weight:800}
+#direct output{display:block;margin-top:8px;font-weight:700;color:var(--navy3)}
+#manual{margin-top:10px}#manual summary{cursor:pointer;font-weight:700;color:var(--mute)}
 /* responsive */
 @media(max-width:1100px){.hb input{width:150px}.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){
@@ -582,7 +589,8 @@ aside i{margin-right:auto;font-style:normal;color:#e3e9f6}
 </div><p role="status" id="notice"></p>
 </div></div></dialog>
 <dialog id="review"><button class="close" onclick="this.parentNode.close()">بستن ×</button><em id="meta"></em><h2 id="pt"></h2><img hidden id="pv" alt=""><strong id="pl"></strong><p id="pb"></p>
-<section id="transfer" hidden><h3>تأیید نهایی در گیت‌هاب</h3><p>این تغییر هنوز منتشر نشده. فایل شامل همه خبرهای عمومی و تغییر فعلی است. پیش از بارگذاری، مطمئن شوید همکارتان هم‌زمان خبر دیگری منتشر نکرده و نام فایل دقیقاً news.json است.</p>
+<section id="transfer" hidden><div id="direct"><h3>انتشار مستقیم</h3><label>رمز تحریریه<input id="adminPass" type="password" autocomplete="current-password" dir="ltr"></label><div id="setupBox" hidden><p>نخستین بار است؛ کد راه‌اندازی را وارد کنید و رمز بالا رمز تحریریهٔ شما می‌شود (دست‌کم ۸ نویسه).</p><label>کد راه‌اندازی<input id="setupCode" dir="ltr" autocomplete="off"></label></div><button id="goLive" type="button" class="primary">انتشار روی سایت</button><output id="liveMsg"></output></div>
+<details id="manual"><summary>روش دستی با گیت‌هاب</summary><h3>تأیید نهایی در گیت‌هاب</h3><p>این تغییر هنوز منتشر نشده. فایل شامل همه خبرهای عمومی و تغییر فعلی است. پیش از بارگذاری، مطمئن شوید همکارتان هم‌زمان خبر دیگری منتشر نکرده و نام فایل دقیقاً news.json است.</p>
 <button id="download" class="primary"><!-- @license lucide-static v1.96.0 - ISC -->
 <svg aria-hidden="true"
   class="lucide lucide-download"
@@ -620,7 +628,7 @@ aside i{margin-right:auto;font-style:normal;color:#e3e9f6}
 </svg>
 ۲. بارگذاری در گیت‌هاب</a>
 <p>فایل را انتخاب کنید و پس از بررسی، Commit changes را بزنید. تا نمایش تغییر در سایت، خبر بعدی را بارگذاری نکنید. تاریخچه فایل‌ها در گیت‌هاب عمومی است.</p>
-<details><summary>روش جایگزین با کپی متن</summary><textarea id="payload" readonly dir="ltr"></textarea><button id="copyAll">کپی فهرست</button> · <a target="_blank" rel="noopener" href="https://github.com/emad7405/jiroftgozaresh/edit/main/news.json">ویرایش فایل و جایگزینی کل متن</a></details></section></dialog>
+<details><summary>روش جایگزین با کپی متن</summary><textarea id="payload" readonly dir="ltr"></textarea><button id="copyAll">کپی فهرست</button> · <a target="_blank" rel="noopener" href="https://github.com/emad7405/jiroftgozaresh/edit/main/news.json">ویرایش فایل و جایگزینی کل متن</a></details></details></section></dialog>
 
 <script>
 const posts=[
@@ -647,7 +655,7 @@ for(let c of tags)$('#cat').add(new Option(c,c));
 sample.forEach((p,i)=>{p.region=i===2?'جنوب کرمان':'جیرفت';p.section=topic(p.section)});
 if(route!=='home'){document.title='اخبار '+sectionName+' | جیرفت گزارش';$('#sectionTop').hidden=false;$('#sectionTop h1').textContent='اخبار '+sectionName;$('#crumb').textContent=sectionName;q.placeholder='جست‌وجو در '+sectionName}
 const today=new Date().toLocaleDateString('fa-IR',{dateStyle:'full',timeZone:'Asia/Tehran'});document.querySelectorAll('.stamp').forEach(e=>e.textContent=today);
-function photo(el,p){el.hidden=true;el.removeAttribute('src');el.referrerPolicy='no-referrer';if(p.pic?.startsWith('data:image/webp;base64,')){el.src=p.pic;el.hidden=false;return}if(p.pic&&/^https:\/\//.test(p.pic)){el.onload=()=>el.hidden=false;el.onerror=()=>el.hidden=true;el.src=p.pic}}
+function photo(el,p){el.hidden=true;el.removeAttribute('src');el.referrerPolicy='no-referrer';if(p.pic?.startsWith('data:image/webp;base64,')){el.src=p.pic;el.hidden=false;return}if(/^\/api\/img\/[\w-]+$/.test(p.pic||'')){el.onload=()=>el.hidden=false;el.onerror=()=>el.hidden=true;el.src='.'+p.pic;return}if(p.pic&&/^https:\/\//.test(p.pic)){el.onload=()=>el.hidden=false;el.onerror=()=>el.hidden=true;el.src=p.pic}}
 function cover(p){const c=document.createElement('span');c.className='cover';const s=document.createElement('span');s.className='scene '+(sample.includes(p)?scenes[sample.indexOf(p)]:'p');c.append(s);if(p.pic){const im=new Image();im.alt='';im.decoding='async';photo(im,p);c.append(im)}return c}
 function read(p){const mins=Math.max(1,Math.round(words(p.body+' '+(p.lead||''))/200));
  $('#story .ahead em').textContent=where(p)+(p.date?' · '+p.date:' · مطلب نمونه')+(p.author?' · '+p.author:'')+' · زمان مطالعه: '+mins.toLocaleString('fa-IR')+' دقیقه';
@@ -780,7 +788,8 @@ q.oninput=()=>{$('#q2').value=q.value;render()};$('#q2').oninput=()=>{q.value=$(
 /* clock */
 const clock=new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const ck=$('.clock');function upd(){ck.textContent=clock.format(new Date())}upd();setInterval(upd,1000);
 /* feed */
-async function readNews(){const res=await fetch('./news.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!res.ok)throw Error();const items=await res.json();if(!Array.isArray(items)||items.some(p=>!p.id||!p.title||!p.body||!p.stamp))throw Error();return items}
+let apiOK=null;
+async function readNews(){let res=null;if(apiOK!==false){try{res=await fetch('./api/news',{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!res.ok||!(res.headers.get('content-type')||'').includes('json'))res=null}catch{res=null}apiOK=!!res}if(!res)res=await fetch('./news.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!res.ok)throw Error();const items=await res.json();if(!Array.isArray(items)||items.some(p=>!p.id||!p.title||!p.body||!p.stamp))throw Error();return items}
 const archiveKey='jiroft-gh-v3-'+route;let lastCheck=0,refreshing=false;
 function displayFeed(records,any,mode){live=records;live.forEach(p=>p.date=new Date(p.stamp).toLocaleDateString('fa-IR',{dateStyle:'long',timeZone:'Asia/Tehran'}));
  data=(!any?sample:live).filter(belongs);
@@ -863,6 +872,23 @@ async function prepare(p,remove=false){
  preview(p,remove?'حذف از سایت':'آماده انتشار')
  }catch{alert('دریافت خبرها ممکن نشد. دوباره تلاش کنید.')}
 }
+
+/* direct publish (Cloudflare) */
+try{$('#adminPass').value=sessionStorage.getItem('jg-pass')||''}catch{}
+async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch{}return {status:r.status,...j}}
+$('#goLive').onclick=async function(){const msg=$('#liveMsg'),pass=$('#adminPass').value;if(!pass)return msg.textContent='رمز تحریریه را وارد کنید.';
+ this.disabled=true;msg.textContent='در حال انتشار…';
+ try{
+  if(!$('#setupBox').hidden){const r=await api('./api/setup',{code:$('#setupCode').value.trim(),newPassword:pass});if(!r.ok){msg.textContent=r.error||'راه‌اندازی انجام نشد.';return}$('#setupBox').hidden=true}
+  const items=JSON.parse($('#payload').value),r=await api('./api/publish',{password:pass,items,base:source});
+  if(r.setup){$('#setupBox').hidden=false;msg.textContent='ابتدا رمز تحریریه را تعیین کنید.';return}
+  if(!r.ok){msg.textContent=r.error||(r.status===404?'انتشار مستقیم فقط روی نسخهٔ Cloudflare سایت فعال است.':'انتشار انجام نشد.');return}
+  try{sessionStorage.setItem('jg-pass',pass)}catch{}
+  source=r.items.map(p=>({...p}));
+  if(draftID){put(getDrafts().filter(d=>d.localId!==draftID))}
+  msg.textContent='منتشر شد ✓';listPublished();lastCheck=0;start();
+  setTimeout(()=>{$('#review').close();msg.textContent=''},1200)
+ }catch{msg.textContent='ارتباط برقرار نشد. دوباره تلاش کنید.'}finally{this.disabled=false}};
 $('#download').onclick=()=>{const a=document.createElement('a');a.download='news.json';a.href=URL.createObjectURL(new Blob([$('#payload').value],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
 $('#copyAll').onclick=async function(){const box=$('#payload');box.select();try{await navigator.clipboard.writeText(box.value);this.textContent='کپی شد ✓'}catch{this.textContent='متن را دستی کپی کنید'}};
 $('#upload').onchange=async e=>{
