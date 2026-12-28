@@ -203,6 +203,21 @@ html[data-theme=dark] #story .abody>strong{color:#9FB4E8}
 @keyframes pulse{70%{box-shadow:0 0 0 18px #e3162f00}100%{box-shadow:0 0 0 0 #e3162f00}}
 #videos .card .im{height:230px}
 @media(max-width:900px){#related .grid{grid-template-columns:1fr 1fr}#story .abody{padding:22px 6% 28px;font-size:16px}#breaking{font-size:14px;border-radius:12px;padding:10px 12px}#videos .card .im{height:150px}.play span{width:48px;height:48px}.theme{width:34px;height:34px}}
+
+/* poster share */
+.cw{position:relative;display:block}
+.sharebtn{position:absolute;top:14px;left:14px;z-index:5;width:40px;height:40px;border-radius:12px;border:0;display:grid;place-items:center;background:#081634b3;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;opacity:.92;transition:transform .2s,background .2s}
+.sharebtn:hover{transform:scale(1.1);background:var(--red)}
+.sharebtn svg{width:19px;height:19px}
+#poster{width:min(460px,94%);text-align:center}
+#poster h3{font-weight:900;font-size:20px;margin-bottom:12px}
+#poster .pv{width:100%;max-width:300px;aspect-ratio:9/16;margin:0 auto;border-radius:16px;background:#0b1d45;display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 50px -30px #081634}
+#poster .pv img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+#poster .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#poster .ig{border:0;border-radius:12px;padding:10px 18px;font-weight:800;color:#fff;background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4);display:inline-flex;gap:8px;align-items:center}
+#poster .ig svg{width:19px;height:19px}
+#poster .dl{border:0;border-radius:12px;padding:10px 18px;font-weight:800;background:var(--navy);color:#fff}
+#poster small{display:block;margin-top:12px;color:var(--mute);line-height:1.9}
 /* responsive */
 @media(max-width:1100px){.hb input{width:150px}.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){
@@ -307,8 +322,9 @@ aside i{margin-right:auto;font-style:normal;color:#e3e9f6}
 </main>
 <footer><div class="w"><span>جیرفت گزارش · جیرفت، عنبرآباد و جنوب کرمان</span><span class="stamp"></span><a href="./?admin=1" style="color:#C9D4EE;font-weight:700">ورود تحریریه</a></div></footer>
 <dialog id="story" aria-label="متن خبر"><div id="prog"><i></i></div><button class="close" onclick="this.parentNode.close()">بستن ×</button><div class="ahero"><span class="cover" id="acover"></span><div class="ahead"><span class="tag" id="atag"></span><h3></h3><em></em></div></div><div class="abody"><div id="avid"></div><strong></strong><img hidden alt=""><p></p>
-<div class="share"><a class="tg" id="tg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.5 1.5Z"/></svg>تلگرام</a><a class="wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.8-.2 1.4Z"/></svg>واتس‌اپ</a><button id="share" type="button">کپی پیوند خبر</button></div>
+<div class="share"><a class="tg" id="tg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.5 1.5Z"/></svg>تلگرام</a><a class="wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.8-.2 1.4Z"/></svg>واتس‌اپ</a><button id="share" type="button">کپی پیوند خبر</button><button type="button" id="artPoster" style="background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>پوستر اینستاگرام</button></div>
 <section id="related" hidden><h4>خبرهای مرتبط</h4><div class="grid"></div></section></div></dialog>
+<dialog id="poster" aria-label="پوستر اینستاگرام"><button class="close" onclick="this.parentNode.close()">بستن ×</button><h3>پوستر استوری و ریلز</h3><div class="pv"><span>در حال ساخت پوستر…</span></div><div class="row"><button class="ig" type="button" id="igShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>اشتراک در اینستاگرام</button><button class="dl" type="button" id="dlPoster">دانلود پوستر</button></div><small id="pnote">در منوی اشتراک گوشی، اینستاگرام و سپس «استوری» یا «ریلز» را انتخاب کنید.</small></dialog>
 <dialog id="report"><button class="close" onclick="this.parentNode.close()">بستن ×</button><h2>گزارش مردمی</h2><p>فعلاً فقط می‌توانید متن را آماده و کپی کنید. هیچ اطلاعاتی ارسال نمی‌شود. گزارش‌ها پس از راه‌اندازی فقط با تأیید تحریریه منتشر می‌شوند.</p>
 <form id="rf"><label>عنوان<input required maxlength="130"></label><label>محله یا روستا<input required maxlength="100"></label><label>شرح گزارش<textarea required maxlength="5000" placeholder="چه اتفاقی افتاده؟ چه زمانی؟ مشخصات خصوصی افراد را ننویسید."></textarea></label><div class="row"><button class="dark">کپی متن گزارش</button><button type="button" disabled>ارسال غیرفعال است</button><button type="reset">پاک کردن</button></div><output></output></form></dialog>
 <dialog id="manager" aria-label="تحریریه">
@@ -675,6 +691,50 @@ function buildVideos(filter){const v=data.filter(p=>embed(p.video)).slice(0,4);$
 /* article */
 const words=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
 $('#story').addEventListener('scroll',function(){const m=this.scrollHeight-this.clientHeight;$('#prog i').style.width=(m>0?this.scrollTop/m*100:100)+'%'});
+
+/* instagram poster */
+let posterBlob=null,posterPost=null;
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();if(/^https:/.test(src))i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=src});
+function wrap(ctx,text,max,lines){const w=(text||'').trim().split(/\s+/),out=[];let line='';for(const x of w){const t=line?line+' '+x:x;if(ctx.measureText(t).width>max&&line){out.push(line);line=x;if(out.length===lines)break}else line=t}if(out.length<lines&&line)out.push(line);if(out.length===lines&&w.join(' ').length>out.join(' ').length){let l=out[lines-1];while(ctx.measureText(l+'…').width>max&&l.includes(' '))l=l.slice(0,l.lastIndexOf(' '));out[lines-1]=l+'…'}return out}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+async function drawPoster(p){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ await Promise.all([document.fonts.load('900 80px Vazirmatn'),document.fonts.load('500 40px Vazirmatn'),document.fonts.load('800 36px Vazirmatn')]).catch(()=>{});
+ x.fillStyle='#081634';x.fillRect(0,0,W,H);
+ // photo
+ let img=null,sx=0,sy=0,sw=0,sh=0;const i=sample.indexOf(p);
+ try{if(p.pic){img=await loadImg(p.pic)}}catch{img=null}
+ if(!img){const sc=i>=0?scenes[i]:'p';if(sc==='p'){img=await loadImg('assets/palms.webp')}else{img=await loadImg('assets/scenes.webp');const n=+sc[1];sw=img.width/2;sh=img.height/2;sx=(n%2)*sw;sy=Math.floor(n/2)*sh}}
+ if(!sw){sw=img.width;sh=img.height}
+ const PH=1240,r=Math.max(W/sw,PH/sh),dw=sw*r,dh=sh*r;x.drawImage(img,sx,sy,sw,sh,(W-dw)/2,(PH-dh)/2,dw,dh);
+ let g=x.createLinearGradient(0,0,0,PH);g.addColorStop(0,'#081634cc');g.addColorStop(.22,'#08163400');g.addColorStop(.55,'#08163430');g.addColorStop(1,'#081634');x.fillStyle=g;x.fillRect(0,0,W,PH);
+ // glow
+ g=x.createRadialGradient(W,H,0,W,H,900);g.addColorStop(0,'#E3162F40');g.addColorStop(1,'#E3162F00');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.direction='rtl';x.textAlign='right';x.textBaseline='alphabetic';
+ // brand
+ try{const lg=await loadImg('assets/logo.webp');x.drawImage(lg,W-80-110,70,110,110)}catch{}
+ x.fillStyle='#fff';x.font='900 64px Vazirmatn';x.fillText('جیرفت',W-80-130,135);const jw=x.measureText('جیرفت ').width;x.fillStyle='#FF3B4E';x.fillText('گزارش',W-80-130-jw,135);
+ x.fillStyle='#C9D4EE';x.font='500 28px Vazirmatn';x.fillText('اخبار جیرفت و جنوب کرمان',W-80-130,178);
+ // tag
+ let y=1060;x.font='800 36px Vazirmatn';const tg=topic(p.section),tw=x.measureText(tg).width+56;x.fillStyle='#E3162F';rr(x,W-80-tw,y-56,tw,76,18);x.fill();x.fillStyle='#fff';x.fillText(tg,W-80-28,y-5);
+ if(p.urgent==='1'){x.font='800 36px Vazirmatn';const u='فوری',uw=x.measureText(u).width+56,ux=W-80-tw-20-uw;x.fillStyle='#fff';rr(x,ux,y-56,uw,76,18);x.fill();x.fillStyle='#E3162F';x.fillText(u,ux+uw-28,y-5)}
+ // title
+ y+=130;x.fillStyle='#fff';x.font='900 82px Vazirmatn';const tl=wrap(x,p.title,W-160,4);tl.forEach(l=>{x.fillText(l,W-80,y);y+=128});
+ // lead
+ const lead=p.lead||p.body;if(lead){y+=6;x.fillStyle='#C9D4EE';x.font='500 40px Vazirmatn';wrap(x,lead,W-160,tl.length>2?2:3).forEach(l=>{x.fillText(l,W-80,y);y+=70})}
+ // footer
+ const fy=H-210;x.fillStyle='#E3162F';rr(x,80,fy,W-160,8,4);x.fill();
+ x.fillStyle='#fff';x.font='800 40px Vazirmatn';x.fillText('متن کامل خبر در سایت جیرفت گزارش',W-80,fy+90);
+ x.direction='ltr';x.textAlign='left';x.fillStyle='#AFC0E2';x.font='500 32px Vazirmatn';x.fillText(location.host+location.pathname.replace(/index\.html$/,''),80,fy+150);
+ x.direction='rtl';x.textAlign='right';x.fillText(p.date||today,W-80,fy+150);
+ return new Promise(ok=>c.toBlob(b=>ok(b),'image/png'))}
+async function openPoster(p){const d=$('#poster');posterPost=p;posterBlob=null;$('#poster .pv').replaceChildren(Object.assign(document.createElement('span'),{textContent:'در حال ساخت پوستر…'}));$('#pnote').textContent='در منوی اشتراک گوشی، اینستاگرام و سپس «استوری» یا «ریلز» را انتخاب کنید.';if(!d.open)d.showModal();
+ try{posterBlob=await drawPoster(p)}catch{try{const q={...p,pic:''};posterBlob=await drawPoster(q)}catch{}}
+ if(!posterBlob){$('#poster .pv span').textContent='ساخت پوستر ممکن نشد.';return}
+ const im=new Image();im.alt='پوستر '+p.title;im.src=URL.createObjectURL(posterBlob);$('#poster .pv').replaceChildren(im);
+ const f=new File([posterBlob],'jiroft-gozaresh.png',{type:'image/png'});if(!(navigator.canShare&&navigator.canShare({files:[f]}))){$('#igShare').hidden=true;$('#pnote').textContent='این مرورگر اشتراک مستقیم ندارد؛ پوستر را دانلود کنید و در اینستاگرام به استوری یا ریلز اضافه کنید.'}else $('#igShare').hidden=false}
+$('#igShare').onclick=async()=>{if(!posterBlob)return;const f=new File([posterBlob],'jiroft-gozaresh.png',{type:'image/png'});try{await navigator.share({files:[f],title:posterPost.title})}catch(e){if(e.name!=='AbortError')$('#pnote').textContent='اشتراک انجام نشد؛ پوستر را دانلود کنید.'}};
+$('#dlPoster').onclick=()=>{if(!posterBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(posterBlob);a.download='jiroft-gozaresh-'+(posterPost.id||'news')+'.png';document.body.append(a);a.click();a.remove()};
+$('#artPoster').onclick=()=>{const p=data.find(x=>'#news-'+x.id===location.hash);if(p)openPoster(p)};
 /* 3D tilt */
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function tilt(c){c.onpointermove=e=>{if(reduced.matches||e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',(x-.5)*16+'deg');c.style.setProperty('--rx',(.5-y)*14+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')};c.onpointerleave=()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}}
@@ -682,7 +742,8 @@ function card(p,i){const b=document.createElement('button');b.type='button';b.cl
  const im=document.createElement('span');im.className='im';im.append(cover(p));
  const chip=tagEl('chip',topic(p.section));
  const bd=document.createElement('span');bd.className='bd';const h=document.createElement('h3');h.textContent=p.title;const mt=document.createElement('span');mt.className='mt';const w=document.createElement('b');w.textContent=where(p);const d=document.createElement('span');d.textContent=p.date||'نمونه';mt.append(w,d);bd.append(h,mt);
- b.append(im,chip,bd);tilt(b);return b}
+ b.append(im,chip,bd);tilt(b);
+ const cw=document.createElement('div');cw.className='cw';const sh=document.createElement('button');sh.type='button';sh.className='sharebtn';sh.setAttribute('aria-label','اشتراک «'+p.title+'» در اینستاگرام');sh.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';sh.onclick=e=>{e.stopPropagation();openPoster(p)};cw.append(b,sh);return cw}
 /* hero slider */
 let slide=0,count=0,timer,hovering=false;
 function buildHero(list){hero.classList.remove('loading');count=Math.min(3,list.length);const S=$('#slides'),B=$('#bars');S.replaceChildren();B.replaceChildren();
