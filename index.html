@@ -772,7 +772,7 @@ const posts=[
 ];
 const $=s=>document.querySelector(s),manager=$('#manager'),editor=$('#editor'),story=$('#story'),hero=$('#hero'),q=$('#q');
 const norm=s=>(s||'').replace(/[‌\s]/g,'').replaceAll('ي','ی').replaceAll('ك','ک');
-const sample=posts.map(([section,title,body],i)=>({section,title,body,id:'sample-'+i}));
+const sample=posts.map(([section,title,body],i)=>({section,title,body,id:'sample-'+i,audio:'/api/aud/sample-'+i}));
 const scenes=['p','s0','s1','s2','s3'];// sample i -> sprite cell
 function btn(t,fn){let e=document.createElement('button');e.type='button';e.textContent=t;e.onclick=fn;return e}
 const routes={home:'خانه',special:'ویژه خبری',photos:'گزارش تصویری','south-kerman':'جنوب کرمان',jiroft:'جیرفت',anbarabad:'عنبرآباد',politics:'سیاسی',economy:'اقتصادی',social:'اجتماعی',accidents:'حوادث',health:'سلامت',education:'آموزش',sports:'ورزشی',agriculture:'کشاورزی',roads:'راه‌ها',culture:'فرهنگ',reports:'گزارش مردمی'};
