@@ -126,7 +126,7 @@ export const robots=request=>new Response(`User-agent: *\nAllow: /\nDisallow: /?
 const FEEDS=[
  ['میراث هلیل','https://mirasehalil.ir/feed/'],['وارث جنوب','https://varesjonoub.ir/feed/'],['دوچار','https://douchar.ir/feed/'],
  ['تیتر کرمان','https://titrekerman.ir/feed/'],['جیرفت توسعه','https://www.jirofttoseeh.ir/feed/'],['آگاه','https://www.agaah.ir/rss?kw=%D8%AC%DB%8C%D8%B1%D9%81%D8%AA'],
- ['کرمان نو','https://kermaneno.ir/feed/']];
+ ['کرمان نو','https://kermaneno.ir/feed/'],['آگاه کرمان','https://www.agaah.ir/rss?kw=%DA%A9%D8%B1%D9%85%D8%A7%D9%86',1],['ایمنا','https://www.imna.ir/rss/tp/19',1]];
 const SOUTH=['جیرفت','کهنوج','عنبرآباد','منوجان','رودبار جنوب','قلعه گنج','قلعه‌گنج','فاریاب','جازموریان','ساردوئیه','دلفارد','جبالبارز','هلیل','جنوب کرمان','جنوب استان','نودژ','اسلام‌آباد','بلوک','درب بهشت','هنزا','مردهک','نرماشیر'];
 const ent=t=>String(t||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&nbsp;/g,' ').replace(/&zwnj;/g,'\u200c').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(+n));
 const tag=(x,t)=>{const m=x.match(new RegExp('<'+t+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+t+'>','i'));return m?ent(m[1]):''};
@@ -143,7 +143,7 @@ function parseFeed(xml,src){const out=[];for(const m of xml.matchAll(/<item[\s>]
  out.push({title,link,pic,lead:desc&&desc!==body.slice(0,desc.length)?desc:body.split('\n')[0].slice(0,300),body,at:d,src,south:hit.length>0,score:hit.length,region})}return out}
 async function collect(env,fresh){
  if(!fresh){const c=await env.NEWS.get('collect',{type:'json'});if(c&&Date.now()-c.t<15*6e4)return c}
- const res=await Promise.all(FEEDS.map(async([src,u])=>{try{const r=await fetch(u,{headers:{'user-agent':'Mozilla/5.0 (compatible; JiroftGozareshBot/1.0)','accept':'application/rss+xml,application/xml,text/xml'},signal:AbortSignal.timeout(9000),cf:{cacheTtl:600}});if(!r.ok)return {src,err:r.status,items:[]};return {src,items:parseFeed(await r.text(),src)}}catch(e){return {src,err:'timeout',items:[]}}}));
+ const res=await Promise.all(FEEDS.map(async([src,u,gen])=>{try{const r=await fetch(u,{headers:{'user-agent':'Mozilla/5.0 (compatible; JiroftGozareshBot/1.0)','accept':'application/rss+xml,application/xml,text/xml'},signal:AbortSignal.timeout(9000),cf:{cacheTtl:600}});if(!r.ok)return {src,err:r.status,items:[]};let its=parseFeed(await r.text(),src);if(gen)its=its.filter(i=>i.south||(i.title+i.body.slice(0,800)).includes('کرمان'));return {src,items:its}}catch(e){return {src,err:'timeout',items:[]}}}));
  const seen=new Set(),items=[];const cut=Date.now()-10*864e5;
  for(const it of res.flatMap(r=>r.items)){const k=it.title.replace(/[\s\u200c،:؛«»"'.!؟-]/g,'').slice(0,40);if(seen.has(k))continue;seen.add(k);if(it.at&&it.at<cut)continue;items.push(it)}
  items.sort((a,b)=>(b.south-a.south)||(b.at-a.at));
