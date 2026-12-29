@@ -406,6 +406,21 @@ html.a-spacing #story .abody>p{text-align:right}
 .erasaneh{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:4px;min-height:44px}.erasaneh:empty{display:none}.erasaneh img{max-height:72px;width:auto;display:block}
 
 /* ===== pro features ===== */
+.navWrap{display:flex;align-items:flex-start;gap:6px}.navWrap nav{flex:1;min-width:0;overflow:hidden!important}
+#navMore{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 14px;border:1px solid #ffffff2e;border-radius:9px;background:#ffffff10;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+#navMore svg{width:16px;height:16px;transition:transform .25s}#navMore[aria-expanded=true]{background:var(--red2,#E3162F);border-color:transparent}#navMore[aria-expanded=true] svg{transform:rotate(180deg)}
+#navDrawer{background:#0d1d45;border-top:1px solid #ffffff1a;box-shadow:0 18px 40px #0007;animation:dIn .25s ease}
+@keyframes dIn{from{opacity:0;transform:translateY(-8px)}}
+#navDrawer .dlinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:16px 0}
+#navDrawer .dlinks a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;background:#ffffff0d;color:#E6ECFA;font-weight:700}
+#navDrawer .dlinks a:hover,#navDrawer .dlinks a[aria-current]{background:#ffffff1f;color:#fff}
+#navDrawer .dfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0 18px;border-top:1px solid #ffffff1a}
+#navDrawer .dfoot a{color:#C9D4EE;font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:0 8px}
+#navDrawer .dfoot .dadmin{background:#E3162F;color:#fff;border-radius:12px;padding:0 18px}
+@media (prefers-reduced-motion:reduce){#navDrawer{animation:none}}
+.adPh{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0;padding:18px 22px;border-radius:16px;background:linear-gradient(110deg,#081634,#1a2f66 60%,#E3162F);color:#fff;border:1px dashed #ffffff55}
+.adPh b{font-size:18px;font-weight:900}.adPh span{display:block;font-size:13px;color:#dfe6f7;margin-top:4px}.adPh a{flex:none;background:#fff;color:#081634;font-weight:800;border-radius:10px;padding:10px 16px}
+#adSide .adPh{flex-direction:column;align-items:flex-start;background:linear-gradient(160deg,#081634,#E3162F)}
 #gate{border:0;border-radius:22px;padding:0;width:min(420px,92%);background:#fff;color:#0B1630}#gate::backdrop{background:#081634}
 #gateF{padding:26px;display:grid;gap:12px}#gateF h2{font-size:22px;font-weight:900}#gateF input{width:100%;border:2px solid #d5dbe8;border-radius:12px;padding:10px 12px;font-size:16px;margin-top:6px}
 #gateF .row{display:flex;gap:14px;align-items:center}#gateF button{min-height:46px;padding:0 28px;border:0;border-radius:12px;background:#E3162F;color:#fff;font-weight:800}#gateF a{color:#33415f;font-weight:700}#gateMsg{color:#B00020;font-weight:700;min-height:1em}
@@ -493,7 +508,8 @@ html[data-theme=dark] .alist li{border-color:#22325c}
 <div class="live"><span></span>پوشش زنده</div>
 <div class="sp"><button class="a11yBtn" id="a11yOpen" type="button" aria-label="تنظیمات دسترسی‌پذیری" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3.5 6M12 14.5l3.5 6"/></svg></button><button class="theme" id="theme" type="button" aria-label="تغییر حالت روز و شب"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><input type="search" id="q" placeholder="جست‌وجو در خبرها…" aria-label="جست‌وجو"><div class="clock" aria-hidden="true"></div><button class="btn" onclick="openReport()">ارسال گزارش</button></div>
 </div>
-<nav class="w" id="nav" aria-label="بخش‌ها"></nav>
+<div class="w navWrap"><nav id="nav" aria-label="بخش‌ها"></nav><button type="button" id="navMore" aria-expanded="false" aria-controls="navDrawer">بیشتر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div id="navDrawer" hidden><div class="w"><div class="dlinks"></div><div class="dfoot"><a class="dadmin" href="./?admin=1">ورود به پنل مدیریت</a><a href="./?page=about">درباره ما</a><a href="./?page=archive">آرشیو خبرها</a></div></div></div>
 <div class="ticker" id="ticker" role="region" aria-label="سرخط خبرها"><b>سرخط</b><button class="tickPause" id="tickPause" type="button" aria-pressed="false" aria-label="توقف حرکت سرخط"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><div class="track" id="track"></div></div>
 </header>
 <main class="w" id="main" tabindex="-1"><div id="adTop"></div><section id="pageBox" hidden></section>
@@ -510,7 +526,7 @@ html[data-theme=dark] .alist li{border-color:#22325c}
 <div class="sh"><h2 id="listTitle">تازه‌ترین خبرها</h2><div class="line"></div></div>
 <section class="grid" id="items"></section>
 <section id="widgets" aria-label="ابزارک‌ها" hidden><div class="wbox" id="wTop"><h3>پربازدیدها</h3><div class="wtabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-days="1">امروز</button><button type="button" role="tab" aria-selected="false" data-days="7">هفته</button></div><ol class="mlist"></ol></div><div class="wbox" id="wWx"><h3>هوای جیرفت</h3><div class="wx"><b>–</b><span>در حال دریافت…</span></div><dl class="kv"></dl><small class="src">منبع: Open-Meteo</small></div><div class="wbox" id="wPray"><h3>اوقات شرعی جیرفت</h3><dl class="kv"></dl><small class="src">محاسبه برای جیرفت، افق تهران</small></div><div class="wbox" id="wPrice" hidden><h3>قیمت روز محصولات</h3><dl class="kv"></dl><small class="src"></small></div><div id="adSide"></div></section>
-<section id="videoSec" hidden><div class="sh"><h2>ویدیو</h2><div class="line"></div></div><div class="grid" id="videos"></div></section>
+<section id="videoSec" hidden><div class="sh"><h2>چندرسانه‌ای</h2><div class="line"></div><a class="morelink" href="./?page=multimedia">همه ویدیوها و کلیپ‌ها ←</a></div><div class="grid" id="videos"></div></section>
 <section id="photoSec" hidden><div class="sh"><h2>جنوب کرمان در قاب تصویر</h2><div class="line"></div><a class="morelink" href="./?page=photos">همه گزارش‌های تصویری ←</a></div><div id="photos"></div></section>
 <section class="cta"><div><h2>از محله‌تان چه خبر؟</h2><p>گزارش خود را آماده کنید؛ پس از راه‌اندازی، گزارش‌ها با تأیید تحریریه منتشر می‌شوند.</p></div><button class="btn" onclick="openReport()">نوشتن گزارش</button></section>
 </main>
@@ -852,7 +868,7 @@ const norm=s=>(s||'').replace(/[‌\s]/g,'').replaceAll('ي','ی').replaceAll('�
 const sample=posts.map(([section,title,body],i)=>({section,title,body,id:'sample-'+i}));
 const scenes=['p','s0','s1','s2','s3'];// sample i -> sprite cell
 function btn(t,fn){let e=document.createElement('button');e.type='button';e.textContent=t;e.onclick=fn;return e}
-const routes={home:'خانه',special:'ویژه خبری',photos:'گزارش تصویری','south-kerman':'جنوب کرمان',jiroft:'جیرفت',anbarabad:'عنبرآباد',politics:'سیاسی',economy:'اقتصادی',social:'اجتماعی',accidents:'حوادث',health:'سلامت',education:'آموزش',sports:'ورزشی',agriculture:'کشاورزی',roads:'راه‌ها',culture:'فرهنگ',reports:'گزارش مردمی'};
+const routes={home:'خانه',special:'ویژه خبری',photos:'گزارش تصویری',multimedia:'چندرسانه‌ای','south-kerman':'جنوب کرمان',jiroft:'جیرفت',anbarabad:'عنبرآباد',politics:'سیاسی',economy:'اقتصادی',social:'اجتماعی',accidents:'حوادث',health:'سلامت',education:'آموزش',sports:'ورزشی',agriculture:'کشاورزی',roads:'راه‌ها',culture:'فرهنگ',reports:'گزارش مردمی'};
 const QS=new URLSearchParams(location.search),newsId=QS.get('news');var extraPage=['about','archive'].includes(QS.get('page'))?QS.get('page'):null,siteCfg={};if(!newsId&&/^#news-/.test(location.hash))location.replace('./?news='+encodeURIComponent(location.hash.slice(6)));
 const link=p=>'./?news='+encodeURIComponent(p.id),openNews=p=>location.assign(link(p));
 const query=QS.get('page'),route=Object.hasOwn(routes,query)?query:'home',sectionName=routes[route];
@@ -861,12 +877,12 @@ const topic=s=>s==='جامعه'?'اجتماعی':s==='ورزش'?'ورزشی':s;
 const where=p=>p.region||'جنوب کرمان';
 const gal=p=>{try{const a=JSON.parse(p.gallery||'[]');return Array.isArray(a)?a.filter(u=>typeof u==='string'&&(/^https:\/\//.test(u)||/^\/api\/img\/[\w-]+$/.test(u)||u.startsWith('data:image/webp;base64,'))):[]}catch{return[]}};
 const gsrc=u=>u.startsWith('/api/')?'.'+u:u;
-const belongs=p=>route==='photos'?gal(p).length>0:route==='home'||route==='south-kerman'||where(p)===sectionName||topic(p.section)===sectionName;
+const belongs=p=>route==='multimedia'?(!!embed(p.video)||gal(p).length>0):route==='photos'?gal(p).length>0:route==='home'||route==='south-kerman'||where(p)===sectionName||topic(p.section)===sectionName;
 let live=[],data=[];
 for(let [slug,name] of Object.entries(routes)){let a=document.createElement('a');a.textContent=name;a.href=slug==='home'?'./':'./?page='+slug;if(slug===route)a.setAttribute('aria-current','page');$('#nav').append(a)}
 for(let c of tags)$('#cat').add(new Option(c,c));
 sample.forEach((p,i)=>{p.region=i===2?'جنوب کرمان':'جیرفت';p.section=topic(p.section)});
-if(route!=='home'){document.title='اخبار '+sectionName+' | جیرفت گزارش';$('#sectionTop').hidden=false;$('#sectionTop h1').textContent=route==='photos'?sectionName:'اخبار '+sectionName;$('#crumb').textContent=sectionName;q.placeholder='جست‌وجو در '+sectionName}
+if(route!=='home'){document.title='اخبار '+sectionName+' | جیرفت گزارش';$('#sectionTop').hidden=false;$('#sectionTop h1').textContent=(route==='photos'||route==='multimedia')?sectionName:'اخبار '+sectionName;$('#crumb').textContent=sectionName;q.placeholder='جست‌وجو در '+sectionName}
 const today=new Date().toLocaleDateString('fa-IR',{dateStyle:'full',timeZone:'Asia/Tehran'});document.querySelectorAll('.stamp').forEach(e=>e.textContent=today);
 function photo(el,p){el.hidden=true;el.removeAttribute('src');el.referrerPolicy='no-referrer';if(p.pic?.startsWith('data:image/webp;base64,')){el.src=p.pic;el.hidden=false;return}if(/^\/api\/img\/[\w-]+$/.test(p.pic||'')){el.onload=()=>el.hidden=false;el.onerror=()=>el.hidden=true;el.src='.'+p.pic;return}if(p.pic&&/^https:\/\//.test(p.pic)){el.onload=()=>el.hidden=false;el.onerror=()=>el.hidden=true;el.src=p.pic}}
 function cover(p){const c=document.createElement('span');c.className='cover';const s=document.createElement('span');s.className='scene '+(sample.includes(p)?scenes[sample.indexOf(p)]:'p');c.append(s);const g=gal(p),pp=p.pic?p:(g.length?{pic:g[0].startsWith('/api/')||g[0].startsWith('data:')||/^https:/.test(g[0])?g[0]:''}:null);if(pp&&pp.pic){const im=new Image();im.alt=p.title?'تصویر خبر: '+p.title:'';im.decoding='async';photo(im,pp);c.append(im)}return c}
@@ -876,7 +892,7 @@ function read(p){const mins=Math.max(1,Math.round(words(p.body+' '+(p.lead||''))
  $('#story .ahead h1').textContent=p.title;$('#story .abody>strong').textContent=p.lead||'';$('#story .abody>p').textContent=p.body;
  $('#acover').replaceWith(Object.assign(cover(p),{id:'acover'}));
  renderGallery(p);
- const e=embed(p.video),av=$('#avid');av.replaceChildren();if(e){const w=document.createElement('div');w.className='vid';const f=document.createElement('iframe');f.src=e;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.loading='lazy';f.title=p.title;w.append(f);av.append(w)}
+ const e=embed(p.video),av=$('#avid');av.replaceChildren();if(e){const w=document.createElement('div');w.className='vid';const f=document.createElement(e.startsWith('file:')?'video':'iframe');if(e.startsWith('file:')){f.src=e.slice(5);f.controls=true;f.preload='metadata';f.playsInline=true}else f.src=e;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.loading='lazy';f.title=p.title;w.append(f);av.append(w)}
  const url=location.origin+location.pathname+'?news='+encodeURIComponent(p.id);current=p;document.title=p.title+' | جیرفت گزارش';requestAnimationFrame(()=>{const h=$('#story .ahead h1');if(h&&!story.hidden)h.focus({preventScroll:true})});document.querySelector('meta[name=description]')?.setAttribute('content',p.lead||p.body.slice(0,160));
  const src=$('#asrc');src.replaceChildren();if(p.source){src.append('منبع: ');if(/^https:\/\//.test(p.srcurl||'')){const a=document.createElement('a');a.href=p.srcurl;a.target='_blank';a.rel='noopener nofollow';a.textContent=p.source;src.append(a)}else src.append(p.source)}
  const tg=$('#atags');tg.replaceChildren(...(p.tags||'').split(/[،,]/).map(x=>x.trim()).filter(Boolean).slice(0,12).map(x=>{const a=document.createElement('a');a.href='./?q='+encodeURIComponent(x);a.textContent=x;return a}));
@@ -908,6 +924,7 @@ function embed(u){if(!u)return'';try{const x=new URL(u);let m;
  if(/(^|\.)youtube\.com$/.test(x.hostname)&&x.searchParams.get('v'))return'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(x.searchParams.get('v'));
  if(x.hostname==='youtu.be')return'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(x.pathname.slice(1));
  if((m=x.pathname.match(/^\/shorts\/([\w-]+)/))&&/youtube\.com$/.test(x.hostname))return'https://www.youtube-nocookie.com/embed/'+m[1];
+ if(x.protocol==='https:'&&/\.(mp4|webm)$/i.test(x.pathname))return'file:'+x.href;
  if(/(^|\.)aparat\.com$/.test(x.hostname)&&(m=x.pathname.match(/\/v\/([\w-]+)/)))return'https://www.aparat.com/video/video/embed/videohash/'+m[1]+'/vt/frame';
  }catch{}return''}
 function buildVideos(filter){const v=data.filter(p=>embed(p.video)).slice(0,4);$('#videoSec').hidden=filter||!v.length;
@@ -1004,7 +1021,7 @@ let tx=0;hero.ontouchstart=e=>tx=e.touches[0].clientX;hero.ontouchend=e=>{const 
 function buildTicker(){const t=$('#track');t.replaceChildren();if(!data.length){$('#ticker').hidden=true;return}$('#ticker').hidden=false;const list=data.slice(0,8);for(let k=0;k<2;k++)list.forEach(p=>t.append(btn(p.title,()=>openNews(p))))}
 /* render */
 function render(){const t=norm(q.value),filter=!!t||route!=='home';
- hero.hidden=filter||!data.length;$('#listTitle').textContent=t?'نتایج جست‌وجو':route!=='home'?(route==='photos'?'تازه‌ترین گزارش‌های تصویری':'آخرین مطالب '+sectionName):'تازه‌ترین خبرها';
+ hero.hidden=filter||!data.length;$('#listTitle').textContent=t?'نتایج جست‌وجو':route!=='home'?(route==='multimedia'?'تازه‌ترین ویدیوها و گزارش‌های تصویری':route==='photos'?'تازه‌ترین گزارش‌های تصویری':'آخرین مطالب '+sectionName):'تازه‌ترین خبرها';
  const list=data.filter(p=>norm(p.title+p.body+(p.lead||'')+(p.author||'')+topic(p.section)+where(p)).includes(t));
  const shown=filter?list:list.slice(1,13);
  $('#items').replaceChildren(...shown.map(card));
@@ -1161,6 +1178,18 @@ editor.onsubmit=e=>{
 setInterval(()=>{if(!document.hidden&&!$('dialog[open]'))start()},60000);
 /* ===== pro features ===== */
 document.getElementById('ssr')?.remove();
+function fitNav(){const nav=$('#nav'),dl=$('#navDrawer .dlinks'),btn=$('#navMore');if(!nav||!dl)return;
+ [...dl.children].forEach(a=>nav.append(a));
+ const fits=()=>nav.scrollWidth<=nav.clientWidth+2;let guard=40;
+ while(!fits()&&nav.children.length>1&&guard--)dl.prepend(nav.lastElementChild);
+ btn.querySelector('svg')&&0;}
+(function(){const btn=$('#navMore'),dr=$('#navDrawer');if(!btn)return;
+ const set=o=>{btn.setAttribute('aria-expanded',o);dr.hidden=!o};
+ btn.onclick=()=>set(dr.hidden);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dr.hidden){set(false);btn.focus()}});
+ document.addEventListener('click',e=>{if(!dr.hidden&&!dr.contains(e.target)&&!btn.contains(e.target))set(false)});
+ let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fitNav,120)});
+ fitNav();document.fonts&&document.fonts.ready.then(fitNav);setTimeout(fitNav,600)})();
+
 function adminGate(open){const g=$('#gate'),inp=$('#gatePass'),msg=$('#gateMsg');
  const fill=pw=>{try{sessionStorage.setItem('jg-pass',pw)}catch{}if($('#adminPass'))$('#adminPass').value=pw;$('#toolPass').value=pw};
  const check=async pw=>{const r=await jpost(API('admin'),{password:pw,action:'check'});return r.ok?true:r.setup?'setup':r.error||'ورود انجام نشد.'};
@@ -1178,7 +1207,8 @@ async function jpost(u,b){const r=await fetch(u,{method:'POST',headers:{'content
 function el(t,props={},...kids){const e=document.createElement(t);for(const[k,v]of Object.entries(props)){if(k==='text')e.textContent=v;else if(k==='cls')e.className=v;else e.setAttribute(k,v)}e.append(...kids);return e}
 var safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 function adEl(a){const img=el('img',{src:a.img.startsWith('/api/')?'.'+a.img:a.img,alt:a.alt||'آگهی',loading:'lazy'});const w=a.link?el('a',{href:a.link,target:'_blank',rel:'sponsored noopener',cls:'ad'},img,el('small',{text:'آگهی'})):el('div',{cls:'ad'},img,el('small',{text:'آگهی'}));return w}
-function renderAds(){const ads=siteCfg.ads||[];for(const[slot,id]of[['top','#adTop'],['side','#adSide'],['article','#adArticle']]){const box=$(id);if(!box)continue;box.replaceChildren(...ads.filter(a=>a.slot===slot).slice(0,3).map(adEl))}}
+function renderAds(){const ads=siteCfg.ads||[];for(const[slot,id]of[['top','#adTop'],['side','#adSide'],['article','#adArticle']]){const box=$(id);if(!box)continue;const list=ads.filter(a=>a.slot===slot).slice(0,3);box.replaceChildren(...(list.length?list.map(adEl):slot==='article'?[]:[adPh()]))}}
+function adPh(){const d=el('div',{cls:'adPh'});d.innerHTML='<div><b>جای تبلیغ شما</b><span>آگهی و بنر خود را در جیرفت گزارش ببینید.</span></div><a href="./?page=about">رزرو تبلیغ</a>';return d}
 function renderSocials(){const box=$('#socials');if(!box)return;const L=[['telegram','تلگرام'],['eitaa','ایتا'],['bale','بله'],['instagram','اینستاگرام']];box.replaceChildren(...L.filter(([k])=>safeUrl(siteCfg[k])).map(([k,n])=>el('a',{href:siteCfg[k],target:'_blank',rel:'noopener',text:n})))}
 function renderPrices(){const b=$('#wPrice');if(!b)return;const pr=siteCfg.prices||[];b.hidden=!pr.length;if(!pr.length)return;b.querySelector('.kv').replaceChildren(...pr.flatMap(x=>[el('dt',{text:x.name}),el('dd',{text:x.price+(x.unit?' '+x.unit:'')})]));b.querySelector('.src').textContent=siteCfg.pricesDate||''}
 jget(API('site')).then(c=>{siteCfg=c||{};renderAds();renderSocials();renderPrices();if(extraPage==='about'&&!$('#pageBox').hidden)showExtra()}).catch(()=>{});
