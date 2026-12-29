@@ -406,6 +406,11 @@ html.a-spacing #story .abody>p{text-align:right}
 .erasaneh{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:4px;min-height:44px}.erasaneh:empty{display:none}.erasaneh img{max-height:72px;width:auto;display:block}
 
 /* ===== pro features ===== */
+#gateF label,#credF label{display:block;font-weight:700}#gateF .gnote{color:#4a5672;font-size:14px}
+#credDlg{border:0;border-radius:22px;padding:0;width:min(440px,92%);color:#0B1630}#credDlg::backdrop{background:#081634cc}
+#credF{padding:24px;display:grid;gap:10px}#credF h2{font-size:20px;font-weight:900}#credF input{width:100%;border:2px solid #d5dbe8;border-radius:12px;padding:9px 12px;font-size:16px;margin-top:4px}
+#credF .row{display:flex;gap:10px}#credF button{min-height:44px;padding:0 22px;border:0;border-radius:12px;background:#E3162F;color:#fff;font:inherit;font-weight:800;cursor:pointer}#credF .ghost{background:#eef1f7;color:#081634}#credMsg{font-weight:700;color:#B00020}
+#chgCred{display:block;margin-top:8px;width:100%;min-height:40px;border:1px solid #ffffff33;background:#ffffff10;color:#fff;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
 .studio aside{padding:20px 14px!important;gap:4px!important}.studio aside #mark{padding:0 0 14px!important;margin-bottom:10px!important}
 .studio aside button{min-height:42px}.studio aside small.grp{margin-top:12px;font-size:12px;letter-spacing:.3px}
 #logout{display:block;margin-top:8px;width:100%;min-height:40px;border:1px solid #ffffff33;background:transparent;color:#fff;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}#logout:hover{background:#ffffff14}
@@ -563,7 +568,18 @@ html[data-theme=dark] .alist li{border-color:#22325c}
 <button type="button" class="tgl" role="switch" aria-checked="false" data-k="spacing"><span>فاصله‌گذاری خوانا<small>فاصله بیشتر بین سطرها و کلمه‌ها؛ مناسب خوانش‌پریشی</small></span><i aria-hidden="true"></i></button>
 <details><summary>راهنمای صفحه‌کلید و صفحه‌خوان</summary><p>کلید Tab بین بخش‌ها جابه‌جا می‌شود و اولین Tab گزینهٔ «رفتن به محتوای اصلی» را نشان می‌دهد. در گالری عکس، کلیدهای جهت عکس بعدی و قبلی را نشان می‌دهند و Esc پنجره را می‌بندد. صفحه با NVDA، TalkBack و VoiceOver قابل استفاده است. اگر جایی برایتان قابل استفاده نبود، به تحریریه خبر دهید.</p></details>
 <div class="acts"><button type="button" id="a11yReset">بازنشانی</button><button type="button" id="a11yDone">تمام</button></div></dialog>
-<dialog id="gate" aria-labelledby="gateT"><form id="gateF"><h2 id="gateT">ورود به تحریریه</h2><label>رمز تحریریه<input id="gatePass" type="password" autocomplete="current-password" dir="ltr" required></label><small id="gateMsg" role="alert"></small><div class="row"><button type="submit">ورود</button><a href="./">بازگشت به سایت</a></div></form></dialog>
+<dialog id="gate" aria-labelledby="gateT"><form id="gateF" autocomplete="on"><h2 id="gateT">ورود به تحریریه</h2>
+<div id="setupF" hidden><p class="gnote">ورود تازه تنظیم می‌شود. کد راه‌اندازی را وارد کنید و نام کاربری و رمز دلخواه بسازید.</p><label>کد راه‌اندازی<input id="gateCode" dir="ltr" autocomplete="off"></label></div>
+<label>نام کاربری<input id="gateUser" autocomplete="username" dir="ltr" required autocapitalize="none" spellcheck="false"></label>
+<label>رمز عبور<input id="gatePass" type="password" autocomplete="current-password" dir="ltr" required></label>
+<label id="gateRep" hidden>تکرار رمز<input id="gatePass2" type="password" autocomplete="new-password" dir="ltr"></label>
+<small id="gateMsg" role="alert"></small><div class="row"><button type="submit" id="gateBtn">ورود</button><a href="./">بازگشت به سایت</a></div></form></dialog>
+<dialog id="credDlg" aria-labelledby="credT"><form id="credF"><h2 id="credT">تغییر نام کاربری و رمز</h2>
+<label>رمز فعلی<input id="credOld" type="password" autocomplete="current-password" dir="ltr" required></label>
+<label>نام کاربری جدید<input id="credUser" autocomplete="username" dir="ltr" required autocapitalize="none" spellcheck="false"></label>
+<label>رمز جدید <small>دست‌کم ۱۰ نویسه، ترکیب حرف و عدد</small><input id="credPass" type="password" autocomplete="new-password" dir="ltr" required minlength="10"></label>
+<label>تکرار رمز جدید<input id="credPass2" type="password" autocomplete="new-password" dir="ltr" required></label>
+<small id="credMsg" role="alert"></small><div class="row"><button type="submit">ذخیره</button><button type="button" class="ghost" onclick="this.closest('dialog').close()">انصراف</button></div></form></dialog>
 <dialog id="adForm" aria-labelledby="adfT"><form id="adf"><button class="close" type="button" onclick="this.closest('dialog').close()" aria-label="بستن">بستن ×</button><h2 id="adfT">رزرو تبلیغ در جیرفت گزارش</h2><p>مشخصات را بفرستید؛ همکاران ما برای هماهنگی و اعلام تعرفه با شما تماس می‌گیرند.</p>
 <label>نام و نام خانوادگی<input name="name" required maxlength="60" autocomplete="name"></label><label>شماره تماس<input name="phone" required maxlength="20" inputmode="tel" dir="ltr" autocomplete="tel"></label>
 <label>نام کسب‌وکار <small>اختیاری</small><input name="biz" maxlength="80"></label><label>جایگاه موردنظر<select name="slot"><option value="any">فرقی نمی‌کند</option><option value="top">بنر بالای صفحه</option><option value="side">کنار ابزارک‌ها</option><option value="article">داخل خبرها</option></select></label>
@@ -662,7 +678,7 @@ html[data-theme=dark] .alist li{border-color:#22325c}
   <path d="M17 17 7 7" />
 </svg>
 مشاهده سایت</a>
-<p>رمز ورود فقط تا بستن مرورگر نگه داشته می‌شود.<button type="button" id="logout">خروج از پنل</button></p></aside>
+<p>رمز ورود فقط تا بستن مرورگر نگه داشته می‌شود.<button type="button" id="chgCred" onclick="openCred()">تغییر نام کاربری و رمز</button><button type="button" id="logout">خروج از پنل</button></p></aside>
 <div class="desk">
 <div class="toolbar"><a href="./" class="back"><!-- @license lucide-static v1.96.0 - ISC -->
 <svg aria-hidden="true"
@@ -1220,15 +1236,28 @@ function fitNav(){const nav=$('#nav'),dl=$('#navDrawer .dlinks'),btn=$('#navMore
  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fitNav,120)});
  fitNav();document.fonts&&document.fonts.ready.then(fitNav);setTimeout(fitNav,600)})();
 
-function adminGate(open){const g=$('#gate'),inp=$('#gatePass'),msg=$('#gateMsg');
- const fill=pw=>{try{sessionStorage.setItem('jg-pass',pw)}catch{}if($('#adminPass'))$('#adminPass').value=pw;$('#toolPass').value=pw};
+const cred=(u,p)=>String(u).trim().toLowerCase()+'\u0001'+p;
+const strong=p=>p.length>=10&&/[A-Za-z]/.test(p)&&/\d/.test(p);
+function adminGate(open){const g=$('#gate'),u=$('#gateUser'),inp=$('#gatePass'),msg=$('#gateMsg');let setup=false;
+ const fill=pw=>{try{sessionStorage.setItem('jg-pass',pw);sessionStorage.setItem('jg-user',pw.split('\u0001')[0])}catch{}if($('#adminPass'))$('#adminPass').value=pw;$('#toolPass').value=pw};
  const check=async pw=>{const r=await jpost(API('admin'),{password:pw,action:'check'});return r.ok?true:r.setup?'setup':r.error||'ورود انجام نشد.'};
  const done=pw=>{fill(pw);if(g.open)g.close();open()};
+ const toSetup=()=>{setup=true;$('#setupF').hidden=false;$('#gateRep').hidden=false;$('#gateBtn').textContent='ساخت حساب و ورود';$('#gateT').textContent='تنظیم ورود تحریریه';inp.autocomplete='new-password'};
  let saved='';try{saved=sessionStorage.getItem('jg-pass')||''}catch{}
- const ask=()=>{g.showModal();inp.focus()};
- $('#gateF').onsubmit=async e=>{e.preventDefault();msg.textContent='';const pw=inp.value;if(!pw)return;const r=await check(pw);if(r===true)done(pw);else if(r==='setup'){if(g.open)g.close();open()}else{msg.textContent=r;inp.select()}};
+ const ask=async()=>{try{const st=await jget(API('setup'));if(st&&st.setup)toSetup()}catch{}g.showModal();(setup?$('#gateCode'):u).focus()};
+ $('#gateF').onsubmit=async e=>{e.preventDefault();msg.textContent='';const user=u.value.trim(),pw=inp.value;
+  if(!/^[a-z0-9._-]{3,30}$/i.test(user)){msg.textContent='نام کاربری ۳ تا ۳۰ حرف انگلیسی یا عدد باشد.';return}if(!pw)return;const c=cred(user,pw);
+  if(setup){if(!strong(pw)){msg.textContent='رمز دست‌کم ۱۰ نویسه و ترکیب حرف و عدد باشد.';return}if(pw!==$('#gatePass2').value){msg.textContent='تکرار رمز یکسان نیست.';return}
+   const r=await jpost(API('setup'),{code:$('#gateCode').value.trim(),newPassword:c});if(r.ok)done(c);else msg.textContent=r.error||'انجام نشد.';return}
+  const r=await check(c);if(r===true)done(c);else if(r==='setup'){toSetup();msg.textContent='کد راه‌اندازی را وارد کنید.'}else{msg.textContent='نام کاربری یا رمز درست نیست.';inp.select()}};
  g.oncancel=e=>{e.preventDefault();location.replace('./')};
- if(saved)check(saved).then(r=>r===true?done(saved):ask()).catch(ask);else ask()}
+ if(saved&&saved.includes('\u0001'))check(saved).then(r=>r===true?done(saved):ask()).catch(ask);else ask()}
+function openCred(){const d=$('#credDlg');$('#credMsg').textContent='';$('#credF').reset();try{$('#credUser').value=sessionStorage.getItem('jg-user')||''}catch{}d.showModal();$('#credOld').focus()}
+$('#credF').onsubmit=async e=>{e.preventDefault();const m=$('#credMsg'),user=$('#credUser').value.trim(),p=$('#credPass').value;m.textContent='';
+ if(!/^[a-z0-9._-]{3,30}$/i.test(user)){m.textContent='نام کاربری ۳ تا ۳۰ حرف انگلیسی یا عدد باشد.';return}
+ if(!strong(p)){m.textContent='رمز دست‌کم ۱۰ نویسه و ترکیب حرف و عدد باشد.';return}if(p!==$('#credPass2').value){m.textContent='تکرار رمز یکسان نیست.';return}
+ let curUser='';try{curUser=sessionStorage.getItem('jg-user')||''}catch{}const old=cred(curUser,$('#credOld').value),c=cred(user,p);
+ const r=await jpost(API('setup'),{password:old,newPassword:c});if(r.ok){try{sessionStorage.setItem('jg-pass',c);sessionStorage.setItem('jg-user',user.toLowerCase())}catch{}$('#toolPass').value=c;if($('#adminPass'))$('#adminPass').value=c;m.textContent='ذخیره شد.';setTimeout(()=>$('#credDlg').close(),900)}else m.textContent=r.error==='رمز فعلی درست نیست.'?'رمز فعلی درست نیست.':(r.error||'انجام نشد.')}
 
 function API(x){return new URL('./api/'+x,location.href).href}
 function faN(n){return Number(n||0).toLocaleString('fa-IR')}
