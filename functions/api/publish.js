@@ -22,6 +22,9 @@ export async function onRequestPost({env,request}){
       const id=(q.id.replace(/[^\w-]/g,'').slice(0,40)||'img')+'-'+crypto.randomUUID().slice(0,8);
       await env.NEWS.put('img:'+id,bin,{metadata:{type:m[1],size:bin.length}});q.pic='/api/img/'+id}
     else if(q.pic&&!/^https:\/\//.test(q.pic)&&!/^\/api\/img\/[\w-]+$/.test(q.pic))q.pic='';
+    if(typeof q.thumb==='string'&&q.thumb.startsWith('data:image/')){const r=await storeImg(env,q.id+'-t',q.thumb);q.thumb=r.error?'':r.url}
+    else if(q.thumb&&!/^\/api\/img\/[\w-]+$/.test(q.thumb))delete q.thumb;
+    if(!q.pic||/^https:\/\//.test(q.pic))delete q.thumb;
     if(q.gallery){let g;try{g=JSON.parse(q.gallery)}catch{return json({error:'گالری نامعتبر است.'},400)}
       if(!Array.isArray(g)||g.length>12)return json({error:'حداکثر ۱۲ عکس برای هر خبر.'},400);
       const out=[];for(const u of g){if(typeof u!=='string')continue;
