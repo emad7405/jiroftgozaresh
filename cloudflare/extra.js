@@ -12,7 +12,7 @@ const day=()=>new Date().toISOString().slice(0,10);
 /* ---------- Durable Object with SQLite ---------- */
 export class SiteDB extends DurableObject{
  constructor(ctx,env){super(ctx,env);this.sql=ctx.storage.sql;
-  for(const q of ['CREATE TABLE IF NOT EXISTS views(id TEXT,day TEXT,n INTEGER,PRIMARY KEY(id,day))','CREATE TABLE IF NOT EXISTS seen(k TEXT PRIMARY KEY,day TEXT)','CREATE TABLE IF NOT EXISTS comments(cid INTEGER PRIMARY KEY AUTOINCREMENT,id TEXT,name TEXT,text TEXT,at TEXT,ok INTEGER DEFAULT 0,ip TEXT)','CREATE TABLE IF NOT EXISTS votes(id TEXT,opt INTEGER,voter TEXT,PRIMARY KEY(id,voter))'])this.sql.exec(q)}
+  for(const q of ['CREATE TABLE IF NOT EXISTS views(id TEXT,day TEXT,n INTEGER,PRIMARY KEY(id,day))','CREATE TABLE IF NOT EXISTS seen(k TEXT PRIMARY KEY,day TEXT)','CREATE TABLE IF NOT EXISTS comments(cid INTEGER PRIMARY KEY AUTOINCREMENT,id TEXT,name TEXT,text TEXT,at TEXT,ok INTEGER DEFAULT 0,ip TEXT)','CREATE TABLE IF NOT EXISTS votes(id TEXT,opt INTEGER,voter TEXT,PRIMARY KEY(id,voter))','CREATE TABLE IF NOT EXISTS adreqs(rid INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,phone TEXT,biz TEXT,slot TEXT,msg TEXT,at TEXT,ip TEXT,seen INTEGER DEFAULT 0)'])this.sql.exec(q)}
  view(id,voter){const d=day(),k=voter+'|'+id;const s=[...this.sql.exec('SELECT day FROM seen WHERE k=?',k)][0];if(s&&s.day===d)return false;
   this.sql.exec('INSERT INTO seen(k,day) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET day=excluded.day',k,d);
   this.sql.exec('INSERT INTO views(id,day,n) VALUES(?,?,1) ON CONFLICT(id,day) DO UPDATE SET n=n+1',id,d);
@@ -21,7 +21,7 @@ export class SiteDB extends DurableObject{
  counts(ids){if(!ids.length)return {};const out={};for(const r of this.sql.exec(`SELECT id,SUM(n) AS n FROM views WHERE id IN (${ids.map(()=>'?').join(',')}) GROUP BY id`,...ids))out[r.id]=r.n;return out}
  stats(){const total=[...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n FROM views')][0].n,today=[...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n FROM views WHERE day=?',day())][0].n;
   const week=[...this.sql.exec('SELECT day,SUM(n) AS n FROM views WHERE day>=? GROUP BY day ORDER BY day',new Date(Date.now()-6*864e5).toISOString().slice(0,10))];
-  return {total,today,week,top:this.top(30,20),pending:[...this.sql.exec('SELECT COUNT(*) AS n FROM comments WHERE ok=0')][0].n}}
+  return {total,today,week,top:this.top(30,20),adreqs:this.unseen(),pending:[...this.sql.exec('SELECT COUNT(*) AS n FROM comments WHERE ok=0')][0].n}}
  addComment(id,name,text,ip){const recent=[...this.sql.exec("SELECT COUNT(*) AS n FROM comments WHERE ip=? AND at>?",ip,new Date(Date.now()-6e5).toISOString())][0].n;if(recent>=4)return {error:'تعداد نظرهای شما زیاد است؛ کمی بعد دوباره بفرستید.'};
   this.sql.exec('INSERT INTO comments(id,name,text,at,ip) VALUES(?,?,?,?,?)',id,name,text,new Date().toISOString(),ip);return {ok:true}}
  comments(id){return [...this.sql.exec('SELECT cid,name,text,at FROM comments WHERE id=? AND ok=1 ORDER BY cid',id)]}
@@ -29,6 +29,11 @@ export class SiteDB extends DurableObject{
  pending(){return [...this.sql.exec('SELECT cid,id,name,text,at FROM comments WHERE ok=0 ORDER BY cid DESC LIMIT 200')]}
  moderate(cid,action){if(action==='approve')this.sql.exec('UPDATE comments SET ok=1 WHERE cid=?',cid);else this.sql.exec('DELETE FROM comments WHERE cid=?',cid);return {ok:true}}
  vote(id,opt,voter){try{this.sql.exec('INSERT INTO votes(id,opt,voter) VALUES(?,?,?)',id,opt,voter)}catch{return {error:'شما قبلاً رأی داده‌اید.',results:this.results(id)}}return {ok:true,results:this.results(id)}}
+ addAdreq(r,ip){const recent=[...this.sql.exec('SELECT COUNT(*) AS n FROM adreqs WHERE ip=? AND at>?',ip,new Date(Date.now()-36e5).toISOString())][0].n;if(recent>=3)return {error:'درخواست شما ثبت شده است؛ کمی بعد دوباره امتحان کنید.'};
+  this.sql.exec('INSERT INTO adreqs(name,phone,biz,slot,msg,at,ip) VALUES(?,?,?,?,?,?,?)',r.name,r.phone,r.biz,r.slot,r.msg,new Date().toISOString(),ip);return {ok:true}}
+ adreqs(){const rows=[...this.sql.exec('SELECT rid,name,phone,biz,slot,msg,at,seen FROM adreqs ORDER BY rid DESC LIMIT 200')];this.sql.exec('UPDATE adreqs SET seen=1 WHERE seen=0');return rows}
+ adreqDel(rid){this.sql.exec('DELETE FROM adreqs WHERE rid=?',rid);return {ok:true}}
+ unseen(){return [...this.sql.exec('SELECT COUNT(*) AS n FROM adreqs WHERE seen=0')][0].n}
  results(id){const o={};for(const r of this.sql.exec('SELECT opt,COUNT(*) AS n FROM votes WHERE id=? GROUP BY opt',id))o[r.opt]=r.n;return o}
 }
 const db=env=>env.SITEDB.get(env.SITEDB.idFromName('main'));
@@ -62,6 +67,11 @@ export async function api(p,m,request,env){
  if(p==='/api/weather'&&m==='GET'){const ck=new Request('https://cache.local/wx-jiroft'),c=caches.default,hit=await c.match(ck);if(hit)return hit;
   const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=28.678&longitude=57.74&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTehran&forecast_days=1');if(!r.ok)return json({error:'weather'},502);
   const out=new Response(await r.text(),{headers:{'content-type':'application/json; charset=utf-8','cache-control':'public, max-age=1800'}});await c.put(ck,out.clone());return out}
+ if(p==='/api/adreq'&&m==='POST'){let b;try{b=await readBody(request,6000)}catch{return json({error:'درخواست نامعتبر است.'},400)}
+  if(b.website)return json({ok:true});
+  const r={name:String(b.name||'').trim().slice(0,60),phone:String(b.phone||'').replace(/[^\d۰-۹+ -]/g,'').trim().slice(0,20),biz:String(b.biz||'').trim().slice(0,80),slot:['top','side','article','any'].includes(b.slot)?b.slot:'any',msg:String(b.msg||'').trim().slice(0,1000)};
+  if(r.name.length<2||r.phone.replace(/\D/g,'').length<7&&!/[۰-۹]{7}/.test(r.phone))return json({error:'نام و شماره تماس را درست وارد کنید.'},400);
+  const out=await db(env).addAdreq(r,await sha(ipOf(request)));return json(out,out.error?429:200)}
  if(p==='/api/site'&&m==='GET'){return new Response(JSON.stringify(await loadSite(env)),{headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}})}
  // editor-only (password)
  if(['/api/site','/api/admin'].includes(p)&&m==='POST'){let b;try{b=await readBody(request,8e6)}catch{return json({error:'درخواست نامعتبر است.'},400)}
@@ -72,6 +82,10 @@ export async function api(p,m,request,env){
   const d=db(env);
   if(b.action==='stats')return json(await d.stats());
   if(b.action==='pending')return json(await d.pending());
+  if(b.action==='adreqs')return json(await d.adreqs());
+  if(b.action==='adreq_del'&&Number.isInteger(b.rid))return json(await d.adreqDel(b.rid));
+  if(b.action==='ogimg'){try{const u=new URL(String(b.url||''));if(!/^https?:$/.test(u.protocol))throw 0;const r=await fetch(u,{headers:{'user-agent':'Mozilla/5.0'},signal:AbortSignal.timeout(8000)});const h=(await r.text()).slice(0,200000);const m=h.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)/i)||h.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image/i);return json({img:m?ent(m[1]).replace(/^http:/,'https:'):''})}catch{return json({img:''})}}
+  if(b.action==='collect')return json(await collect(env,!!b.fresh));
   if(b.action==='moderate'&&Number.isInteger(b.cid))return json(await d.moderate(b.cid,b.do==='approve'?'approve':'delete'));
   return json({error:'دستور نامعتبر'},400)}
  return null}
@@ -107,3 +121,31 @@ export async function rss(request,env){const o=new URL(request.url).origin,items
  const it=items.map(p=>`<item><title>${esc(p.title)}</title><link>${o}/?news=${encodeURIComponent(p.id)}</link><guid isPermaLink="false">${esc(p.id)}</guid><pubDate>${new Date(p.stamp).toUTCString()}</pubDate><category>${esc(p.section||'')}</category><description>${esc(clip(p.lead||p.body,400))}</description></item>`).join('');
  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${SITE}</title><link>${o}/</link><description>اخبار جیرفت، عنبرآباد و جنوب کرمان</description><language>fa-IR</language>${it}</channel></rss>`,{headers:{'content-type':'application/rss+xml; charset=utf-8','cache-control':'public, max-age=600'}})}
 export const robots=request=>new Response(`User-agent: *\nAllow: /\nDisallow: /?admin=1\nDisallow: /api/\nSitemap: ${new URL(request.url).origin}/sitemap.xml\n`,{headers:{'content-type':'text/plain; charset=utf-8'}});
+
+/* ---------- news collector (editor drafts only) ---------- */
+const FEEDS=[
+ ['میراث هلیل','https://mirasehalil.ir/feed/'],['وارث جنوب','https://varesjonoub.ir/feed/'],['دوچار','https://douchar.ir/feed/'],
+ ['تیتر کرمان','https://titrekerman.ir/feed/'],['جیرفت توسعه','https://www.jirofttoseeh.ir/feed/'],['آگاه','https://www.agaah.ir/rss?kw=%D8%AC%DB%8C%D8%B1%D9%81%D8%AA'],
+ ['کرمان نو','https://kermaneno.ir/feed/']];
+const SOUTH=['جیرفت','کهنوج','عنبرآباد','منوجان','رودبار جنوب','قلعه گنج','قلعه‌گنج','فاریاب','جازموریان','ساردوئیه','دلفارد','جبالبارز','هلیل','جنوب کرمان','جنوب استان','نودژ','اسلام‌آباد','بلوک','درب بهشت','هنزا','مردهک','نرماشیر'];
+const ent=t=>String(t||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&nbsp;/g,' ').replace(/&zwnj;/g,'\u200c').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(+n));
+const tag=(x,t)=>{const m=x.match(new RegExp('<'+t+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+t+'>','i'));return m?ent(m[1]):''};
+const strip=h=>ent(h).replace(/<(script|style)[\s\S]*?<\/\1>/gi,'').replace(/<\/(p|div|h\d|li|br)>|<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n\n').trim();
+const cleanText=t=>t.split('\n').filter(l=>!/^(به گزارش|منبع|The post|نوشته .* اولین بار|ادامه مطلب|بیشتر بخوانید)/.test(l.trim())).join('\n').replace(/^به گزارش[^،,]{0,80}[،,]\s*/,'').trim();
+function parseFeed(xml,src){const out=[];for(const m of xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)){const x=m[0];
+ const title=strip(tag(x,'title')),link=strip(tag(x,'link'))||((x.match(/<guid[^>]*>([^<]+)/)||[])[1]||'');if(!title)continue;
+ const html=tag(x,'content:encoded')||tag(x,'description');let pic=(x.match(/<enclosure[^>]+url="([^"]+)"[^>]*type="image/i)||x.match(/<media:(?:content|thumbnail)[^>]+url="([^"]+)"/i)||ent(html).match(/<img[^>]+src="(https?:[^"]+)"/i)||[])[1]||'';
+ if(pic&&!/^https:/.test(pic))pic=pic.replace(/^http:/,'https:');
+ const body=cleanText(strip(html)).slice(0,8000),desc=cleanText(strip(tag(x,'description'))).slice(0,400);
+ const d=Date.parse(strip(tag(x,'pubDate'))||strip(tag(x,'dc:date')))||0;
+ const hay=title+' '+body.slice(0,1500);const hit=SOUTH.filter(k=>hay.includes(k));
+ const rg=k=>title.includes(k)||(!SOUTH.some(z=>title.includes(z))&&body.slice(0,600).includes(k));const region=rg('عنبرآباد')?'عنبرآباد':rg('جیرفت')?'جیرفت':'جنوب کرمان';
+ out.push({title,link,pic,lead:desc&&desc!==body.slice(0,desc.length)?desc:body.split('\n')[0].slice(0,300),body,at:d,src,south:hit.length>0,score:hit.length,region})}return out}
+async function collect(env,fresh){
+ if(!fresh){const c=await env.NEWS.get('collect',{type:'json'});if(c&&Date.now()-c.t<15*6e4)return c}
+ const res=await Promise.all(FEEDS.map(async([src,u])=>{try{const r=await fetch(u,{headers:{'user-agent':'Mozilla/5.0 (compatible; JiroftGozareshBot/1.0)','accept':'application/rss+xml,application/xml,text/xml'},signal:AbortSignal.timeout(9000),cf:{cacheTtl:600}});if(!r.ok)return {src,err:r.status,items:[]};return {src,items:parseFeed(await r.text(),src)}}catch(e){return {src,err:'timeout',items:[]}}}));
+ const seen=new Set(),items=[];const cut=Date.now()-10*864e5;
+ for(const it of res.flatMap(r=>r.items)){const k=it.title.replace(/[\s\u200c،:؛«»"'.!؟-]/g,'').slice(0,40);if(seen.has(k))continue;seen.add(k);if(it.at&&it.at<cut)continue;items.push(it)}
+ items.sort((a,b)=>(b.south-a.south)||(b.at-a.at));
+ const out={t:Date.now(),sources:res.map(r=>({src:r.src,n:r.items.length,err:r.err||''})),items:items.slice(0,80)};
+ await env.NEWS.put('collect',JSON.stringify(out),{expirationTtl:86400});return out}

@@ -406,6 +406,25 @@ html.a-spacing #story .abody>p{text-align:right}
 .erasaneh{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:4px;min-height:44px}.erasaneh:empty{display:none}.erasaneh img{max-height:72px;width:auto;display:block}
 
 /* ===== pro features ===== */
+.adPh button{flex:none;background:#fff;color:#081634;font:inherit;font-weight:800;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+#adForm{border:0;border-radius:22px;padding:0;width:min(520px,94%);color:#0B1630}#adForm::backdrop{background:#081634cc}
+#adf{padding:24px;display:grid;gap:10px;position:relative}#adf h2{font-size:21px;font-weight:900;padding-left:60px}#adf p{color:#4a5672;font-size:14px}
+#adf input,#adf select,#adf textarea{width:100%;border:2px solid #d5dbe8;border-radius:12px;padding:9px 12px;font:inherit;margin-top:4px}
+#adf .close{position:absolute;top:16px;left:16px;border:0;background:#eef1f7;border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer}
+#adf .btn{min-height:46px;border:0;border-radius:12px;background:#E3162F;color:#fff;font:inherit;font-weight:800;cursor:pointer}#adfMsg{font-weight:700;color:#0a7a3d}#adfMsg.err{color:#B00020}
+#adf .hp{position:absolute!important;left:-9999px!important}
+.cchips{display:inline-flex;gap:6px;margin-inline-start:8px}.chip{border:1px solid #cfd6e6;background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:36px}.chip.on{background:#081634;color:#fff;border-color:#081634}
+.chint{display:block;color:#5b6680;margin:6px 0 10px}
+.colItem{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 14px;border:1px solid #e3e7f0;border-radius:14px;margin-bottom:8px;background:#fff}
+.colItem h4{font-size:15.5px;font-weight:800;line-height:1.7}.colItem p{grid-column:1/-1;color:#4a5672;font-size:13.5px;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.colItem .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:#6a7590}
+.colItem .sb{background:#E3162F;color:#fff;border-radius:6px;padding:1px 8px;font-weight:700}.colItem .acts2{grid-row:1;grid-column:2;display:flex;gap:6px;align-items:start}
+.colItem .acts2 button,.colItem .acts2 a{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;min-height:38px;display:inline-flex;align-items:center}
+.colItem .use{background:#E3162F;color:#fff}.colItem .src{background:#eef1f7;color:#081634}
+.adrItem{padding:12px 14px;border:1px solid #e3e7f0;border-radius:14px;margin-bottom:8px;background:#fff;display:grid;gap:4px}.adrItem.new{border-color:#E3162F;box-shadow:0 0 0 2px #E3162F22}
+.adrItem b{font-size:15px}.adrItem a{color:#0b4bd6;font-weight:700;direction:ltr;display:inline-block}.adrItem .del{justify-self:start;border:0;background:#fdecee;color:#B00020;border-radius:10px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+#nadr{background:#E3162F;color:#fff;border-radius:99px;padding:0 7px;font-style:normal;font-size:12px;margin-inline-start:4px}
+@media(max-width:640px){.colItem{grid-template-columns:1fr}.colItem .acts2{grid-row:auto;grid-column:1}}
 .navWrap{display:flex;align-items:flex-start;gap:6px}.navWrap nav{flex:1;min-width:0;overflow:hidden!important}
 #navMore{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 14px;border:1px solid #ffffff2e;border-radius:9px;background:#ffffff10;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
 #navMore svg{width:16px;height:16px;transition:transform .25s}#navMore[aria-expanded=true]{background:var(--red2,#E3162F);border-color:transparent}#navMore[aria-expanded=true] svg{transform:rotate(180deg)}
@@ -541,8 +560,15 @@ html[data-theme=dark] .alist li{border-color:#22325c}
 <details><summary>راهنمای صفحه‌کلید و صفحه‌خوان</summary><p>کلید Tab بین بخش‌ها جابه‌جا می‌شود و اولین Tab گزینهٔ «رفتن به محتوای اصلی» را نشان می‌دهد. در گالری عکس، کلیدهای جهت عکس بعدی و قبلی را نشان می‌دهند و Esc پنجره را می‌بندد. صفحه با NVDA، TalkBack و VoiceOver قابل استفاده است. اگر جایی برایتان قابل استفاده نبود، به تحریریه خبر دهید.</p></details>
 <div class="acts"><button type="button" id="a11yReset">بازنشانی</button><button type="button" id="a11yDone">تمام</button></div></dialog>
 <dialog id="gate" aria-labelledby="gateT"><form id="gateF"><h2 id="gateT">ورود به تحریریه</h2><label>رمز تحریریه<input id="gatePass" type="password" autocomplete="current-password" dir="ltr" required></label><small id="gateMsg" role="alert"></small><div class="row"><button type="submit">ورود</button><a href="./">بازگشت به سایت</a></div></form></dialog>
-<dialog id="tools" aria-label="مدیریت سایت"><header><b>مدیریت سایت</b><button type="button" data-t="stats">آمار</button><button type="button" data-t="comments">نظرها</button><button type="button" data-t="site">تنظیمات سایت</button><button type="button" onclick="this.closest('dialog').close()" aria-label="بستن">بستن ×</button></header>
+<dialog id="adForm" aria-labelledby="adfT"><form id="adf"><button class="close" type="button" onclick="this.closest('dialog').close()" aria-label="بستن">بستن ×</button><h2 id="adfT">رزرو تبلیغ در جیرفت گزارش</h2><p>مشخصات را بفرستید؛ همکاران ما برای هماهنگی و اعلام تعرفه با شما تماس می‌گیرند.</p>
+<label>نام و نام خانوادگی<input name="name" required maxlength="60" autocomplete="name"></label><label>شماره تماس<input name="phone" required maxlength="20" inputmode="tel" dir="ltr" autocomplete="tel"></label>
+<label>نام کسب‌وکار <small>اختیاری</small><input name="biz" maxlength="80"></label><label>جایگاه موردنظر<select name="slot"><option value="any">فرقی نمی‌کند</option><option value="top">بنر بالای صفحه</option><option value="side">کنار ابزارک‌ها</option><option value="article">داخل خبرها</option></select></label>
+<label>توضیحات <small>اختیاری</small><textarea name="msg" maxlength="1000" rows="3"></textarea></label><label class="hp" aria-hidden="true">وب‌سایت<input name="website" tabindex="-1" autocomplete="off"></label>
+<small id="adfMsg" role="status"></small><button type="submit" class="btn">ارسال درخواست</button></form></dialog>
+<dialog id="tools" aria-label="مدیریت سایت"><header><b>مدیریت سایت</b><button type="button" data-t="collect">دریافت خبر</button><button type="button" data-t="adreqs">درخواست تبلیغ</button><button type="button" data-t="stats">آمار</button><button type="button" data-t="comments">نظرها</button><button type="button" data-t="site">تنظیمات سایت</button><button type="button" onclick="this.closest('dialog').close()" aria-label="بستن">بستن ×</button></header>
 <div class="tb"><label>رمز تحریریه<input id="toolPass" type="password" autocomplete="current-password" dir="ltr"></label><small id="tmsg" role="status"></small>
+<section data-p="collect" hidden><div class="row"><button type="button" class="act red" id="loadCol">به‌روزرسانی خبرها</button><span class="cchips" role="group" aria-label="فیلتر"><button type="button" class="chip on" data-cf="south">جنوب کرمان</button><button type="button" class="chip" data-cf="all">همه</button></span></div><small class="chint">خبرهای سایت‌های جنوب کرمان و کرمان؛ با «ویرایش و انتشار» به فرم خبر می‌رود تا بازنویسی و منتشر کنید.</small><div id="colBox"></div></section>
+<section data-p="adreqs" hidden><div class="row"><button type="button" class="act" id="loadAdr">نمایش درخواست‌ها</button></div><div id="adrBox"></div></section>
 <section data-p="stats" hidden><div class="row"><button type="button" class="act" id="loadStats">نمایش آمار</button></div><div id="statsBox"></div></section>
 <section data-p="comments" hidden><div class="row"><button type="button" class="act" id="loadPend">نمایش نظرهای در انتظار</button></div><div id="pendBox"></div></section>
 <section data-p="site" hidden><form id="siteForm">
@@ -615,7 +641,7 @@ html[data-theme=dark] .alist li{border-color:#22325c}
   <rect width="8" height="4" x="10" y="6" rx="1" />
 </svg>
 منتشرشده‌ها <i id="np">۰</i></button>
-<button type="button" data-tool="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> آمار بازدید</button><button type="button" data-tool="comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> نظرها <i id="npend"></i></button><button type="button" data-tool="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> تنظیمات سایت</button><a href="./"><!-- @license lucide-static v1.96.0 - ISC -->
+<button type="button" data-tool="collect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg> دریافت خبر</button><button type="button" data-tool="adreqs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> درخواست تبلیغ <i id="nadr" hidden>۰</i></button><button type="button" data-tool="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> آمار بازدید</button><button type="button" data-tool="comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> نظرها <i id="npend"></i></button><button type="button" data-tool="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> تنظیمات سایت</button><a href="./"><!-- @license lucide-static v1.96.0 - ISC -->
 <svg aria-hidden="true"
   class="lucide lucide-arrow-up-left"
   xmlns="http://www.w3.org/2000/svg"
@@ -1208,7 +1234,7 @@ function el(t,props={},...kids){const e=document.createElement(t);for(const[k,v]
 var safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 function adEl(a){const img=el('img',{src:a.img.startsWith('/api/')?'.'+a.img:a.img,alt:a.alt||'آگهی',loading:'lazy'});const w=a.link?el('a',{href:a.link,target:'_blank',rel:'sponsored noopener',cls:'ad'},img,el('small',{text:'آگهی'})):el('div',{cls:'ad'},img,el('small',{text:'آگهی'}));return w}
 function renderAds(){const ads=siteCfg.ads||[];for(const[slot,id]of[['top','#adTop'],['side','#adSide'],['article','#adArticle']]){const box=$(id);if(!box)continue;const list=ads.filter(a=>a.slot===slot).slice(0,3);box.replaceChildren(...(list.length?list.map(adEl):slot==='article'?[]:[adPh()]))}}
-function adPh(){const d=el('div',{cls:'adPh'});d.innerHTML='<div><b>جای تبلیغ شما</b><span>آگهی و بنر خود را در جیرفت گزارش ببینید.</span></div><a href="./?page=about">رزرو تبلیغ</a>';return d}
+function adPh(){const d=el('div',{cls:'adPh'});d.innerHTML='<div><b>جای تبلیغ شما</b><span>آگهی و بنر خود را در جیرفت گزارش ببینید.</span></div><button type="button" onclick="openAdForm()">رزرو تبلیغ</button>';return d}
 function renderSocials(){const box=$('#socials');if(!box)return;const L=[['telegram','تلگرام'],['eitaa','ایتا'],['bale','بله'],['instagram','اینستاگرام']];box.replaceChildren(...L.filter(([k])=>safeUrl(siteCfg[k])).map(([k,n])=>el('a',{href:siteCfg[k],target:'_blank',rel:'noopener',text:n})))}
 function renderPrices(){const b=$('#wPrice');if(!b)return;const pr=siteCfg.prices||[];b.hidden=!pr.length;if(!pr.length)return;b.querySelector('.kv').replaceChildren(...pr.flatMap(x=>[el('dt',{text:x.name}),el('dd',{text:x.price+(x.unit?' '+x.unit:'')})]));b.querySelector('.src').textContent=siteCfg.pricesDate||''}
 jget(API('site')).then(c=>{siteCfg=c||{};renderAds();renderSocials();renderPrices();if(extraPage==='about'&&!$('#pageBox').hidden)showExtra()}).catch(()=>{});
@@ -1277,8 +1303,34 @@ function pollSync(){const q2=$('#pollQ').value.trim(),opts=$('#pollOpts').value.
 $('#pollQ').addEventListener('input',()=>{pollSync();dirty()});$('#pollOpts').addEventListener('input',()=>{pollSync();dirty()});
 /* editor: site tools */
 var tdlg=$('#tools');
-function toolTab(t){tdlg.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));tdlg.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==t);$('#tmsg').textContent='';if(t==='site')fillSite()}
+function toolTab(t){setTimeout(()=>{const known=!!tpw();$('#toolPass').closest('label').hidden=known;if(t==='collect'&&!colData&&known)loadCol(false);if(t==='adreqs'&&known)loadAdr()});tdlg.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));tdlg.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==t);$('#tmsg').textContent='';if(t==='site')fillSite()}
 tdlg.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>toolTab(b.dataset.t));
+function openAdForm(){const d=$('#adForm');$('#adfMsg').textContent='';d.showModal();d.querySelector('[name=name]').focus()}
+$('#adf').onsubmit=async e=>{e.preventDefault();const f=e.target,m=$('#adfMsg'),b=f.querySelector('.btn');m.className='';m.textContent='در حال ارسال…';b.disabled=true;
+ const body=Object.fromEntries(new FormData(f));try{const r=await jpost(API('adreq'),body);if(r.ok){m.textContent='درخواست شما ثبت شد. به‌زودی با شما تماس می‌گیریم.';f.reset()}else{m.className='err';m.textContent=r.error||'ارسال نشد؛ دوباره تلاش کنید.'}}catch{m.className='err';m.textContent='ارتباط برقرار نشد.'}b.disabled=false};
+const tpw=()=>$('#toolPass').value||(()=>{try{return sessionStorage.getItem('jg-pass')||''}catch{return ''}})();
+const ago=t=>{if(!t)return '';const m=Math.round((Date.now()-t)/6e4);return m<60?fa(Math.max(1,m))+' دقیقه پیش':m<1440?fa(Math.round(m/60))+' ساعت پیش':fa(Math.round(m/1440))+' روز پیش'};
+let colData=null,colFilter='south';
+function renderCol(){const box=$('#colBox');if(!colData)return;const list=colData.items.filter(i=>colFilter==='all'||i.south);
+ if(!list.length){box.replaceChildren(el('p',{text:'خبری پیدا نشد.'}));return}
+ box.replaceChildren(...list.map(it=>{const use=el('button',{type:'button',cls:'use',text:'ویرایش و انتشار'}),src=el('a',{href:it.link,target:'_blank',rel:'noopener noreferrer',cls:'src',text:'متن کامل'});
+  use.onclick=async()=>{use.disabled=true;use.textContent='…';let pic=it.pic;if(!pic&&it.link){try{const r=await jpost(API('admin'),{password:tpw(),action:'ogimg',url:it.link});pic=r.img||''}catch{}}
+   tdlg.close();openEdit({title:it.title,lead:it.lead,body:it.body,pic,region:it.region});note('خبر در فرم قرار گرفت؛ قبل از انتشار بازنویسی و بررسی کنید.')};
+  return el('div',{cls:'colItem'},el('h4',{text:it.title}),el('div',{cls:'acts2'},use,src),el('p',{text:it.lead||''}),el('div',{cls:'meta'},...(it.south?[el('span',{cls:'sb',text:'جنوب کرمان'})]:[]),el('span',{text:it.src}),el('span',{text:ago(it.at)})))}))}
+async function loadCol(fresh){const box=$('#colBox');box.replaceChildren(el('p',{text:'در حال دریافت خبرها…'}));
+ const r=await jpost(API('admin'),{password:tpw(),action:'collect',fresh:!!fresh});if(!r.items){box.replaceChildren(el('p',{text:r.error||'دریافت نشد.'}));return}colData=r;renderCol();
+ const bad=r.sources.filter(x=>x.err).map(x=>x.src);$('#tmsg').textContent=bad.length?'در دسترس نبود: '+bad.join('، '):''}
+$('#loadCol').onclick=()=>loadCol(true);
+document.querySelectorAll('[data-cf]').forEach(c=>c.onclick=()=>{colFilter=c.dataset.cf;document.querySelectorAll('[data-cf]').forEach(x=>x.classList.toggle('on',x===c));renderCol()});
+const slotName={top:'بنر بالا',side:'کنار ابزارک‌ها',article:'داخل خبر',any:'فرقی نمی‌کند'};
+async function loadAdr(){const box=$('#adrBox');box.replaceChildren(el('p',{text:'در حال دریافت…'}));const r=await jpost(API('admin'),{password:tpw(),action:'adreqs'});
+ if(r.error){box.replaceChildren(el('p',{text:r.error}));return}const rows=Object.keys(r).filter(k=>/^\d+$/.test(k)).map(k=>r[k]);
+ $('#nadr').hidden=true;if(!rows.length){box.replaceChildren(el('p',{text:'هنوز درخواستی ثبت نشده است.'}));return}
+ box.replaceChildren(...rows.map(x=>{const del=el('button',{type:'button',cls:'del',text:'حذف'});del.onclick=async()=>{if(!confirm('این درخواست حذف شود؟'))return;await jpost(API('admin'),{password:tpw(),action:'adreq_del',rid:x.rid});loadAdr()};
+  return el('div',{cls:'adrItem'+(x.seen?'':' new')},el('b',{text:x.name+(x.biz?' — '+x.biz:'')}),el('a',{href:'tel:'+x.phone,text:x.phone}),el('small',{text:'جایگاه: '+(slotName[x.slot]||x.slot)+' · '+new Date(x.at).toLocaleString('fa-IR')}),...(x.msg?[el('p',{text:x.msg})]:[]),del)}))}
+$('#loadAdr').onclick=loadAdr;
+async function adrBadge(){try{const r=await jpost(API('admin'),{password:tpw(),action:'stats'});if(r.adreqs>0){$('#nadr').textContent=fa(r.adreqs);$('#nadr').hidden=false}}catch{}}
+
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{try{$('#toolPass').value=$('#toolPass').value||sessionStorage.getItem('jg-pass')||$('#adminPass')?.value||''}catch{}tdlg.showModal();toolTab(b.dataset.tool)});
 var tpass=()=>{const v=$('#toolPass').value;if(!v){$('#tmsg').textContent='رمز تحریریه را وارد کنید.';return null}try{sessionStorage.setItem('jg-pass',v)}catch{}return v};
 async function admin(action,extra={}){const pw=tpass();if(!pw)return null;const r=await jpost(API('admin'),{password:pw,action,...extra});if(r.error){$('#tmsg').textContent=r.error==='setup'?'اول رمز تحریریه را با کد راه‌اندازی تعیین کنید.':r.error;return null}return r}
@@ -1326,7 +1378,7 @@ applyA11y();
 window.addEventListener('online',()=>start());
 savedFeed('checking');start();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(queryAdmin){document.title='ورود تحریریه | جیرفت گزارش';$('#mark').innerHTML=$('header .brand').innerHTML;adminGate(()=>{document.title='تحریریه | جیرفت گزارش';manager.showModal();document.querySelector('[data-view="edit"]').classList.add('on');if(!source)note('در حال دریافت فهرست خبرها… در صورت قطع ارتباط صفحه را تازه کن.');manager.onclose=()=>location.replace('./')})}
+if(queryAdmin){document.title='ورود تحریریه | جیرفت گزارش';$('#mark').innerHTML=$('header .brand').innerHTML;adminGate(()=>{document.title='تحریریه | جیرفت گزارش';manager.showModal();setTimeout(adrBadge,800);document.querySelector('[data-view="edit"]').classList.add('on');if(!source)note('در حال دریافت فهرست خبرها… در صورت قطع ارتباط صفحه را تازه کن.');manager.onclose=()=>location.replace('./')})}
 
 </script>
 </body></html>
