@@ -412,7 +412,7 @@ html.a-spacing #story .abody>p{text-align:right}
 .tcard .tcs{position:relative;align-self:flex-start;background:var(--tc);color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px}
 .tcard .tct{position:relative;font-weight:900;font-size:clamp(15px,2.2vw,22px);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 10px #0009}
 .tcard .tcb{position:relative;font-size:11px;font-weight:700;opacity:.7;border-top:1px solid #ffffff26;padding-top:6px}
-.pwwrap{position:relative;display:block}.pwwrap input{padding-left:48px!important;width:100%}.pweye{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:#4a5672;cursor:pointer;display:grid;place-items:center;border-radius:10px;margin-top:2px}.pweye:hover{background:#eef1f7}
+.pwwrap{position:relative;display:block}dialog .pwwrap>input,.pwwrap>input{padding-left:52px!important;width:100%;box-sizing:border-box}dialog .pwwrap>button.pweye,.pwwrap>button.pweye{position:absolute!important;left:6px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;width:38px!important;height:38px!important;min-height:0!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#4a5672!important;box-shadow:none!important;cursor:pointer;display:grid!important;place-items:center;border-radius:10px!important}.pwwrap>button.pweye:hover{background:#eef1f7!important}
 .storeBox{margin-top:12px;font-weight:700;color:#081634}
 #gateF label,#credF label{display:block;font-weight:700}#gateF .gnote{color:#4a5672;font-size:14px}
 #credDlg{border:0;border-radius:22px;padding:0;width:min(440px,92%);color:#0B1630}#credDlg::backdrop{background:#081634cc}
@@ -1422,7 +1422,7 @@ applyA11y();
 
 window.addEventListener('online',()=>start());
 savedFeed('checking');start();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=27').catch(()=>{});
 if(queryAdmin){document.title='ورود تحریریه | جیرفت گزارش';$('#mark').innerHTML=$('header .brand').innerHTML;adminGate(()=>{document.title='تحریریه | جیرفت گزارش';manager.showModal();setTimeout(adrBadge,800);document.querySelector('[data-view="edit"]').classList.add('on');if(!source)note('در حال دریافت فهرست خبرها… در صورت قطع ارتباط صفحه را تازه کن.');manager.onclose=()=>location.replace('./')})}
 
 </script>
