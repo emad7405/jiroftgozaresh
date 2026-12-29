@@ -1167,7 +1167,7 @@ function listPublished(){
 function preview(p,mode=''){
  $('#meta').textContent=(mode||'پیش‌نمایش')+' · '+p.region+' · '+p.section+' · '+(p.author||'تحریریه جیرفت گزارش');
  $('#pt').textContent=p.title||'بدون تیتر';$('#pl').textContent=p.lead||'';$('#pb').textContent=p.body;photo($('#pv'),p);
- $('#transfer').hidden=!mode;$('#review').showModal();$('#review').scrollTop=0
+ $('#transfer').hidden=!mode;try{hidePassIfKnown()}catch{}$('#review').showModal();$('#review').scrollTop=0
 }
 async function prepare(p,remove=false){
  try{
@@ -1182,8 +1182,9 @@ async function prepare(p,remove=false){
 
 /* direct publish (Cloudflare) */
 try{$('#adminPass').value=sessionStorage.getItem('jg-pass')||''}catch{}
+function hidePassIfKnown(){const l=$('#adminPass')?.closest('label');if(!l)return;let k='';try{k=sessionStorage.getItem('jg-pass')||''}catch{}if(k){$('#adminPass').value=k;l.hidden=true}else l.hidden=false}hidePassIfKnown();
 async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch{}return {status:r.status,...j}}
-$('#goLive').onclick=async function(){const msg=$('#liveMsg'),pass=$('#adminPass').value;if(!pass)return msg.textContent='رمز تحریریه را وارد کنید.';
+$('#goLive').onclick=async function(){const msg=$('#liveMsg'),pass=fullCred($('#adminPass').value);if(!pass)return msg.textContent='رمز تحریریه را وارد کنید.';
  this.disabled=true;msg.textContent='در حال انتشار…';
  try{
   if(!$('#setupBox').hidden){const r=await api('./api/setup',{code:$('#setupCode').value.trim(),newPassword:pass});if(!r.ok){msg.textContent=r.error||'راه‌اندازی انجام نشد.';return}$('#setupBox').hidden=true}
@@ -1249,6 +1250,7 @@ function fitNav(){const nav=$('#nav'),dl=$('#navDrawer .dlinks'),btn=$('#navMore
 
 const normU=u=>String(u||'').normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00a0\s]/g,'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const cred=(u,p)=>normU(u).toLowerCase()+'\u0001'+p;
+const fullCred=v=>{v=String(v||'');if(!v||v.includes('\u0001'))return v;let u='';try{u=sessionStorage.getItem('jg-user')||''}catch{}return u?cred(u,v):v};
 const strong=p=>p.length>=10&&/[A-Za-z]/.test(p)&&/\d/.test(p);
 function adminGate(open){const g=$('#gate'),u=$('#gateUser'),inp=$('#gatePass'),msg=$('#gateMsg');let setup=false;
  const fill=pw=>{try{sessionStorage.setItem('jg-pass',pw);sessionStorage.setItem('jg-user',pw.split('\u0001')[0])}catch{}if($('#adminPass'))$('#adminPass').value=pw;$('#toolPass').value=pw};
@@ -1378,7 +1380,7 @@ async function adrBadge(){try{const r=await jpost(API('admin'),{password:tpw(),a
 
 $('#logout')&&($('#logout').onclick=()=>{try{sessionStorage.removeItem('jg-pass')}catch{}location.replace('./')});
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{try{$('#toolPass').value=$('#toolPass').value||sessionStorage.getItem('jg-pass')||$('#adminPass')?.value||''}catch{}tdlg.showModal();toolTab(b.dataset.tool)});
-var tpass=()=>{const v=$('#toolPass').value;if(!v){$('#tmsg').textContent='رمز تحریریه را وارد کنید.';return null}try{sessionStorage.setItem('jg-pass',v)}catch{}return v};
+var tpass=()=>{const v=fullCred($('#toolPass').value);if(!v){$('#tmsg').textContent='رمز تحریریه را وارد کنید.';return null}try{sessionStorage.setItem('jg-pass',v)}catch{}return v};
 async function admin(action,extra={}){const pw=tpass();if(!pw)return null;const r=await jpost(API('admin'),{password:pw,action,...extra});if(r.error){$('#tmsg').textContent=r.error==='setup'?'اول رمز تحریریه را با کد راه‌اندازی تعیین کنید.':r.error;return null}return r}
 var titleOf=id=>([...(source||[]),...sample].find(x=>x.id===id)||{}).title||id;
 $('#loadStats').onclick=async()=>{admin('storage').then(t=>{if(!t||t.count==null)return;const mb=t.bytes/1048576,pct=Math.min(100,Math.round(t.bytes/t.limit*100));$('#storeBox').textContent='فضای عکس‌ها: '+faN(t.count)+' عکس، حدود '+faN(Math.round(mb))+' مگابایت از ۱۰۲۴ مگابایت ('+faN(pct)+'٪)'}).catch(()=>{});const r=await admin('stats');if(!r)return;const box=$('#statsBox');
@@ -1423,7 +1425,7 @@ applyA11y();
 
 window.addEventListener('online',()=>start());
 savedFeed('checking');start();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=28').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=29').catch(()=>{});
 if(queryAdmin){document.title='ورود تحریریه | جیرفت گزارش';$('#mark').innerHTML=$('header .brand').innerHTML;adminGate(()=>{document.title='تحریریه | جیرفت گزارش';manager.showModal();setTimeout(adrBadge,800);document.querySelector('[data-view="edit"]').classList.add('on');if(!source)note('در حال دریافت فهرست خبرها… در صورت قطع ارتباط صفحه را تازه کن.');manager.onclose=()=>location.replace('./')})}
 
 </script>
