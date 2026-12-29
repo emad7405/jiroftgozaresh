@@ -545,6 +545,13 @@ html[data-theme=dark] .alist li{border-color:#22325c}
 .mobile-search[hidden]{display:none!important}.mlist li.none:before{display:none}#widgets{align-items:start}
 @media print{#adTop,#adSide,#adArticle,.adPh,.strip,#avid,#videoSec,#photoSec,#sectionTop,.heroPause,.tickPause,dialog,header,nav,.ticker,footer,.share,#cmts,#related,.ad,#widgets,#breaking,#prog,.skip,.mobile-search,#story .close,#storyPoll,#ttsNote,.cta,#hero,.sh,#items{display:none!important}
  body{background:#fff!important;color:#000!important}main,#story{zoom:1!important;box-shadow:none!important;width:100%!important}#story .ahero{height:auto!important;color:#000!important;display:block}#story .ahero:after,#story .ahero .cover{display:none!important}#story .ahead h1{color:#000!important}#story .ahead em{color:#333!important}#story .abody{padding:10px 0!important;font-size:13pt}#story:after{content:'منبع: جیرفت گزارش';display:block;margin-top:20px;font-size:10pt;color:#555}}
+
+/* hero caption always fits: tag + title + lede + meta stay inside the hero */
+.cap{display:flex;flex-direction:column;align-items:flex-start;max-height:calc(100% - 150px)}
+.cap>.tag,.cap>.meta{flex:none}.cap>h2,.cap>p{align-self:stretch;min-height:0}.cap>h2{flex:0 1 auto}.cap>p{flex:0 4 auto}
+@media(min-width:901px){.cap h1,.cap h2{font-size:clamp(26px,min(3.2vw,5.6vh),50px)}}
+@media(min-width:901px) and (max-height:620px){.cap h2{-webkit-line-clamp:2;margin:12px 0 8px}.cap p{-webkit-line-clamp:1}.cap .meta{margin-top:12px}}
+@media(max-width:900px){.cap{max-height:calc(100% - 124px)}}
 </style></head><body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
 <header>
@@ -1440,7 +1447,7 @@ applyA11y();
 
 window.addEventListener('online',()=>start());
 savedFeed('checking');start();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=33').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=34').catch(()=>{});
 if(queryAdmin){document.title='ورود تحریریه | جیرفت گزارش';$('#mark').innerHTML=$('header .brand').innerHTML;adminGate(()=>{document.title='تحریریه | جیرفت گزارش';manager.showModal();setTimeout(adrBadge,800);document.querySelector('[data-view="edit"]').classList.add('on');if(!source)note('در حال دریافت فهرست خبرها… در صورت قطع ارتباط صفحه را تازه کن.');manager.onclose=()=>location.replace('./')})}
 
 </script>
