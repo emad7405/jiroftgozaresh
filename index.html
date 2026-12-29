@@ -1247,7 +1247,8 @@ function fitNav(){const nav=$('#nav'),dl=$('#navDrawer .dlinks'),btn=$('#navMore
  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fitNav,120)});
  fitNav();document.fonts&&document.fonts.ready.then(fitNav);setTimeout(fitNav,600)})();
 
-const cred=(u,p)=>String(u).trim().toLowerCase()+'\u0001'+p;
+const normU=u=>String(u||'').normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00a0\s]/g,'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const cred=(u,p)=>normU(u).toLowerCase()+'\u0001'+p;
 const strong=p=>p.length>=10&&/[A-Za-z]/.test(p)&&/\d/.test(p);
 function adminGate(open){const g=$('#gate'),u=$('#gateUser'),inp=$('#gatePass'),msg=$('#gateMsg');let setup=false;
  const fill=pw=>{try{sessionStorage.setItem('jg-pass',pw);sessionStorage.setItem('jg-user',pw.split('\u0001')[0])}catch{}if($('#adminPass'))$('#adminPass').value=pw;$('#toolPass').value=pw};
@@ -1256,7 +1257,7 @@ function adminGate(open){const g=$('#gate'),u=$('#gateUser'),inp=$('#gatePass'),
  const toSetup=()=>{setup=true;$('#setupF').hidden=false;$('#gateRep').hidden=false;$('#gateBtn').textContent='ساخت حساب و ورود';$('#gateT').textContent='تنظیم ورود تحریریه';inp.autocomplete='new-password'};
  let saved='';try{saved=sessionStorage.getItem('jg-pass')||''}catch{}
  const ask=async()=>{try{const st=await jget(API('setup'));if(st&&st.setup)toSetup()}catch{}g.showModal();(setup?$('#gateCode'):u).focus()};
- $('#gateF').onsubmit=async e=>{e.preventDefault();msg.textContent='';const user=u.value.trim(),pw=inp.value;
+ $('#gateF').onsubmit=async e=>{e.preventDefault();msg.textContent='';const user=normU(u.value),pw=inp.value;
   if(!/^[a-z0-9._-]{3,30}$/i.test(user)){msg.textContent='نام کاربری ۳ تا ۳۰ حرف انگلیسی یا عدد باشد.';return}if(!pw)return;const c=cred(user,pw);
   if(setup){if(!strong(pw)){msg.textContent='رمز دست‌کم ۱۰ نویسه و ترکیب حرف و عدد باشد.';return}if(pw!==$('#gatePass2').value){msg.textContent='تکرار رمز یکسان نیست.';return}
    const r=await jpost(API('setup'),{code:$('#gateCode').value.trim(),newPassword:c});if(r.ok)done(c);else msg.textContent=r.error||'انجام نشد.';return}
@@ -1264,7 +1265,7 @@ function adminGate(open){const g=$('#gate'),u=$('#gateUser'),inp=$('#gatePass'),
  g.oncancel=e=>{e.preventDefault();location.replace('./')};
  if(saved&&saved.includes('\u0001'))check(saved).then(r=>r===true?done(saved):ask()).catch(ask);else ask()}
 function openCred(){const d=$('#credDlg');$('#credMsg').textContent='';$('#credF').reset();try{$('#credUser').value=sessionStorage.getItem('jg-user')||''}catch{}d.showModal();$('#credOld').focus()}
-$('#credF').onsubmit=async e=>{e.preventDefault();const m=$('#credMsg'),user=$('#credUser').value.trim(),p=$('#credPass').value;m.textContent='';
+$('#credF').onsubmit=async e=>{e.preventDefault();const m=$('#credMsg'),user=normU($('#credUser').value),p=$('#credPass').value;m.textContent='';
  if(!/^[a-z0-9._-]{3,30}$/i.test(user)){m.textContent='نام کاربری ۳ تا ۳۰ حرف انگلیسی یا عدد باشد.';return}
  if(!strong(p)){m.textContent='رمز دست‌کم ۱۰ نویسه و ترکیب حرف و عدد باشد.';return}if(p!==$('#credPass2').value){m.textContent='تکرار رمز یکسان نیست.';return}
  let curUser='';try{curUser=sessionStorage.getItem('jg-user')||''}catch{}const old=cred(curUser,$('#credOld').value),c=cred(user,p);
@@ -1422,7 +1423,7 @@ applyA11y();
 
 window.addEventListener('online',()=>start());
 savedFeed('checking');start();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=27').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=28').catch(()=>{});
 if(queryAdmin){document.title='ورود تحریریه | جیرفت گزارش';$('#mark').innerHTML=$('header .brand').innerHTML;adminGate(()=>{document.title='تحریریه | جیرفت گزارش';manager.showModal();setTimeout(adrBadge,800);document.querySelector('[data-view="edit"]').classList.add('on');if(!source)note('در حال دریافت فهرست خبرها… در صورت قطع ارتباط صفحه را تازه کن.');manager.onclose=()=>location.replace('./')})}
 
 </script>
