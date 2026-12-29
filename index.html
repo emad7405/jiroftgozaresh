@@ -406,6 +406,7 @@ html.a-spacing #story .abody>p{text-align:right}
 .erasaneh{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:4px;min-height:44px}.erasaneh:empty{display:none}.erasaneh img{max-height:72px;width:auto;display:block}
 
 /* ===== pro features ===== */
+.storeBox{margin-top:12px;font-weight:700;color:#081634}
 #gateF label,#credF label{display:block;font-weight:700}#gateF .gnote{color:#4a5672;font-size:14px}
 #credDlg{border:0;border-radius:22px;padding:0;width:min(440px,92%);color:#0B1630}#credDlg::backdrop{background:#081634cc}
 #credF{padding:24px;display:grid;gap:10px}#credF h2{font-size:20px;font-weight:900}#credF input{width:100%;border:2px solid #d5dbe8;border-radius:12px;padding:9px 12px;font-size:16px;margin-top:4px}
@@ -589,7 +590,7 @@ html[data-theme=dark] .alist li{border-color:#22325c}
 <div class="tb"><label>رمز تحریریه<input id="toolPass" type="password" autocomplete="current-password" dir="ltr"></label><small id="tmsg" role="status"></small>
 <section data-p="collect" hidden><div class="row"><button type="button" class="act red" id="loadCol">به‌روزرسانی خبرها</button><span class="cchips" role="group" aria-label="فیلتر"><button type="button" class="chip on" data-cf="south">جنوب کرمان</button><button type="button" class="chip" data-cf="all">همه</button></span></div><small class="chint">خبرهای سایت‌های جنوب کرمان و کرمان؛ با «ویرایش و انتشار» به فرم خبر می‌رود تا بازنویسی و منتشر کنید.</small><div id="colBox"></div></section>
 <section data-p="adreqs" hidden><div class="row"><button type="button" class="act" id="loadAdr">نمایش درخواست‌ها</button></div><div id="adrBox"></div></section>
-<section data-p="stats" hidden><div class="row"><button type="button" class="act" id="loadStats">نمایش آمار</button></div><div id="statsBox"></div></section>
+<section data-p="stats" hidden><div class="row"><button type="button" class="act" id="loadStats">نمایش آمار</button></div><div id="statsBox"></div><p id="storeBox" class="storeBox"></p></section>
 <section data-p="comments" hidden><div class="row"><button type="button" class="act" id="loadPend">نمایش نظرهای در انتظار</button></div><div id="pendBox"></div></section>
 <section data-p="site" hidden><form id="siteForm">
 <label>متن «درباره ما»<textarea name="about" maxlength="4000"></textarea></label>
@@ -1194,7 +1195,7 @@ $('#upload').onchange=async e=>{
  processing=true;const token=++uploadID;state('آماده‌سازی تصویر…');
  try{let im=await createImageBitmap(f);if(token!==uploadID)return;
  let c=document.createElement('canvas'),s=Math.min(1,1280/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();
- imageData=c.toDataURL('image/webp',.79);if(!imageData.startsWith('data:image/webp;')){imageData='';throw Error()}
+ imageData=c.toDataURL('image/webp',.72);if(!imageData.startsWith('data:image/webp;')){imageData='';throw Error()}
  $('#pic').value='';setPhoto();dirty()
  }catch{state('عکس خوانده نشد؛ لینک تصویر را وارد کنید')}finally{processing=false}
 };
@@ -1205,7 +1206,7 @@ function galSet(a){$('#gallery').value=a.length?JSON.stringify(a):'';renderGal()
 function renderGal(){const a=galGet(),box=$('#galThumbs');$('#galCount').textContent=a.length?fa(a.length)+' عکس':'';
  box.replaceChildren(...a.map((u,i)=>{const d=document.createElement('div');d.className='gth';const im=new Image();im.src=u.startsWith('/api/')?'.'+u:u;im.alt='';const x=document.createElement('button');x.type='button';x.textContent='×';x.title='حذف';x.onclick=()=>{const b=galGet();b.splice(i,1);galSet(b)};
   const l=document.createElement('button');l.type='button';l.textContent='‹';l.title='جابه‌جایی';l.className='mv';l.hidden=i===0;l.onclick=()=>{const b=galGet();[b[i-1],b[i]]=[b[i],b[i-1]];galSet(b)};d.append(im,x,l);return d}))}
-async function shrink(f){const im=await createImageBitmap(f);const c=document.createElement('canvas'),k=Math.min(1,1280/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();const u=c.toDataURL('image/webp',.78);if(!u.startsWith('data:image/webp;'))throw Error();return u}
+async function shrink(f){const im=await createImageBitmap(f);const c=document.createElement('canvas'),k=Math.min(1,1200/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();const u=c.toDataURL('image/webp',.72);if(!u.startsWith('data:image/webp;'))throw Error();return u}
 $('#galUpload').onchange=async e=>{const files=[...e.target.files];e.target.value='';let a=galGet();const room=12-a.length;if(room<=0)return alert('حداکثر ۱۲ عکس برای هر خبر.');
  state('آماده‌سازی عکس‌ها…');for(const f of files.slice(0,room)){if(!['image/jpeg','image/webp','image/png'].includes(f.type)||f.size>15e6)continue;try{a.push(await shrink(f))}catch{}}
  galSet(a);state(files.length>room?'فقط '+fa(room)+' عکس اضافه شد (سقف ۱۲).':'')};
@@ -1369,7 +1370,7 @@ document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{try{$('#toolP
 var tpass=()=>{const v=$('#toolPass').value;if(!v){$('#tmsg').textContent='رمز تحریریه را وارد کنید.';return null}try{sessionStorage.setItem('jg-pass',v)}catch{}return v};
 async function admin(action,extra={}){const pw=tpass();if(!pw)return null;const r=await jpost(API('admin'),{password:pw,action,...extra});if(r.error){$('#tmsg').textContent=r.error==='setup'?'اول رمز تحریریه را با کد راه‌اندازی تعیین کنید.':r.error;return null}return r}
 var titleOf=id=>([...(source||[]),...sample].find(x=>x.id===id)||{}).title||id;
-$('#loadStats').onclick=async()=>{const r=await admin('stats');if(!r)return;const box=$('#statsBox');
+$('#loadStats').onclick=async()=>{admin('storage').then(t=>{if(!t||t.count==null)return;const mb=t.bytes/1048576,pct=Math.min(100,Math.round(t.bytes/t.limit*100));$('#storeBox').textContent='فضای عکس‌ها: '+faN(t.count)+' عکس، حدود '+faN(Math.round(mb))+' مگابایت از ۱۰۲۴ مگابایت ('+faN(pct)+'٪)'}).catch(()=>{});const r=await admin('stats');if(!r)return;const box=$('#statsBox');
  box.replaceChildren(el('div',{cls:'nums'},el('div',{},el('b',{text:faN(r.today)}),'بازدید امروز'),el('div',{},el('b',{text:faN(r.total)}),'کل بازدیدها'),el('div',{},el('b',{text:faN(r.pending)}),'نظر در انتظار')),
   el('div',{cls:'card2'},el('b',{text:'هفت روز اخیر'}),...(r.week||[]).map(w=>el('p',{text:new Date(w.day).toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long'})+': '+faN(w.n)}))),
   el('div',{cls:'card2'},el('b',{text:'پربازدیدترین خبرهای ۳۰ روز'}),...(r.top||[]).map((t,i)=>el('p',{text:faN(i+1)+'. '+titleOf(t.id)+' — '+faN(t.n)}))))};
