@@ -6,8 +6,9 @@ const SITE='جیرفت گزارش';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clip=(s,n)=>{s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'…':s};
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')}
-const ipOf=r=>r.headers.get('cf-connecting-ip')||'0';
-const day=()=>new Date().toISOString().slice(0,10);
+const ipOf=r=>r.headers.get('ar-real-ip')||(r.headers.get('x-forwarded-for')||'').split(',')[0].trim()||r.headers.get('cf-connecting-ip')||'0';
+// calendar day in Tehran (UTC+3:30, no DST since 2022)
+const tday=(ago=0)=>new Date(Date.now()+12.6e6-ago*864e5).toISOString().slice(0,10),day=()=>tday();
 
 /* ---------- Durable Object with SQLite ---------- */
 export class SiteDB extends DurableObject{
@@ -16,11 +17,11 @@ export class SiteDB extends DurableObject{
  view(id,voter){const d=day(),k=voter+'|'+id;const s=[...this.sql.exec('SELECT day FROM seen WHERE k=?',k)][0];if(s&&s.day===d)return false;
   this.sql.exec('INSERT INTO seen(k,day) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET day=excluded.day',k,d);
   this.sql.exec('INSERT INTO views(id,day,n) VALUES(?,?,1) ON CONFLICT(id,day) DO UPDATE SET n=n+1',id,d);
-  if(Math.random()<.01){const old=new Date(Date.now()-2*864e5).toISOString().slice(0,10);this.sql.exec('DELETE FROM seen WHERE day<?',old)}return true}
- top(days,limit=8){const from=new Date(Date.now()-(days-1)*864e5).toISOString().slice(0,10);return [...this.sql.exec('SELECT id,SUM(n) AS n FROM views WHERE day>=? GROUP BY id ORDER BY n DESC LIMIT ?',from,limit)]}
+  if(Math.random()<.01){const old=tday(2);this.sql.exec('DELETE FROM seen WHERE day<?',old)}return true}
+ top(days,limit=8){const from=tday(days-1);return [...this.sql.exec('SELECT id,SUM(n) AS n FROM views WHERE day>=? GROUP BY id ORDER BY n DESC LIMIT ?',from,limit)]}
  counts(ids){if(!ids.length)return {};const out={};for(const r of this.sql.exec(`SELECT id,SUM(n) AS n FROM views WHERE id IN (${ids.map(()=>'?').join(',')}) GROUP BY id`,...ids))out[r.id]=r.n;return out}
  stats(){const total=[...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n FROM views')][0].n,today=[...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n FROM views WHERE day=?',day())][0].n;
-  const week=[...this.sql.exec('SELECT day,SUM(n) AS n FROM views WHERE day>=? GROUP BY day ORDER BY day',new Date(Date.now()-6*864e5).toISOString().slice(0,10))];
+  const week=[...this.sql.exec('SELECT day,SUM(n) AS n FROM views WHERE day>=? GROUP BY day ORDER BY day',tday(6))];
   return {total,today,week,top:this.top(30,20),adreqs:this.unseen(),pending:[...this.sql.exec('SELECT COUNT(*) AS n FROM comments WHERE ok=0')][0].n}}
  addComment(id,name,text,ip){const recent=[...this.sql.exec("SELECT COUNT(*) AS n FROM comments WHERE ip=? AND at>?",ip,new Date(Date.now()-6e5).toISOString())][0].n;if(recent>=4)return {error:'تعداد نظرهای شما زیاد است؛ کمی بعد دوباره بفرستید.'};
   this.sql.exec('INSERT INTO comments(id,name,text,at,ip) VALUES(?,?,?,?,?)',id,name,text,new Date().toISOString(),ip);return {ok:true}}
@@ -64,9 +65,15 @@ export async function api(p,m,request,env){
  if(p==='/api/vote'&&m==='POST'){let b;try{b=await readBody(request,1000)}catch{return json({},400)}const id=String(b.id||''),opt=+b.opt;if(!/^[\w-]{1,80}$/.test(id)||!(opt>=0&&opt<8))return json({},400);
   const r=await db(env).vote(id,opt,await sha(ipOf(request)+'|'+String(b.device||'').slice(0,40)));return json(r)}
  if(p==='/api/results'&&m==='GET'){const id=new URL(request.url).searchParams.get('id')||'';return json(/^[\w-]{1,80}$/.test(id)?await db(env).results(id):{})}
- if(p==='/api/weather'&&m==='GET'){const ck=new Request('https://cache.local/wx-jiroft'),c=caches.default,hit=await c.match(ck);if(hit)return hit;
-  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=28.678&longitude=57.74&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTehran&forecast_days=1');if(!r.ok)return json({error:'weather'},502);
-  const out=new Response(await r.text(),{headers:{'content-type':'application/json; charset=utf-8','cache-control':'public, max-age=1800'}});await c.put(ck,out.clone());return out}
+ if(p==='/api/weather'&&m==='GET'){const ck=new Request('https://cache.local/wx-jiroft2'),c=caches.default,hit=await c.match(ck);if(hit)return hit;
+  const H={'content-type':'application/json; charset=utf-8'};let body=null;
+  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=28.678&longitude=57.74&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTehran&forecast_days=1',{signal:AbortSignal.timeout(6000)});if(r.ok){const j=await r.json();if(j.current)body=JSON.stringify(j)}}catch{}
+  if(!body){try{const r=await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=28.678&lon=57.74',{headers:{'user-agent':'jiroftgozaresh.ir contact@jiroftgozaresh.ir'},signal:AbortSignal.timeout(6000)});if(r.ok){const j=await r.json(),ts=j.properties.timeseries||[],d=ts[0].data.instant.details,sym=(ts[0].data.next_1_hours||ts[0].data.next_6_hours||{}).summary?.symbol_code||'';const day=ts.slice(0,24).map(t=>t.data.instant.details.air_temperature);
+    const code=/thunder/.test(sym)?95:/snow/.test(sym)?73:/rain|sleet/.test(sym)?(/heavy/.test(sym)?65:61):/fog/.test(sym)?45:/partly/.test(sym)?2:/cloudy/.test(sym)?3:/fair/.test(sym)?1:0;
+    body=JSON.stringify({current:{temperature_2m:d.air_temperature,relative_humidity_2m:d.relative_humidity,weather_code:code,wind_speed_10m:Math.round(d.wind_speed*3.6)},daily:{temperature_2m_max:[Math.max(...day)],temperature_2m_min:[Math.min(...day)]},src:'met.no'})}}catch{}}
+  if(body){await env.NEWS.put('wx',body);const out=new Response(body,{headers:{...H,'cache-control':'public, max-age=1800'}});await c.put(ck,out.clone());return out}
+  const stale=await env.NEWS.get('wx');if(stale)return new Response(stale,{headers:{...H,'cache-control':'public, max-age=300'}});
+  return json({error:'weather'},502)}
  if(p==='/api/adreq'&&m==='POST'){let b;try{b=await readBody(request,6000)}catch{return json({error:'درخواست نامعتبر است.'},400)}
   if(b.website)return json({ok:true});
   const r={name:String(b.name||'').trim().slice(0,60),phone:String(b.phone||'').replace(/[^\d۰-۹+ -]/g,'').trim().slice(0,20),biz:String(b.biz||'').trim().slice(0,80),slot:['top','side','article','any'].includes(b.slot)?b.slot:'any',msg:String(b.msg||'').trim().slice(0,1000)};
@@ -81,6 +88,7 @@ export async function api(p,m,request,env){
   if(b.action==='check')return json({ok:true});
   const d=db(env);
   if(b.action==='stats')return json(await d.stats());
+  if(b.action==='storage'){let n=0,bytes=0,unk=0,cursor;do{const r=await env.NEWS.list({prefix:'img:',cursor});for(const k of r.keys){n++;if(k.metadata&&k.metadata.size)bytes+=k.metadata.size;else unk++}cursor=r.list_complete?null:r.cursor}while(cursor);if(unk)bytes+=unk*150000;return json({count:n,bytes,limit:1073741824})}
   if(b.action==='pending')return json(await d.pending());
   if(b.action==='adreqs')return json(await d.adreqs());
   if(b.action==='adreq_del'&&Number.isInteger(b.rid))return json(await d.adreqDel(b.rid));
@@ -91,20 +99,20 @@ export async function api(p,m,request,env){
  return null}
 
 /* ---------- SEO ---------- */
-const ROUTES={special:'ویژه خبری',photos:'گزارش تصویری','south-kerman':'جنوب کرمان',jiroft:'جیرفت',anbarabad:'عنبرآباد',politics:'سیاسی',economy:'اقتصادی',social:'اجتماعی',accidents:'حوادث',health:'سلامت',education:'آموزش',sports:'ورزشی',agriculture:'کشاورزی',roads:'راه‌ها',culture:'فرهنگ',reports:'گزارش مردمی',about:'درباره ما',archive:'آرشیو خبرها'};
+const ROUTES={special:'ویژه خبری',photos:'گزارش تصویری','south-kerman':'جنوب کرمان',jiroft:'جیرفت',anbarabad:'عنبرآباد',multimedia:'چندرسانه‌ای',politics:'سیاسی',economy:'اقتصادی',social:'اجتماعی',accidents:'حوادث',health:'سلامت',education:'آموزش',sports:'ورزشی',agriculture:'کشاورزی',roads:'راه‌ها',culture:'فرهنگ',reports:'گزارش مردمی',about:'درباره ما',archive:'آرشیو خبرها'};
 const abs=(origin,u)=>!u?'':/^https:\/\//.test(u)?u:origin+(u.startsWith('/')?u:'/'+u);
 const firstPic=p=>{if(p.pic&&!p.pic.startsWith('data:'))return p.pic;try{const g=JSON.parse(p.gallery||'[]');return g.find(x=>!String(x).startsWith('data:'))||''}catch{return ''}};
 export async function ssr(html,request,env){
- const u=new URL(request.url),origin=u.origin,id=u.searchParams.get('news'),page=u.searchParams.get('page');
+ const u=new URL(request.url),origin=pubOrigin(request),id=u.searchParams.get('news'),page=u.searchParams.get('page')||u.searchParams.get('s')||(u.searchParams.get('author')?'archive':null);let robots='';
  let title=SITE+' | اخبار جیرفت و جنوب کرمان',desc='جیرفت گزارش؛ اخبار و گزارش‌های جیرفت، عنبرآباد و جنوب کرمان.',img=origin+'/assets/palms.webp',canon=origin+'/',type='website',ld=null,body='';
  if(id){const items=await loadNews(env,request),p=items.find(x=>x.id===id);
   if(p){title=p.title+' | '+SITE;desc=clip(p.lead||p.body,170);const pic=firstPic(p);if(pic)img=abs(origin,pic);canon=origin+'/?news='+encodeURIComponent(p.id);type='article';
    ld={'@context':'https://schema.org','@type':'NewsArticle',headline:clip(p.title,110),description:desc,image:[img],datePublished:p.stamp,dateModified:p.stamp,inLanguage:'fa-IR',mainEntityOfPage:canon,articleSection:p.section||'',keywords:p.tags||'',author:{'@type':p.author?'Person':'Organization',name:p.author||SITE},publisher:{'@type':'NewsMediaOrganization',name:SITE,logo:{'@type':'ImageObject',url:origin+'/assets/icon-512.png'}}};
-   body=`<article id="ssr"><h1>${esc(p.title)}</h1>${p.lead?`<p><strong>${esc(p.lead)}</strong></p>`:''}${String(p.body||'').split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}</article>`}}
- else if(page&&ROUTES[page]){title=(page==='about'||page==='archive'||page==='photos'?ROUTES[page]:'اخبار '+ROUTES[page])+' | '+SITE;canon=origin+'/?page='+page}
+   body=`<article id="ssr"><h1>${esc(p.title)}</h1>${p.lead?`<p><strong>${esc(p.lead)}</strong></p>`:''}${String(p.body||'').split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}</article>`}else{title='خبر پیدا نشد | '+SITE;robots='<meta name="robots" content="noindex">'}}
+ else if(page&&ROUTES[page]){title=(['about','archive','photos','multimedia'].includes(page)?ROUTES[page]:'اخبار '+ROUTES[page])+' | '+SITE;canon=origin+'/?page='+page}
  else if(!u.search){const items=(await loadNews(env,request)).slice(0,20);ld={'@context':'https://schema.org','@type':'NewsMediaOrganization',name:SITE,url:origin+'/',logo:origin+'/assets/icon-512.png'};
   if(items.length)body=`<nav id="ssr"><h1>${SITE}</h1><ul>${items.map(p=>`<li><a href="/?news=${encodeURIComponent(p.id)}">${esc(p.title)}</a></li>`).join('')}</ul></nav>`}
- const head=`<link rel="canonical" href="${esc(canon)}"><link rel="alternate" type="application/rss+xml" title="${SITE}" href="${origin}/rss.xml"><meta property="og:type" content="${type}"><meta property="og:url" content="${esc(canon)}"><meta property="og:site_name" content="${SITE}"><meta name="twitter:card" content="summary_large_image">${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}`;
+ const head=robots+`<link rel="canonical" href="${esc(canon)}"><link rel="alternate" type="application/rss+xml" title="${SITE}" href="${origin}/rss.xml"><meta property="og:type" content="${type}"><meta property="og:url" content="${esc(canon)}"><meta property="og:site_name" content="${SITE}"><meta name="twitter:card" content="summary_large_image">${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}`;
  let out=html.replace(/<title>[^<]*<\/title>/,`<title>${esc(title)}</title>`)
   .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${esc(desc)}">`)
   .replace(/<meta property="og:title" content="[^"]*">/,`<meta property="og:title" content="${esc(title)}">`)
@@ -113,14 +121,14 @@ export async function ssr(html,request,env){
   .replace('</head>',head+'</head>');
  if(body)out=out.replace('<main class="w" id="main" tabindex="-1">','<main class="w" id="main" tabindex="-1">'+body);
  return out}
-export async function sitemap(request,env){const o=new URL(request.url).origin,items=await loadNews(env,request);
+export async function sitemap(request,env){const o=pubOrigin(request),items=await loadNews(env,request);
  const urls=[`<url><loc>${o}/</loc><changefreq>hourly</changefreq></url>`,...Object.keys(ROUTES).map(k=>`<url><loc>${o}/?page=${k}</loc><changefreq>daily</changefreq></url>`),
   ...items.slice(0,5000).map(p=>`<url><loc>${o}/?news=${encodeURIComponent(p.id)}</loc><lastmod>${esc(p.stamp)}</lastmod></url>`)];
  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('').replace(/&(?!amp;|lt;|gt;|quot;|#39;)/g,'&amp;')}</urlset>`,{headers:{'content-type':'application/xml; charset=utf-8','cache-control':'public, max-age=900'}})}
-export async function rss(request,env){const o=new URL(request.url).origin,items=(await loadNews(env,request)).slice(0,40);
+export async function rss(request,env){const o=pubOrigin(request),items=(await loadNews(env,request)).slice(0,40);
  const it=items.map(p=>`<item><title>${esc(p.title)}</title><link>${o}/?news=${encodeURIComponent(p.id)}</link><guid isPermaLink="false">${esc(p.id)}</guid><pubDate>${new Date(p.stamp).toUTCString()}</pubDate><category>${esc(p.section||'')}</category><description>${esc(clip(p.lead||p.body,400))}</description></item>`).join('');
  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${SITE}</title><link>${o}/</link><description>اخبار جیرفت، عنبرآباد و جنوب کرمان</description><language>fa-IR</language>${it}</channel></rss>`,{headers:{'content-type':'application/rss+xml; charset=utf-8','cache-control':'public, max-age=600'}})}
-export const robots=request=>new Response(`User-agent: *\nAllow: /\nDisallow: /?admin=1\nDisallow: /api/\nSitemap: ${new URL(request.url).origin}/sitemap.xml\n`,{headers:{'content-type':'text/plain; charset=utf-8'}});
+export const robots=request=>new Response(`User-agent: *\nAllow: /\nDisallow: /?admin=1\nDisallow: /api/\nSitemap: ${pubOrigin(request)}/sitemap.xml\n`,{headers:{'content-type':'text/plain; charset=utf-8'}});
 
 /* ---------- news collector (editor drafts only) ---------- */
 const FEEDS=[
@@ -149,3 +157,5 @@ async function collect(env,fresh){
  items.sort((a,b)=>(b.south-a.south)||(b.at-a.at));
  const out={t:Date.now(),sources:res.map(r=>({src:r.src,n:r.items.length,err:r.err||''})),items:items.slice(0,80)};
  await env.NEWS.put('collect',JSON.stringify(out),{expirationTtl:86400});return out}
+
+function pubOrigin(request){const u=new URL(request.url);return /(^|\.)jiroftgozaresh\.ir$|workers\.dev$/.test(u.hostname)?'https://jiroftgozaresh.ir':u.origin}

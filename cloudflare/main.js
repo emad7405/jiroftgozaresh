@@ -25,7 +25,7 @@ const FILES={
  '/assets/icon-192.png':[i192,'image/png',D],'/assets/icon-512.png':[i512,'image/png',D]};
 const ASSETS={fetch:async u=>{const f=FILES[new URL(u).pathname];return f?new Response(f[0],{headers:{'content-type':f[1]}}):new Response('',{status:404})}};
 
-export default{async fetch(request,env){
+const APP={async fetch(request,env){
  const url=new URL(request.url),p=url.pathname,m=request.method,ctx={request,env:{...env,ASSETS},params:{}};
  try{
   if(p==='/api/news'&&m==='GET')return await news.onRequestGet(ctx);
@@ -42,3 +42,6 @@ export default{async fetch(request,env){
  const f=FILES[p];if(!f||(m!=='GET'&&m!=='HEAD'))return new Response('یافت نشد',{status:404,headers:{'content-type':'text/plain; charset=utf-8'}});
  return new Response(m==='HEAD'?null:f[0],{headers:{'content-type':f[1],'cache-control':f[2],'x-content-type-options':'nosniff'}});
 }};
+
+// no-transform: stop Cloudflare from pre-compressing (Arvan then compresses per visitor's browser)
+export default{async fetch(request,env,ctx){const res=await APP.fetch(request,env,ctx);try{if(res.status===101||res.webSocket)return res;const h=new Headers(res.headers);const cc=h.get('cache-control')||'';if(!/no-transform/.test(cc))h.set('cache-control',cc?cc+', no-transform':'no-transform');return new Response(res.body,{status:res.status,statusText:res.statusText,headers:h})}catch{return res}}};
