@@ -406,6 +406,7 @@ html.a-spacing #story .abody>p{text-align:right}
 .erasaneh{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:4px;min-height:44px}.erasaneh:empty{display:none}.erasaneh img{max-height:72px;width:auto;display:block}
 
 /* ===== pro features ===== */
+#story .cover img,.hero .cover img{object-fit:cover!important;max-height:none!important;width:100%!important;height:100%!important}.cover:has(img:not([hidden])) .scene{display:none}
 .ticker{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 48px);mask-image:linear-gradient(to right,transparent 0,#000 48px)}
 .tcard{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:16px 18px;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--tc) 85%,#000) 0,transparent 60%),linear-gradient(160deg,#0B1A40,#081634 70%);text-align:right}
 .tcard:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 14px)}
@@ -1435,7 +1436,7 @@ applyA11y();
 
 window.addEventListener('online',()=>start());
 savedFeed('checking');start();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=31').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=32').catch(()=>{});
 if(queryAdmin){document.title='ورود تحریریه | جیرفت گزارش';$('#mark').innerHTML=$('header .brand').innerHTML;adminGate(()=>{document.title='تحریریه | جیرفت گزارش';manager.showModal();setTimeout(adrBadge,800);document.querySelector('[data-view="edit"]').classList.add('on');if(!source)note('در حال دریافت فهرست خبرها… در صورت قطع ارتباط صفحه را تازه کن.');manager.onclose=()=>location.replace('./')})}
 
 </script>
