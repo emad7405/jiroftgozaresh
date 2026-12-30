@@ -118,7 +118,7 @@ const API_METHODS={'/api/news':'GET','/api/publish':'POST','/api/setup':'GET, PO
 export function apiMiss(p,m){const a=API_METHODS[p]||(p.startsWith('/api/img/')||/^\/api\/vid\/v[0-9a-f]{20}$/.test(p)?'GET, HEAD':null);if(a){const r=json({error:'method not allowed'},405);r.headers.set('allow',a);return r}return json({error:'not found'},404)}
 
 /* ---------- SEO ---------- */
-const ROUTES={special:'ویژه خبری',photos:'گزارش تصویری','south-kerman':'جنوب کرمان',jiroft:'جیرفت',anbarabad:'عنبرآباد',multimedia:'چندرسانه‌ای',politics:'سیاسی',economy:'اقتصادی',social:'اجتماعی',accidents:'حوادث',health:'سلامت',education:'آموزش',sports:'ورزشی',agriculture:'کشاورزی',roads:'راه‌ها',culture:'فرهنگ',reports:'گزارش مردمی',about:'درباره ما',archive:'آرشیو خبرها'};
+const ROUTES={special:'ویژه خبری',photos:'گزارش تصویری',multimedia:'چندرسانه‌ای',politics:'سیاسی',economy:'اقتصادی',social:'اجتماعی',accidents:'حوادث',health:'سلامت',education:'آموزش',sports:'ورزشی',agriculture:'کشاورزی',roads:'راه‌ها',culture:'فرهنگ',reports:'گزارش مردمی',about:'درباره ما',archive:'آرشیو خبرها'};
 const isoOr=(a,b)=>a&&!isNaN(Date.parse(a))?a:b;
 const xmlc=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'');
 const abs=(origin,u)=>!u?'':/^https:\/\//.test(u)?u:origin+(u.startsWith('/')?u:'/'+u);
@@ -133,7 +133,7 @@ export async function ssr(html,request,env){
    body=`<article id="ssr"><h1>${esc(p.title)}</h1>${p.lead?`<p><strong>${esc(p.lead)}</strong></p>`:''}${String(p.body||'').split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}</article>`}else{title='خبر پیدا نشد | '+SITE;robots='<meta name="robots" content="noindex">'}}
  else if(page&&ROUTES[page]){title=(['about','archive','photos','multimedia'].includes(page)?ROUTES[page]:'اخبار '+ROUTES[page])+' | '+SITE;canon=origin+'/?page='+page}
  else if(u.searchParams.get('q')!==null||u.searchParams.get('tag')!==null){robots='<meta name="robots" content="noindex, follow">'}
- else if(!u.search){const items=(await loadNews(env,request)).slice(0,20);ld={'@context':'https://schema.org','@type':'NewsMediaOrganization',name:SITE,url:origin+'/',logo:origin+'/assets/icon-512.png'};
+ else if(!u.search){const items=(await loadNews(env,request)).slice(0,20);ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':origin+'/#website',name:SITE,alternateName:['Jiroft Gozaresh','جیرفت‌گزارش','JiroftGozaresh'],url:origin+'/',inLanguage:'fa-IR',publisher:{'@id':origin+'/#org'},potentialAction:{'@type':'SearchAction',target:origin+'/?q={search_term_string}','query-input':'required name=search_term_string'}},{'@type':'NewsMediaOrganization','@id':origin+'/#org',name:SITE,alternateName:'Jiroft Gozaresh',url:origin+'/',logo:{'@type':'ImageObject',url:origin+'/assets/icon-512.png'}}]};
   if(items.length)body=`<nav id="ssr"><h1>${SITE}</h1><ul>${items.map(p=>`<li><a href="/?news=${encodeURIComponent(p.id)}">${esc(p.title)}</a></li>`).join('')}</ul></nav>`}
  const head=robots+`<link rel="canonical" href="${esc(canon)}"><link rel="alternate" type="application/rss+xml" title="${SITE}" href="${origin}/rss.xml"><meta property="og:type" content="${type}"><meta property="og:url" content="${esc(canon)}"><meta property="og:site_name" content="${SITE}"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:card" content="summary_large_image">${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}`;
  let out=html.replace(/<title>[^<]*<\/title>/,`<title>${esc(title)}</title>`)

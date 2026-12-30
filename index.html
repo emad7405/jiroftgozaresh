@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="zsrMDqKTk4f45ljD3XQ4Gs0J8HlpUWOK4uDe5TI_qJc">
 <title>جیرفت گزارش | اخبار جیرفت و جنوب کرمان</title>
 <meta name="description" content="جیرفت گزارش؛ اخبار و گزارش‌های جیرفت، عنبرآباد و جنوب کرمان.">
 <meta property="og:title" content="جیرفت گزارش"><meta property="og:description" content="اخبار و گزارش‌های جیرفت، عنبرآباد و جنوب کرمان"><meta property="og:image" content="assets/palms.webp"><meta property="og:locale" content="fa_IR"><meta name="theme-color" content="#081634">
@@ -475,6 +475,7 @@ html.a-spacing #story .abody>p{text-align:right}
 #navDrawer .dlinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:16px 0}
 #navDrawer .dlinks a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;background:#ffffff0d;color:#E6ECFA;font-weight:700}
 #navDrawer .dlinks a:hover,#navDrawer .dlinks a[aria-current]{background:#ffffff1f;color:#fff}
+@media (max-width:499px){#navDrawer .dlinks{grid-template-columns:1fr 1fr}#navDrawer .dlinks a:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}}
 #navDrawer .dfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0 18px;border-top:1px solid #ffffff1a}
 #navDrawer .dfoot a{color:#C9D4EE;font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:0 8px}
 #navDrawer .dfoot .dadmin{background:#E3162F;color:#fff;border-radius:12px;padding:0 18px}
@@ -955,15 +956,14 @@ const norm=s=>String(s||'').toLowerCase().replace(/[\s\u200b-\u200f\u2066-\u2069
 const sample=posts.map(([section,title,body],i)=>({section,title,body,id:'sample-'+i}));
 const scenes=['p','s0','s1','s2','s3'];// sample i -> sprite cell
 function btn(t,fn){let e=document.createElement('button');e.type='button';e.textContent=t;e.onclick=fn;return e}
-const routes={home:'خانه',special:'ویژه خبری',photos:'گزارش تصویری',multimedia:'چندرسانه‌ای','south-kerman':'جنوب کرمان',jiroft:'جیرفت',anbarabad:'عنبرآباد',politics:'سیاسی',economy:'اقتصادی',social:'اجتماعی',accidents:'حوادث',health:'سلامت',education:'آموزش',sports:'ورزشی',agriculture:'کشاورزی',roads:'راه‌ها',culture:'فرهنگ',reports:'گزارش مردمی'};
+const routes={home:'خانه',special:'ویژه خبری',photos:'گزارش تصویری',multimedia:'چندرسانه‌ای',politics:'سیاسی',economy:'اقتصادی',social:'اجتماعی',accidents:'حوادث',health:'سلامت',education:'آموزش',sports:'ورزشی',agriculture:'کشاورزی',roads:'راه‌ها',culture:'فرهنگ',reports:'گزارش مردمی'};
 const QS=new URLSearchParams(location.search);if(QS.has('s')&&!QS.has('page'))QS.set('page',QS.get('s'));if(QS.has('tag')&&!QS.has('q'))QS.set('q',QS.get('tag'));if(QS.has('author')&&!QS.has('page'))QS.set('page','archive');const newsId=QS.get('news');var extraPage=['about','archive'].includes(QS.get('page'))?QS.get('page'):null,siteCfg={};if(!newsId&&/^#news-/.test(location.hash))location.replace('./?news='+encodeURIComponent(location.hash.slice(6)));
 const link=p=>'./?news='+encodeURIComponent(p.id),openNews=p=>location.assign(link(p));
 const query=QS.get('page'),route=Object.hasOwn(routes,query)?query:'home',sectionName=routes[route];
 const tags=['سیاسی','اقتصادی','اجتماعی','ویژه خبری','حوادث','سلامت','آموزش','ورزشی','کشاورزی','راه‌ها','فرهنگ','گزارش مردمی'];
 const topic=s=>!s?'خبر':s==='جامعه'?'اجتماعی':s==='ورزش'?'ورزشی':s;
-// region is no longer shown anywhere (kept in old stories' data only); place pages match legacy region or the place name in the text
-const PLACES=['جیرفت','عنبرآباد'];
-const atPlace=(p,name)=>p.region===name||norm((p.title||'')+' '+(p.lead||'')+' '+(p.tags||'')).includes(norm(name));
+// place sections (جیرفت/عنبرآباد/جنوب کرمان) were removed 2026-12-30; their old ?page= links show the home page (server 301s them)
+if(['jiroft','anbarabad','south-kerman'].includes(query)&&!newsId)try{history.replaceState(null,'','./'+location.hash)}catch{}
 const vfileOf=p=>/^\/api\/vid\/v[0-9a-f]{20}$/.test(p&&p.vfile||'')?p.vfile:'';
 const hasVideo=p=>!!(vfileOf(p)||embed(p.video));
 const vidSrc=u=>'./media/'+u.split('/').pop()+'.mp4';
@@ -971,7 +971,7 @@ function sepEl(){const i=document.createElement('i');i.className='msep';i.setAtt
 function metaLine(box,parts){box.replaceChildren();parts.filter(x=>x!==''&&x!=null&&x!==false).forEach((t,i)=>{if(i)box.append(...sepEl());box.append(t)});return box}
 const gal=p=>{try{const a=JSON.parse(p.gallery||'[]');return Array.isArray(a)?a.filter(u=>typeof u==='string'&&(/^https:\/\//.test(u)||/^\/api\/img\/[\w-]+$/.test(u)||/^data:image\/(webp|jpeg|png);base64,/.test(u))):[]}catch{return[]}};
 const gsrc=u=>u.startsWith('/api/')?'.'+u:u;
-const belongs=p=>route==='multimedia'?(hasVideo(p)||gal(p).length>0):route==='photos'?gal(p).length>0:route==='home'||route==='south-kerman'||(PLACES.includes(sectionName)&&atPlace(p,sectionName))||topic(p.section)===sectionName;
+const belongs=p=>route==='multimedia'?(hasVideo(p)||gal(p).length>0):route==='photos'?gal(p).length>0:route==='home'||topic(p.section)===sectionName;
 let live=[],data=[];
 for(let [slug,name] of Object.entries(routes)){let a=document.createElement('a');a.textContent=name;a.href=slug==='home'?'./':'./?page='+slug;if(slug===route)a.setAttribute('aria-current','page');$('#nav').append(a)}
 $('#cat').add(new Option('— بخش خبر را انتخاب کنید —',''));for(let c of tags)$('#cat').add(new Option(c,c));
@@ -1523,7 +1523,7 @@ applyA11y();
 
 window.addEventListener('online',()=>start());
 savedFeed('checking');start();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=37').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=38').catch(()=>{});
 if(queryAdmin){document.title='ورود تحریریه | جیرفت گزارش';$('#mark').innerHTML=$('header .brand').innerHTML;adminGate(()=>{document.title='تحریریه | جیرفت گزارش';manager.showModal();setTimeout(adrBadge,800);document.querySelector('[data-view="edit"]').classList.add('on');if(!source)note('در حال دریافت فهرست خبرها… در صورت قطع ارتباط صفحه را تازه کن.');manager.onclose=()=>location.replace('./')})}
 
 </script>

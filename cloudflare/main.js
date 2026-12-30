@@ -29,6 +29,9 @@ const ASSETS={fetch:async u=>{const f=FILES[new URL(u).pathname];return f?new Re
 const APP={async fetch(request,env){
  const url=new URL(request.url),p=url.pathname,m=request.method,ctx={request,env:{...env,ASSETS},params:{}};
  try{
+  // www → apex (one canonical host for Google); removed place sections → home
+  if(url.hostname==='www.jiroftgozaresh.ir'&&(m==='GET'||m==='HEAD'))return Response.redirect('https://jiroftgozaresh.ir'+p+url.search,301);
+  if((p==='/'||p==='/index.html')&&['jiroft','anbarabad','south-kerman'].includes(url.searchParams.get('page')||url.searchParams.get('s'))&&!url.searchParams.get('news'))return Response.redirect((/(^|\.)jiroftgozaresh\.ir$/.test(url.hostname)?'https://jiroftgozaresh.ir':url.origin)+'/',301);
   if(p==='/api/news'&&m==='GET')return await news.onRequestGet(ctx);
   if(p==='/api/publish'&&m==='POST')return await publish.onRequestPost(ctx);
   if(p==='/api/setup'&&(m==='POST'||m==='GET'))return m==='POST'?await setup.onRequestPost(ctx):await setup.onRequestGet(ctx);
@@ -60,4 +63,6 @@ export default{async fetch(request,env,ctx){const res=await APP.fetch(request,en
  if(new URL(request.url).protocol==='https:')h.set('strict-transport-security','max-age=31536000');
  const ct=h.get('content-type')||'';if(ct.startsWith('text/html')){h.set('content-security-policy',CSP);h.set('x-frame-options','SAMEORIGIN');h.set('permissions-policy','camera=(), microphone=(), geolocation=(), payment=(), usb=()')}
  if(new URL(request.url).pathname.startsWith('/api/')&&!new URL(request.url).pathname.startsWith('/api/img/'))h.set('x-robots-tag','noindex');
+ // the workers.dev address must not compete with jiroftgozaresh.ir in Google
+ if(/workers\.dev$/.test(new URL(request.url).hostname))h.set('x-robots-tag','noindex, nofollow');
  return new Response(res.body,{status:res.status,statusText:res.statusText,headers:h})}catch{return res}}};
