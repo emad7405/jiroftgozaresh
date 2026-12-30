@@ -30,9 +30,9 @@ const APP={async fetch(request,env){
  try{
   if(p==='/api/news'&&m==='GET')return await news.onRequestGet(ctx);
   if(p==='/api/publish'&&m==='POST')return await publish.onRequestPost(ctx);
-  if(p==='/api/setup')return m==='POST'?await setup.onRequestPost(ctx):await setup.onRequestGet(ctx);
-  if(p.startsWith('/api/img/')&&m==='GET'){ctx.params.id=p.slice(9);return await img.onRequestGet(ctx)}
-  if(p.startsWith('/api/')){const r=await X.api(p,m,request,ctx.env);if(r)return r;return new Response('not found',{status:404})}
+  if(p==='/api/setup'&&(m==='POST'||m==='GET'))return m==='POST'?await setup.onRequestPost(ctx):await setup.onRequestGet(ctx);
+  if(p.startsWith('/api/img/')&&(m==='GET'||m==='HEAD')){ctx.params.id=p.slice(9);return await img.onRequestGet(ctx)}
+  if(p.startsWith('/api/')){const r=await X.api(p,m,request,ctx.env);if(r)return r;return X.apiMiss(p,m)}
   if(p==='/sitemap.xml')return await X.sitemap(request,ctx.env);
   if(p==='/rss.xml'||p==='/feed')return await X.rss(request,ctx.env);
   if(p==='/robots.txt')return X.robots(request);
@@ -43,5 +43,17 @@ const APP={async fetch(request,env){
  return new Response(m==='HEAD'?null:f[0],{headers:{'content-type':f[1],'cache-control':f[2],'x-content-type-options':'nosniff'}});
 }};
 
+// Security headers on every response. The page is one file with inline script/style, so CSP allows inline but locks
+// everything else down: own origin, https images, YouTube/Aparat frames, the e-Rasaneh trust seal.
+const CSP="default-src 'self'; script-src 'self' 'unsafe-inline' https://trustseal.e-rasaneh.ir; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob: https:; connect-src 'self' data: blob: https://trustseal.e-rasaneh.ir; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.aparat.com https://trustseal.e-rasaneh.ir; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
 // no-transform: stop Cloudflare from pre-compressing (Arvan then compresses per visitor's browser)
-export default{async fetch(request,env,ctx){const res=await APP.fetch(request,env,ctx);try{if(res.status===101||res.webSocket)return res;const h=new Headers(res.headers);const cc=h.get('cache-control')||'';if(!/no-transform/.test(cc))h.set('cache-control',cc?cc+', no-transform':'no-transform');return new Response(res.body,{status:res.status,statusText:res.statusText,headers:h})}catch{return res}}};
+export default{async fetch(request,env,ctx){const res=await APP.fetch(request,env,ctx);try{if(res.status===101||res.webSocket)return res;const h=new Headers(res.headers);
+ // errors must never be cached by Arvan or browsers
+ if(res.status>=400&&!h.get('cache-control'))h.set('cache-control','no-store');
+ if(!h.get('cache-control'))h.set('cache-control','no-cache');
+ const cc=h.get('cache-control');if(!/no-transform/.test(cc))h.set('cache-control',cc+', no-transform');
+ h.set('x-content-type-options','nosniff');h.set('referrer-policy','strict-origin-when-cross-origin');
+ if(new URL(request.url).protocol==='https:')h.set('strict-transport-security','max-age=31536000');
+ const ct=h.get('content-type')||'';if(ct.startsWith('text/html')){h.set('content-security-policy',CSP);h.set('x-frame-options','SAMEORIGIN');h.set('permissions-policy','camera=(), microphone=(), geolocation=(), payment=(), usb=()')}
+ if(new URL(request.url).pathname.startsWith('/api/')&&!new URL(request.url).pathname.startsWith('/api/img/'))h.set('x-robots-tag','noindex');
+ return new Response(res.body,{status:res.status,statusText:res.statusText,headers:h})}catch{return res}}};
