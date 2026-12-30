@@ -8,5 +8,6 @@ sed -e "s#'../_lib.js'#'./lib.js'#" $R/functions/api/news.js > src/news.js
 sed -e "s#'../_lib.js'#'./lib.js'#" $R/functions/api/publish.js > src/publish.js
 sed -e "s#'../_lib.js'#'./lib.js'#" $R/functions/api/setup.js > src/setup.js
 sed -e "s#'../_lib.js'#'./lib.js'#" "$R/functions/api/img/[id].js" > src/img.js
+sed -e "s#'../_lib.js'#'./lib.js'#" $R/functions/api/vid.js > src/vid.js
 cp extra.js src/extra.js
 cp main.js src/main.js

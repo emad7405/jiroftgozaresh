@@ -1,10 +1,10 @@
-import {json,guardedPassword,LOCKED,readBody} from '../_lib.js';
+import {json,guardedPassword,LOCKED,readBody,gcVideos} from '../_lib.js';
 async function storeImg(env,pid,data){const m=data.match(/^data:(image\/(?:webp|jpeg|png));base64,([A-Za-z0-9+/=]+)$/);if(!m)return {error:'تصویر نامعتبر است.'};
   const bin=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0));if(bin.length>3e6)return {error:'حجم تصویر زیاد است.'};
   const id=(pid.replace(/[^\w-]/g,'').slice(0,40)||'img')+'-'+crypto.randomUUID().slice(0,8);await env.NEWS.put('img:'+id,bin,{metadata:{type:m[1],size:bin.length}});return {url:'/api/img/'+id}}
 const S=(v,n)=>typeof v==='string'&&v.length<=n;
 function valid(p){return p&&typeof p==='object'&&typeof p.id==='string'&&/^[\w-]{1,80}$/.test(p.id)&&S(p.title,300)&&p.title.trim()&&S(p.body,60000)&&p.body.trim()&&S(p.stamp,40)&&!isNaN(Date.parse(p.stamp))
-  &&['lead','author','region','section','urgent','video','updated','source','srcurl','tags','poll'].every(k=>p[k]==null||S(p[k],k==='lead'?2000:k==='poll'?1200:500))&&(p.pic==null||S(p.pic,9e6))&&(p.gallery==null||S(p.gallery,4e7))}
+  &&['lead','author','region','section','urgent','video','vfile','updated','source','srcurl','tags','poll'].every(k=>p[k]==null||S(p[k],k==='lead'?2000:k==='poll'?1200:500))&&(p.pic==null||S(p.pic,9e6))&&(p.gallery==null||S(p.gallery,4e7))}
 export async function onRequestPost({env,request}){
   let b;try{b=await readBody(request,4e7)}catch{return json({error:'درخواست نامعتبر است.'},400)}
   const ok=await guardedPassword(env,request,b.password);
@@ -32,6 +32,10 @@ async function doPublish(env,request,b){
     if(typeof q.thumb==='string'&&q.thumb.startsWith('data:image/')){const r=await storeImg(env,q.id+'-t',q.thumb);q.thumb=r.error?'':r.url}
     else if(q.thumb&&!/^\/api\/img\/[\w-]+$/.test(q.thumb))delete q.thumb;
     if(!q.pic||/^https:\/\//.test(q.pic))delete q.thumb;
+    // uploaded video: only our own /api/vid/<id>, and a newly attached one must be fully uploaded
+    if(q.vfile){if(!/^\/api\/vid\/v[0-9a-f]{20}$/.test(q.vfile))delete q.vfile;
+      else if(!cur.includes(q.vfile)){const man=await env.NEWS.get('vid:'+q.vfile.slice(9),{type:'json'});if(!man)return json({error:'ویدیوی خبر «'+String(q.title).slice(0,40)+'» کامل بارگذاری نشده است؛ آن را دوباره بارگذاری کنید.'},400)}}
+    else delete q.vfile;
     if(q.gallery){let g;try{g=JSON.parse(q.gallery)}catch{return json({error:'گالری نامعتبر است.'},400)}
       if(!Array.isArray(g)||g.length>12)return json({error:'حداکثر ۱۲ عکس برای هر خبر.'},400);
       const out=[];for(const u of g){if(typeof u!=='string')continue;
@@ -43,5 +47,6 @@ async function doPublish(env,request,b){
   // remove photos no longer used by any story (keeps storage from filling up)
   try{const used=new Set(JSON.stringify(items).match(/\/api\/img\/[\w-]+/g)||[]);const site=await env.NEWS.get('site')||'';(site.match(/\/api\/img\/[\w-]+/g)||[]).forEach(x=>used.add(x));
     const gone=[...new Set(cur.match(/\/api\/img\/[\w-]+/g)||[])].filter(x=>!used.has(x));for(const x of gone.slice(0,200))await env.NEWS.delete('img:'+x.slice(9))}catch{}
+  try{await gcVideos(env,cur,JSON.stringify(items))}catch{}
   return json({ok:true,items});
 }

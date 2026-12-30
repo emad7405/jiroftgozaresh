@@ -103,7 +103,7 @@ export async function api(p,m,request,env){
   if(b.action==='check')return json({ok:true});
   const d=db(env);
   if(b.action==='stats')return json(await d.stats());
-  if(b.action==='storage'){let n=0,bytes=0,unk=0,cursor;do{const r=await env.NEWS.list({prefix:'img:',cursor});for(const k of r.keys){n++;if(k.metadata&&k.metadata.size)bytes+=k.metadata.size;else unk++}cursor=r.list_complete?null:r.cursor}while(cursor);if(unk)bytes+=unk*150000;return json({count:n,bytes,limit:1073741824})}
+  if(b.action==='storage'){let n=0,bytes=0,unk=0,cursor;do{const r=await env.NEWS.list({prefix:'img:',cursor});for(const k of r.keys){n++;if(k.metadata&&k.metadata.size)bytes+=k.metadata.size;else unk++}cursor=r.list_complete?null:r.cursor}while(cursor);if(unk)bytes+=unk*150000;let videos=0;cursor=undefined;do{const r=await env.NEWS.list({prefix:'vid:',cursor});for(const k of r.keys){videos++;bytes+=k.metadata?.size||0}cursor=r.list_complete?null:r.cursor}while(cursor);return json({count:n,videos,bytes,limit:1073741824})}
   if(b.action==='pending')return json(await d.pending());
   if(b.action==='adreqs')return json(await d.adreqs());
   if(b.action==='adreq_del'&&Number.isInteger(b.rid))return json(await d.adreqDel(b.rid));
@@ -114,8 +114,8 @@ export async function api(p,m,request,env){
  return null}
 
 // unknown API path or wrong method: JSON, never HTML/text
-const API_METHODS={'/api/news':'GET','/api/publish':'POST','/api/setup':'GET, POST','/api/view':'POST','/api/top':'GET','/api/counts':'GET','/api/comments':'GET','/api/comment':'POST','/api/vote':'POST','/api/results':'GET','/api/weather':'GET','/api/adreq':'POST','/api/site':'GET, POST','/api/admin':'POST','/api/edge':'GET'};
-export function apiMiss(p,m){const a=API_METHODS[p]||(p.startsWith('/api/img/')?'GET':null);if(a){const r=json({error:'method not allowed'},405);r.headers.set('allow',a);return r}return json({error:'not found'},404)}
+const API_METHODS={'/api/news':'GET','/api/publish':'POST','/api/setup':'GET, POST','/api/view':'POST','/api/top':'GET','/api/counts':'GET','/api/comments':'GET','/api/comment':'POST','/api/vote':'POST','/api/results':'GET','/api/weather':'GET','/api/adreq':'POST','/api/site':'GET, POST','/api/admin':'POST','/api/edge':'GET','/api/vid':'POST'};
+export function apiMiss(p,m){const a=API_METHODS[p]||(p.startsWith('/api/img/')||/^\/api\/vid\/v[0-9a-f]{20}$/.test(p)?'GET, HEAD':null);if(a){const r=json({error:'method not allowed'},405);r.headers.set('allow',a);return r}return json({error:'not found'},404)}
 
 /* ---------- SEO ---------- */
 const ROUTES={special:'ویژه خبری',photos:'گزارش تصویری','south-kerman':'جنوب کرمان',jiroft:'جیرفت',anbarabad:'عنبرآباد',multimedia:'چندرسانه‌ای',politics:'سیاسی',economy:'اقتصادی',social:'اجتماعی',accidents:'حوادث',health:'سلامت',education:'آموزش',sports:'ورزشی',agriculture:'کشاورزی',roads:'راه‌ها',culture:'فرهنگ',reports:'گزارش مردمی',about:'درباره ما',archive:'آرشیو خبرها'};
@@ -129,6 +129,7 @@ export async function ssr(html,request,env){
  if(id){const items=await loadNews(env,request),p=items.find(x=>x.id===id);
   if(p){title=p.title+' | '+SITE;desc=clip(p.lead||p.body,170);const pic=firstPic(p);if(pic)img=abs(origin,pic);canon=origin+'/?news='+encodeURIComponent(p.id);type='article';
    ld={'@context':'https://schema.org','@type':'NewsArticle',headline:clip(p.title,110),description:desc,image:[img],datePublished:p.stamp,dateModified:isoOr(p.updated,p.stamp),inLanguage:'fa-IR',mainEntityOfPage:canon,articleSection:p.section||'',keywords:p.tags||'',author:{'@type':p.author?'Person':'Organization',name:p.author||SITE},publisher:{'@type':'NewsMediaOrganization',name:SITE,logo:{'@type':'ImageObject',url:origin+'/assets/icon-512.png'}}};
+   if(/^\/api\/vid\/v[0-9a-f]{20}$/.test(p.vfile||''))ld.video={'@type':'VideoObject',name:clip(p.title,110),description:desc,thumbnailUrl:[img],uploadDate:p.stamp,contentUrl:origin+'/media/'+p.vfile.slice(9)+'.mp4'};
    body=`<article id="ssr"><h1>${esc(p.title)}</h1>${p.lead?`<p><strong>${esc(p.lead)}</strong></p>`:''}${String(p.body||'').split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}</article>`}else{title='خبر پیدا نشد | '+SITE;robots='<meta name="robots" content="noindex">'}}
  else if(page&&ROUTES[page]){title=(['about','archive','photos','multimedia'].includes(page)?ROUTES[page]:'اخبار '+ROUTES[page])+' | '+SITE;canon=origin+'/?page='+page}
  else if(u.searchParams.get('q')!==null||u.searchParams.get('tag')!==null){robots='<meta name="robots" content="noindex, follow">'}

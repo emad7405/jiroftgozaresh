@@ -13,6 +13,7 @@ import * as news from './news.js';
 import * as publish from './publish.js';
 import * as setup from './setup.js';
 import * as img from './img.js';
+import * as vid from './vid.js';
 import * as X from './extra.js';
 export {SiteDB} from './extra.js';
 const Y='public, max-age=31536000, immutable', D='public, max-age=86400';
@@ -32,6 +33,9 @@ const APP={async fetch(request,env){
   if(p==='/api/publish'&&m==='POST')return await publish.onRequestPost(ctx);
   if(p==='/api/setup'&&(m==='POST'||m==='GET'))return m==='POST'?await setup.onRequestPost(ctx):await setup.onRequestGet(ctx);
   if(p.startsWith('/api/img/')&&(m==='GET'||m==='HEAD')){ctx.params.id=p.slice(9);return await img.onRequestGet(ctx)}
+  // public video address with a file extension so Arvan's CDN caches it in Iran (it bypasses /api/* paths)
+  if(/^\/media\/v[0-9a-f]{20}\.(mp4|webm)$/.test(p)&&(m==='GET'||m==='HEAD'))return await vid.handle('/api/vid/'+p.slice(7,28),m,request,ctx.env);
+  if(p==='/api/vid'||p.startsWith('/api/vid/')){const r=await vid.handle(p,m,request,ctx.env);if(r)return r;return X.apiMiss(p,m)}
   if(p.startsWith('/api/')){const r=await X.api(p,m,request,ctx.env);if(r)return r;return X.apiMiss(p,m)}
   if(p==='/sitemap.xml')return await X.sitemap(request,ctx.env);
   if(p==='/rss.xml'||p==='/feed')return await X.rss(request,ctx.env);
