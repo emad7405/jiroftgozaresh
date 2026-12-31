@@ -32,6 +32,8 @@ async function doPublish(env,request,b){
     if(typeof q.thumb==='string'&&q.thumb.startsWith('data:image/')){const r=await storeImg(env,q.id+'-t',q.thumb);q.thumb=r.error?'':r.url}
     else if(q.thumb&&!/^\/api\/img\/[\w-]+$/.test(q.thumb))delete q.thumb;
     if(!q.pic||/^https:\/\//.test(q.pic))delete q.thumb;
+    // photo / thumbnail pixel widths (for srcset); only small integers
+    for(const k of ['tw','pw'])if(!(Number.isInteger(q[k])&&q[k]>0&&q[k]<=8000)||(k==='tw'&&!q.thumb)||!/^\/api\/img\//.test(q.pic||''))delete q[k];
     // uploaded video: only our own /api/vid/<id>, and a newly attached one must be fully uploaded
     if(q.vfile){if(!/^\/api\/vid\/v[0-9a-f]{20}$/.test(q.vfile))delete q.vfile;
       else if(!cur.includes(q.vfile)){const man=await env.NEWS.get('vid:'+q.vfile.slice(9),{type:'json'});if(!man)return json({error:'ویدیوی خبر «'+String(q.title).slice(0,40)+'» کامل بارگذاری نشده است؛ آن را دوباره بارگذاری کنید.'},400)}}
