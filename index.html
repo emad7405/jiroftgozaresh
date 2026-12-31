@@ -631,7 +631,7 @@ html[data-theme=dark] .alist li{border-color:#22325c}
 <div class="tb"><label>رمز تحریریه<input id="toolPass" type="password" autocomplete="current-password" dir="ltr"></label><small id="tmsg" role="status"></small>
 <section data-p="collect" hidden><div class="row"><button type="button" class="act red" id="loadCol">به‌روزرسانی خبرها</button><span class="cchips" role="group" aria-label="فیلتر"><button type="button" class="chip on" data-cf="south">جنوب کرمان</button><button type="button" class="chip" data-cf="all">همه</button></span></div><small class="chint">خبرهای سایت‌های جنوب کرمان و کرمان؛ با «ویرایش و انتشار» به فرم خبر می‌رود تا بازنویسی و منتشر کنید.</small><div id="colBox"></div></section>
 <section data-p="adreqs" hidden><div class="row"><button type="button" class="act" id="loadAdr">نمایش درخواست‌ها</button></div><div id="adrBox"></div></section>
-<section data-p="stats" hidden><div class="row"><button type="button" class="act" id="loadStats">نمایش آمار</button></div><div id="statsBox"></div><p id="storeBox" class="storeBox"></p></section>
+<section data-p="stats" hidden><div class="row"><button type="button" class="act" id="loadStats">نمایش آمار</button><button type="button" class="act" id="dlBackup" title="متن خبرها، تنظیمات سایت، نظرها، رأی‌ها، آمار بازدید و درخواست‌های تبلیغ (بدون عکس و ویدیو)">دانلود پشتیبان</button></div><div id="statsBox"></div><p id="storeBox" class="storeBox"></p></section>
 <section data-p="comments" hidden><div class="row"><button type="button" class="act" id="loadPend">نمایش نظرهای در انتظار</button></div><div id="pendBox"></div></section>
 <section data-p="site" hidden><form id="siteForm">
 <label>متن «درباره ما»<textarea name="about" maxlength="4000"></textarea></label>
@@ -1530,6 +1530,7 @@ $('#loadStats').onclick=async()=>{admin('storage').then(t=>{if(!t||t.count==null
  box.replaceChildren(el('div',{cls:'nums'},el('div',{},el('b',{text:faN(r.today)}),'بازدید امروز'),el('div',{},el('b',{text:faN(r.total)}),'کل بازدیدها'),el('div',{},el('b',{text:faN(r.pending)}),'نظر در انتظار')),
   el('div',{cls:'card2'},el('b',{text:'هفت روز اخیر'}),...(r.week||[]).map(w=>el('p',{text:new Date(w.day+'T12:00:00Z').toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+': '+faN(w.n)}))),
   el('div',{cls:'card2'},el('b',{text:'پربازدیدترین خبرهای ۳۰ روز'}),...(r.top||[]).map((t,i)=>el('p',{text:faN(i+1)+'. '+titleOf(t.id)+' — '+faN(t.n)}))))};
+$('#dlBackup').onclick=async function(){const r=await admin('export');if(!r||!r.db)return;delete r.status;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r)],{type:'application/json'}));a.download='jiroftgozaresh-data-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);$('#tmsg').textContent='فایل پشتیبان دانلود شد؛ آن را جای امنی نگه دارید (شمارهٔ تلفن آگهی‌دهنده‌ها در آن است).'};
 $('#loadPend').onclick=async function(){const r=await admin('pending');if(!r)return;const arr=Array.isArray(r)?r:Object.values(r).filter(x=>x&&x.cid);const box=$('#pendBox');$('#npend').textContent=arr.length?faN(arr.length):'';
  if(!arr.length){box.replaceChildren(el('p',{text:'نظری در انتظار تأیید نیست.'}));return}
  box.replaceChildren(...arr.map(c=>{const card=el('div',{cls:'card2'},metaLine(el('b'),[c.name,titleOf(c.id)]),el('p',{text:c.text}));const ok=el('button',{type:'button',cls:'act',text:'تأیید و نمایش'}),del=el('button',{type:'button',cls:'act red',text:'حذف'});
@@ -1568,7 +1569,7 @@ applyA11y();
 
 window.addEventListener('online',()=>start());
 savedFeed('checking');start();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=39').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js?v=40').catch(()=>{});
 if(queryAdmin){document.title='ورود تحریریه | جیرفت گزارش';$('#mark').innerHTML=$('header .brand').innerHTML;adminGate(()=>{document.title='تحریریه | جیرفت گزارش';manager.showModal();setTimeout(adrBadge,800);document.querySelector('[data-view="edit"]').classList.add('on');if(!source)note('در حال دریافت فهرست خبرها… در صورت قطع ارتباط صفحه را تازه کن.');manager.onclose=()=>location.replace('./')})}
 
 </script>

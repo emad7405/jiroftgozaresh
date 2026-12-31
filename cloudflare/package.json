@@ -1,0 +1,12 @@
+{
+  "name": "jiroftgozaresh-worker",
+  "private": true,
+  "scripts": {
+    "build": "bash build.sh",
+    "dev": "bash build.sh && wrangler dev --local --port 8799",
+    "deploy": "bash build.sh && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

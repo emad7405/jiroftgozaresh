@@ -43,6 +43,11 @@ export class SiteDB extends DurableObject{
  // CDN edges that sent ar-real-ip but are not in the trusted Arvan list (diagnostics for the trust logic)
  edgeSeen(ip,asn){this.sql.exec('INSERT INTO edges(ip,asn,n,last) VALUES(?,?,1,?) ON CONFLICT(ip) DO UPDATE SET n=n+1,last=excluded.last,asn=excluded.asn',ip,asn||0,new Date().toISOString());if(Math.random()<.02)this.sql.exec('DELETE FROM edges WHERE last<?',new Date(Date.now()-30*864e5).toISOString())}
  edges(){return [...this.sql.exec('SELECT ip,asn,n,last FROM edges ORDER BY n DESC LIMIT 30')]}
+ // full backup of the lasting tables (editor-only via /api/admin action export/import); seen/fails/locks/edges are short-lived and skipped
+ dump(){const T={views:'id,day,n',comments:'cid,id,name,text,at,ok,ip',votes:'id,opt,voter',adreqs:'rid,name,phone,biz,slot,msg,at,ip,seen'},o={};for(const t in T)o[t]=[...this.sql.exec(`SELECT ${T[t]} FROM ${t}`)];return o}
+ restore(d){const T={views:['id','day','n'],comments:['cid','id','name','text','at','ok','ip'],votes:['id','opt','voter'],adreqs:['rid','name','phone','biz','slot','msg','at','ip','seen']},out={};
+  for(const t in T){const rows=Array.isArray(d?.[t])?d[t].slice(0,200000):[];let n=0;for(const r of rows){if(!r||typeof r!=='object')continue;const v=T[t].map(c=>{const x=r[c];return typeof x==='number'||typeof x==='string'?(typeof x==='string'?x.slice(0,5000):x):null});
+   this.sql.exec(`INSERT OR IGNORE INTO ${t}(${T[t].join(',')}) VALUES(${T[t].map(()=>'?').join(',')})`,...v);n++}out[t]=n}return out}
  results(id){const o={};for(const r of this.sql.exec('SELECT opt,COUNT(*) AS n FROM votes WHERE id=? GROUP BY opt',id))o[r.opt]=r.n;return o}
 }
 const db=env=>env.SITEDB.get(env.SITEDB.idFromName('main'));
@@ -104,6 +109,8 @@ export async function api(p,m,request,env){
   const d=db(env);
   if(b.action==='stats')return json(await d.stats());
   if(b.action==='storage'){let n=0,bytes=0,unk=0,cursor;do{const r=await env.NEWS.list({prefix:'img:',cursor});for(const k of r.keys){n++;if(k.metadata&&k.metadata.size)bytes+=k.metadata.size;else unk++}cursor=r.list_complete?null:r.cursor}while(cursor);if(unk)bytes+=unk*150000;let videos=0;cursor=undefined;do{const r=await env.NEWS.list({prefix:'vid:',cursor});for(const k of r.keys){videos++;bytes+=k.metadata?.size||0}cursor=r.list_complete?null:r.cursor}while(cursor);return json({count:n,videos,bytes,limit:1073741824})}
+  if(b.action==='export')return json({format:'jiroftgozaresh-data-1',at:new Date().toISOString(),db:await d.dump(),news:JSON.parse(await env.NEWS.get('news')||'[]'),site:await loadSite(env)});
+  if(b.action==='import'&&b.db&&typeof b.db==='object')return json({ok:true,restored:await d.restore(b.db)});
   if(b.action==='pending')return json(await d.pending());
   if(b.action==='adreqs')return json(await d.adreqs());
   if(b.action==='adreq_del'&&Number.isInteger(b.rid))return json(await d.adreqDel(b.rid));
@@ -127,7 +134,7 @@ export async function ssr(html,request,env){
  const u=new URL(request.url),origin=pubOrigin(request),id=u.searchParams.get('news'),page=u.searchParams.get('page')||u.searchParams.get('s')||(u.searchParams.get('author')?'archive':null);let robots='';
  let title=SITE+' | اخبار جیرفت و جنوب کرمان',desc='جیرفت گزارش؛ اخبار و گزارش‌های جیرفت، عنبرآباد و جنوب کرمان.',img=origin+'/assets/palms.webp',canon=origin+'/',type='website',ld=null,body='';
  if(id){const items=await loadNews(env,request),p=items.find(x=>x.id===id);
-  if(p){title=p.title+' | '+SITE;desc=clip(p.lead||p.body,170);const pic=firstPic(p);if(pic)img=abs(origin,pic);canon=origin+'/?news='+encodeURIComponent(p.id);type='article';
+  if(p){title=p.title+' | '+SITE;desc=clip(p.lead||p.body,170);const pic=firstPic(p);if(pic)img=abs(origin,pic.replace(/^\/api\/img\/([\w-]+)$/,'/img/$1.jpg'));canon=origin+'/?news='+encodeURIComponent(p.id);type='article';
    ld={'@context':'https://schema.org','@type':'NewsArticle',headline:clip(p.title,110),description:desc,image:[img],datePublished:p.stamp,dateModified:isoOr(p.updated,p.stamp),inLanguage:'fa-IR',mainEntityOfPage:canon,articleSection:p.section||'',keywords:p.tags||'',author:{'@type':p.author?'Person':'Organization',name:p.author||SITE},publisher:{'@type':'NewsMediaOrganization',name:SITE,logo:{'@type':'ImageObject',url:origin+'/assets/icon-512.png'}}};
    if(/^\/api\/vid\/v[0-9a-f]{20}$/.test(p.vfile||''))ld.video={'@type':'VideoObject',name:clip(p.title,110),description:desc,thumbnailUrl:[img],uploadDate:p.stamp,contentUrl:origin+'/media/'+p.vfile.slice(9)+'.mp4'};
    body=`<article id="ssr"><h1>${esc(p.title)}</h1>${p.lead?`<p><strong>${esc(p.lead)}</strong></p>`:''}${String(p.body||'').split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}</article>`}else{title='خبر پیدا نشد | '+SITE;robots='<meta name="robots" content="noindex">'}}

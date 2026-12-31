@@ -36,6 +36,8 @@ const APP={async fetch(request,env){
   if(p==='/api/publish'&&m==='POST')return await publish.onRequestPost(ctx);
   if(p==='/api/setup'&&(m==='POST'||m==='GET'))return m==='POST'?await setup.onRequestPost(ctx):await setup.onRequestGet(ctx);
   if(p.startsWith('/api/img/')&&(m==='GET'||m==='HEAD')){ctx.params.id=p.slice(9);return await img.onRequestGet(ctx)}
+  // public photo address with a file extension so Arvan's CDN caches it in Iran (it bypasses /api/* paths)
+  if(/^\/img\/[\w-]{6,80}\.(jpg|webp|png)$/.test(p)&&(m==='GET'||m==='HEAD')){ctx.params.id=p.slice(5,p.lastIndexOf('.'));return await img.onRequestGet(ctx)}
   // public video address with a file extension so Arvan's CDN caches it in Iran (it bypasses /api/* paths)
   if(/^\/media\/v[0-9a-f]{20}\.(mp4|webm)$/.test(p)&&(m==='GET'||m==='HEAD'))return await vid.handle('/api/vid/'+p.slice(7,28),m,request,ctx.env);
   if(p==='/api/vid'||p.startsWith('/api/vid/')){const r=await vid.handle(p,m,request,ctx.env);if(r)return r;return X.apiMiss(p,m)}
