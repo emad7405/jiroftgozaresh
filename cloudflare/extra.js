@@ -164,7 +164,8 @@ export const robots=request=>new Response(`User-agent: *\nAllow: /\nDisallow: /?
 const FEEDS=[
  ['میراث هلیل','https://mirasehalil.ir/feed/'],['وارث جنوب','https://varesjonoub.ir/feed/'],['دوچار','https://douchar.ir/feed/'],
  ['تیتر کرمان','https://titrekerman.ir/feed/'],['جیرفت توسعه','https://www.jirofttoseeh.ir/feed/'],['آگاه','https://www.agaah.ir/rss?kw=%D8%AC%DB%8C%D8%B1%D9%81%D8%AA'],
- ['کرمان نو','https://kermaneno.ir/feed/'],['آگاه کرمان','https://www.agaah.ir/rss?kw=%DA%A9%D8%B1%D9%85%D8%A7%D9%86',1],['ایمنا','https://www.imna.ir/rss/tp/19',1]];
+ ['کرمان نو','https://kermaneno.ir/feed/'],['آگاه کرمان','https://www.agaah.ir/rss?kw=%DA%A9%D8%B1%D9%85%D8%A7%D9%86',1],['ایمنا','https://www.imna.ir/rss/tp/19',1],
+ ['ایرنا کرمان','https://www.irna.ir/rss/tp/1027'],['ایسنا کرمان','https://www.isna.ir/rss/tp/278'],['تسنیم کرمان','https://www.tasnimnews.ir/fa/rss/feeds/67/0/13/1',1]];
 const SOUTH=['جیرفت','کهنوج','عنبرآباد','منوجان','رودبار جنوب','قلعه گنج','قلعه‌گنج','فاریاب','جازموریان','ساردوئیه','دلفارد','جبالبارز','هلیل','جنوب کرمان','جنوب استان','نودژ','اسلام‌آباد','بلوک','درب بهشت','هنزا','مردهک','نرماشیر'];
 const ent=t=>String(t||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&nbsp;/g,' ').replace(/&zwnj;/g,'\u200c').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(+n));
 const tag=(x,t)=>{const m=x.match(new RegExp('<'+t+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+t+'>','i'));return m?ent(m[1]):''};
